@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="@dimen/padding_10x">
+
+    <ImageView
+        android:id="@+id/imgLogout"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:padding="@dimen/margin_5x"
+        android:visibility="gone"
+        android:src="@drawable/logout">
+
+    </ImageView>
+
+    <TextView
+        android:id="@+id/txtUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/TextTitle"
+        android:text="@string/user_profile"
+        android:padding="@dimen/margin_5x"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/imgLogout"
+        app:layout_constraintRight_toLeftOf="@+id/imgLogout">
+
+    </TextView>
+
+    <ImageView
+        android:id="@+id/imgProfile"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintBottom_toBottomOf="@+id/txtUserName"
+        app:layout_constraintRight_toLeftOf="@+id/txtUserName"
+        app:layout_constraintTop_toTopOf="parent"
+        android:padding="@dimen/margin_5x"
+        android:visibility="gone"
+        android:src="@drawable/user_profile">
+
+    </ImageView>
+
+    <com.journeyapps.barcodescanner.BarcodeView
+        android:id="@+id/scannerView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgLogout"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
+
+    <Button
+        android:id="@+id/markAvailBut"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        style="@style/Button.Green"
+        android:enabled="false"
+        app:layout_constraintHorizontal_bias="0.5"
+        android:layout_margin="@dimen/margin_4x"
+        android:text="@string/mark_service"
+        />
+
+    <Button
+        android:id="@+id/markUnAvailBut"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/markAvailBut"
+        app:layout_constraintStart_toStartOf="parent"
+        style="@style/Button.Primary"
+        app:layout_constraintHorizontal_bias="0.5"
+        android:layout_margin="@dimen/margin_4x"
+        android:text="@string/mark_unavailable"
+        />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

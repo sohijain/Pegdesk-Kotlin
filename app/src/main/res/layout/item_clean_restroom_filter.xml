@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/padding_8x">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".5" />
+
+
+    <Button
+        android:id="@+id/external"
+        style="@style/Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/external"
+        app:layout_constraintEnd_toStartOf="@+id/goBut"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintHorizontal_weight="5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <EditText
+        app:layout_constraintTop_toBottomOf="@id/external"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="number"
+        android:imeOptions="actionDone"
+        android:cursorVisible="true"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:hint="@string/ID"
+        android:id="@+id/ticketId"/>
+
+
+    <EditText
+        android:id="@+id/fromDateTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_marginTop="4dp"
+        android:cursorVisible="false"
+        android:focusable="false"
+        android:hint="@string/from_date"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        app:layout_constraintTop_toBottomOf="@id/ticketId"
+        tools:layout_editor_absoluteX="16dp" />
+
+    <EditText
+        android:id="@+id/toDateTV"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:hint="@string/to_date"
+        android:cursorVisible="false"
+        android:focusable="false"
+        app:layout_constraintTop_toBottomOf="@+id/fromDateTV">
+
+    </EditText>
+
+
+    <Button
+        android:id="@+id/resetButton"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/reset"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_weight="3"
+        app:layout_constraintStart_toEndOf="@+id/goBut"
+        app:layout_constraintTop_toBottomOf="@+id/toDateTV" />
+
+    <Button
+        android:id="@+id/goBut"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/go"
+        app:layout_constraintEnd_toStartOf="@+id/resetButton"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_weight="2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toDateTV" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

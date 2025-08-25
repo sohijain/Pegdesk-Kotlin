@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_16x"
+    tools:context=".views.inventoryflow.ScanningAssetQRActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/scan_assetqr_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/closeImag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_3x"
+            android:src="@drawable/ic_back_arrow">
+
+        </ImageView>
+
+        <TextView
+            android:id="@+id/titleText"
+            style="@style/ToolbarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:padding="@dimen/padding_3x"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:textStyle="bold">
+
+        </TextView>
+    </androidx.appcompat.widget.Toolbar>
+
+
+    <TextView
+        android:id="@+id/wareHouseDelivery"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_80x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:background="@drawable/custom_rectangle_green"
+        android:backgroundTint="#e8f8eb"
+        android:fontFamily="@font/opensans_regular"
+        android:gravity="center_vertical|center_horizontal"
+        android:text="@string/floor_scrubber"
+        android:textColor="#19BF3A"
+        android:textSize="@dimen/size_12"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/scan_assetqr_toolbar">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/jobLabel"
+        style="@style/TextView.List.Label.SingleLine"
+        android:layout_width="91dp"
+        android:layout_height="34dp"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:text="@string/select_job"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/wareHouseDelivery">
+
+    </TextView>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/jobAutoTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:drawablePadding="@dimen/size_5"
+        android:hint="@string/job"
+        app:layout_constraintTop_toBottomOf="@+id/jobLabel">
+
+    </com.pegdesk.android.ui.InstantAutoComplete>
+
+    <TextView
+        android:id="@+id/locationLabel"
+        style="@style/TextView.List.Label.SingleLine"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:text="@string/select_location"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAutoTV">
+
+    </TextView>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/locationAutoTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:drawablePadding="@dimen/size_5"
+        android:hint="@string/select_location"
+        app:layout_constraintTop_toBottomOf="@+id/locationLabel">
+
+    </com.pegdesk.android.ui.InstantAutoComplete>
+
+    <TextView
+        android:id="@+id/tvReturned"
+        style="@style/TextView.List.Label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_15x"
+        android:text="Returned Equipment Condition"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/locationAutoTV" />
+
+    <EditText
+        android:id="@+id/etReturned"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:cursorVisible="true"
+        android:hint="Type Here"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvReturned" />
+
+    <TextView
+        android:id="@+id/tvInitials"
+        style="@style/TextView.List.Label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_15x"
+        android:text="Inspection Supervisor Initials"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etReturned" />
+
+    <EditText
+        android:id="@+id/etInitial"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:cursorVisible="true"
+        android:hint="Type Here"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvInitials" />
+
+
+    <Button
+        android:id="@+id/submitButton"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:text="@string/submit"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etInitial" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

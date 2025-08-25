@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.main.inspections.InspectionScheudleEventActivity">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/toolbar_base">
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/toolBar"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/inspectionScheduleTitleTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/event_name"
+            android:textSize="@dimen/size_18"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:fontFamily="@font/optima"
+            android:padding="@dimen/padding_5x"
+            android:backgroundTint="@color/alice_blue"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+        </androidx.appcompat.widget.AppCompatButton>
+
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/eventsTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            android:padding="@dimen/padding_5x"
+            app:layout_constraintTop_toBottomOf="@+id/inspectionScheduleTitleTv"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/events">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/eventsValue"
+            android:textColor="#8b8c95"
+            android:text="Tuesday 01-05-2023"
+            android:layout_width="wrap_content"
+            android:padding="@dimen/padding_5x"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/eventsTv"
+            android:layout_marginTop="@dimen/margin_2x"
+            app:layout_constraintStart_toStartOf="parent"
+            >
+
+        </TextView>
+
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/jobTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            android:padding="@dimen/padding_5x"
+            app:layout_constraintTop_toBottomOf="@+id/eventsValue"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/job_dot">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/jobValue"
+            android:textColor="#8b8c95"
+            android:text="1990,Ray Test"
+            android:layout_width="wrap_content"
+            android:padding="@dimen/padding_5x"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/jobTv"
+            android:layout_marginTop="@dimen/margin_2x"
+            app:layout_constraintStart_toStartOf="parent"
+            >
+
+        </TextView>
+
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/inspectionFormTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            android:padding="@dimen/padding_5x"
+            app:layout_constraintTop_toBottomOf="@+id/jobValue"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/inspection_form_colon">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/inspectionFormValue"
+            android:textColor="#8b8c95"
+            android:text="Data Center Inspection Form"
+            android:layout_width="wrap_content"
+            android:padding="@dimen/padding_5x"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/inspectionFormTv"
+            android:layout_marginTop="@dimen/margin_2x"
+            app:layout_constraintStart_toStartOf="parent"
+            >
+
+        </TextView>
+        
+        
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/closeBut"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/maroon"
+            android:textColor="@color/white"
+            android:fontFamily="@font/optima"
+            android:textAllCaps="false"
+            app:layout_constraintTop_toBottomOf="@id/inspectionFormValue"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/close">
+
+        </androidx.appcompat.widget.AppCompatButton>
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

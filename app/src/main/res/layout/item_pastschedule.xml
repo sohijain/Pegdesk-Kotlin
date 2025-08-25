@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="10dp"
+    android:layout_marginRight="10dp">
+
+
+    <com.github.vipulasri.timelineview.TimelineView
+        android:id="@+id/timeline"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:markerSize="10dp"
+        app:lineWidth="1dp"
+        app:marker="@drawable/marker"
+        app:lineStyleDashLength="8dp"
+        app:startLineColor="@color/time_line_inner"
+        app:endLineColor="@color/time_line_inner"
+        app:lineStyle="normal"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/timeLineDate"
+            android:padding="@dimen/margin_5x"
+            android:fontFamily="@font/optima_medium"
+            android:layout_marginStart="@dimen/margin_3x"
+            android:textColor="@color/black"
+           tools:text="24 JAN"/>
+
+
+</LinearLayout>
+</LinearLayout>

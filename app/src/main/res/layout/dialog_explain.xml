@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center">
+
+
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/deleteDialogCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/height_20x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:background="@color/white"
+        app:cardCornerRadius="@dimen/margin_6x"
+        app:cardElevation="@dimen/margin_10x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/margin_40x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/reason_for_rejection"
+            style="@style/TextView.Header1"
+            android:gravity="center_vertical|center_horizontal"
+            android:textColor="@color/white"
+            android:padding="@dimen/margin_10x"
+            android:visibility="gone"
+            android:background="@drawable/custom_black_button" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_20x"
+            android:padding="@dimen/margin_10x">
+
+
+            <TextView
+                style="@style/NormalBlackText"
+                android:id="@+id/txtDialogContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/explain"
+                android:textColor="@color/black"
+                android:textSize="@dimen/margin_17x"
+                android:textAlignment="center"
+                android:fontFamily="@font/optima"
+                app:layout_constraintBottom_toTopOf="@+id/editText"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/editText"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:background="@drawable/edit_text_square"
+                app:layout_constraintTop_toBottomOf="@id/txtDialogContent"/>
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/saveButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_15x"
+                android:background="@drawable/custom_murron_button"
+                android:fontFamily="@font/optimabold"
+                android:text="@string/submit"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/editText"
+                app:layout_constraintWidth_percent="0.48">
+
+            </androidx.appcompat.widget.AppCompatButton>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/closeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_15x"
+                android:fontFamily="@font/optimabold"
+                android:text="@string/cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:background="@drawable/custom_black_button"
+                android:textSize="18sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/editText"
+                app:layout_constraintWidth_percent="0.48">
+
+            </androidx.appcompat.widget.AppCompatButton>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

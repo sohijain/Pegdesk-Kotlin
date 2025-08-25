@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "552971432299",
+    "project_id": "pegasus-303706",
+    "storage_bucket": "pegasus-303706.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552971432299:android:66967736f67708f28e1c2e",
+        "android_client_info": {
+          "package_name": "com.pegdesk.android.development"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "552971432299-hq74ibg5jh17u0tj3st05ipd99g4009e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.pegdesk.android.development",
+            "certificate_hash": "344e08c46d56ce71b516d8cb5937a38d5f8e067c"
+          }
+        },
+        {
+          "client_id": "552971432299-upmljshu27oie9padmo7tabkas578pkp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3wCjQg5qNdSTdPvnMxhcLky8-EEI5Yiw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "552971432299-upmljshu27oie9padmo7tabkas578pkp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/assetCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_15x"
+        app:cardCornerRadius="@dimen/margin_8x"
+        app:cardElevation="@dimen/margin_15x"
+        app:cardPreventCornerOverlap="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/assetContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_dash_line_red">
+
+            <!-- Asset ID -->
+            <TextView
+                android:id="@+id/txtAssetId"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Asset Id : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvAssetId"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtAssetId"
+                app:layout_constraintTop_toTopOf="@+id/txtAssetId"
+                tools:text="Asset ID Value" />
+
+            <!-- Serial Number -->
+            <TextView
+                android:id="@+id/txtSerialNumber"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Serial Number : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvAssetId" />
+
+            <TextView
+                android:id="@+id/tvSerialNumber"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtSerialNumber"
+                app:layout_constraintTop_toTopOf="@+id/txtSerialNumber"
+                tools:text="Serial Number Value" />
+
+            <TextView
+                android:id="@+id/txtAssetName"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Asset Name : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvSerialNumber" />
+
+            <TextView
+                android:id="@+id/tvAssetName"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtAssetName"
+                app:layout_constraintTop_toTopOf="@+id/txtAssetName"
+                tools:text="Asset Name Value" />
+
+            <!-- Manufacturer -->
+            <TextView
+                android:id="@+id/txtManufacturer"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Manufacturer : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvAssetName" />
+
+            <TextView
+                android:id="@+id/tvManufacturer"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtManufacturer"
+                app:layout_constraintTop_toTopOf="@+id/txtManufacturer"
+                tools:text="Manufacturer Value" />
+
+            <TextView
+                android:id="@+id/txtQuantity"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Quantity : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvManufacturer" />
+
+            <TextView
+                android:id="@+id/tvQuantity"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtQuantity"
+                app:layout_constraintTop_toTopOf="@+id/txtQuantity"
+                tools:text="Quantity Value" />
+
+            <!-- In-stock Quantity -->
+            <TextView
+                android:id="@+id/txtInStockQuantity"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="In-stock Quantity : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvQuantity" />
+
+            <TextView
+                android:id="@+id/tvInStockQuantity"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtInStockQuantity"
+                app:layout_constraintTop_toTopOf="@+id/txtInStockQuantity"
+                tools:text="In-stock Quantity Value" />
+
+            <!-- Cost of Replacement -->
+            <TextView
+                android:id="@+id/txtCostOfReplacement"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Cost of Replacement : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvInStockQuantity" />
+
+            <TextView
+                android:id="@+id/tvCostOfReplacement"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtCostOfReplacement"
+                app:layout_constraintTop_toTopOf="@+id/txtCostOfReplacement"
+                tools:text="Cost of Replacement Value" />
+
+            <TextView
+                android:id="@+id/txtSupplier"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Supplier : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvCostOfReplacement" />
+
+            <TextView
+                android:id="@+id/tvSupplier"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtSupplier"
+                app:layout_constraintTop_toTopOf="@+id/txtSupplier"
+                tools:text="Supplier Value" />
+
+            <!-- Next Service Date -->
+            <TextView
+                android:id="@+id/txtNextServiceDate"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Next Service Date : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvSupplier" />
+
+            <TextView
+                android:id="@+id/tvNextServiceDate"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:maxLines="2"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtNextServiceDate"
+                app:layout_constraintTop_toTopOf="@+id/txtNextServiceDate"
+                tools:text="Next Service Date Value" />
+
+            <!-- Purchase Date -->
+            <TextView
+                android:id="@+id/txtPurchaseDate"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Purchase Date : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvNextServiceDate" />
+
+            <TextView
+                android:id="@+id/tvPurchaseDate"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:maxLines="2"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtPurchaseDate"
+                app:layout_constraintTop_toTopOf="@+id/txtPurchaseDate"
+                tools:text="Purchase Date Value" />
+
+            <!-- Initial Cost -->
+            <TextView
+                android:id="@+id/txtInitialCost"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Initial Cost : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvPurchaseDate" />
+
+            <TextView
+                android:id="@+id/tvInitialCost"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtInitialCost"
+                app:layout_constraintTop_toTopOf="@+id/txtInitialCost"
+                tools:text="Initial Cost Value" />
+
+            <TextView
+                android:id="@+id/txtFacility"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Facility : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvInitialCost" />
+
+            <TextView
+                android:id="@+id/tvFacility"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtFacility"
+                app:layout_constraintTop_toTopOf="@+id/txtFacility"
+                tools:text="Facility Value" />
+
+            <!-- Location -->
+            <TextView
+                android:id="@+id/txtLocation"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Location : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvFacility" />
+
+            <TextView
+                android:id="@+id/tvLocation"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtLocation"
+                app:layout_constraintTop_toTopOf="@+id/txtLocation"
+                tools:text="Location Value" />
+
+            <!-- Life Expectancy -->
+            <TextView
+                android:id="@+id/txtLifeExpectancy"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Life Expectancy : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvLocation" />
+
+            <TextView
+                android:id="@+id/tvLifeExpectancy"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtLifeExpectancy"
+                app:layout_constraintTop_toTopOf="@+id/txtLifeExpectancy"
+                tools:text="Life Expectancy Value" />
+
+            <!-- Cost at Replacement -->
+            <TextView
+                android:id="@+id/txtCostAtReplacement"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Cost at Replacement : "
+                app:layout_constraintStart_toStartOf="parent"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@+id/tvLifeExpectancy" />
+
+            <TextView
+                android:id="@+id/tvCostAtReplacement"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtCostAtReplacement"
+                app:layout_constraintTop_toTopOf="@+id/txtCostAtReplacement"
+                tools:text="Cost at Replacement Value"
+                android:visibility="gone"
+                />
+
+            <!-- Salvage Date -->
+            <TextView
+                android:id="@+id/txtSalvageDate"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="Salvage Date : "
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvCostAtReplacement" />
+
+            <TextView
+                android:id="@+id/tvSalvageDate"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:maxLines="2"
+                app:layout_constraintStart_toEndOf="@+id/txtSalvageDate"
+                app:layout_constraintTop_toTopOf="@+id/txtSalvageDate"
+                tools:text="Salvage Date Value" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buttonLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/padding_10x"
+        android:paddingTop="@dimen/padding_4x"
+        android:paddingEnd="@dimen/padding_10x"
+        android:paddingBottom="@dimen/padding_4x"
+        app:layout_constraintTop_toBottomOf="@+id/assetCardView">
+
+        <Button
+            android:id="@+id/viewAssetButton"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4x"
+            android:text="@string/view"
+            app:icon="@drawable/ic_baseline_remove_red_eye_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/editAssetButton"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </Button>
+
+        <Button
+            android:id="@+id/editAssetButton"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4x"
+            android:background="@drawable/custom_murron_button"
+            android:text="@string/edit"
+            app:icon="@drawable/ic_edit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/deleteButtonRecord"
+            app:layout_constraintStart_toEndOf="@+id/viewAssetButton"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </Button>
+
+        <Button
+            android:id="@+id/deleteButtonRecord"
+            style="@style/Button.Black"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4x"
+            android:text="@string/delete"
+            android:visibility="gone"
+            app:icon="@drawable/ic_baseline_delete_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/editAssetButton"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

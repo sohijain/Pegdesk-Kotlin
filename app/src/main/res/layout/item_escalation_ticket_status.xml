@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+       >
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/inspectionCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10x"
+            app:cardCornerRadius="@dimen/margin_8x"
+            app:cardElevation="@dimen/margin_4x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:cardUseCompatPadding="true">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_4x">
+
+                <ImageView
+                    android:id="@+id/imgLock"
+                    android:layout_width="@dimen/size_30"
+                    android:layout_height="@dimen/size_30"
+                    android:padding="@dimen/size_5"
+                    android:src="@drawable/ic_lock"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                </ImageView>
+
+                <TextView
+                    android:id="@+id/txtStatus"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/status"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/StatusTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/txtStatus"
+                    android:textColor="@color/maroon"
+                    >
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/txtPerformedBy"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/performed_by"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtStatus">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/performedByTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="-"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/txtPerformedBy"
+                    app:layout_constraintTop_toBottomOf="@id/txtStatus">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/txtPerformOn"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+
+
+                    android:text="@string/performed_on"
+
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPerformedBy">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/performOnTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="@dimen/margin_8x"
+
+                    android:text="08-15-2022 4:27PM(CST)"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/txtPerformOn"
+                    app:layout_constraintTop_toBottomOf="@id/txtPerformedBy">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/txtNotification"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/total_noti_sent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPerformOn"
+                    android:visibility="gone">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/NotificationTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="10"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/txtNotification"
+                    app:layout_constraintTop_toBottomOf="@id/txtPerformOn"
+                    android:visibility="gone">
+
+                </TextView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

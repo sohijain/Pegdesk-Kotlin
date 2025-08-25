@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.pegdesk.android">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />-->
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />-->
+<!--    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />-->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:name=".PegDeskApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Pegdesk"
+        tools:replace="android:icon,android:allowBackup">
+        <activity
+            android:name=".facerecognition.FaceRecognitionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.PayrollCalendarViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.PayrollCalendarViewNewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.PayrollUpdatedCalendarViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.OverrideAvailabilityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.PayrollUpdatedCalendarViewNewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.AddShiftActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.CalendarAddShiftActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.EditShiftActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.AddAvailability"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.AddAvailabilityNew"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.CalendarAddShiftNewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.ChangeInAvailabilityActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.EditLeaveRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.FrontLineSubTicketsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.FrontLineLoginScheduledTasksActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.ScheduleTaskActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payrollflow.ScheduleTaskDetails"
+            android:exported="false" />
+        <activity
+            android:name=".views.payrollflow.SuperAdminScheduleTasks"
+            android:exported="false" />
+        <activity
+            android:name=".views.imageDetails.InventoryImageDetailActivity"
+            android:exported="true"
+            android:hardwareAccelerated="false" />
+        <activity
+            android:name=".views.main.settings.inventory.UserRoleActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.NotificationActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.payroll.ShiftCalendarViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.payroll.CalendarViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.ShiftActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.ViewShiftListDetailsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.DetailedShiftStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.FaceScanStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.CurrentShiftStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.CurrentShiftScanStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.ShiftScheduleActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.SwapRequestActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.DetailedSwapRequestActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.SwapedShiftDetailsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.FrontlineMyshiftsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.CreateSwapRequest"
+            android:exported="true" />
+        <activity
+            android:name=".views.formsFlow.EditSelfAuditActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.SelfAuditListingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CollectionPerformanceAudit"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CollectionPerformanceCreateAudit"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.PerformanceAuditListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.SelfAuditActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.QrCodeViewerForSubAsset"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.UpdateAssetStocks"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.AssetCheckInCheckOutActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.SubAssetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.MonthlyCostSummaryAndAnalysisReport"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.MontlyCostSummaryAndAnalysisForm"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.MonthlyUsageReportAndSummary"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.MonthlyUsageReportForm"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewOrEditJobCard"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ListOfJobCards"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.SetupDays"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.SetupDaysCreate"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateJobAndCoreMapCardsLightDutyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewOrEditListOfAsset"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateRestroomPorteringFrequencyLogMenAndWomenV2Activity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ListOfAssetsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.AddAssetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.OverrideAvailabilityRequestActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollsecondphase.FrontlineUsersActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.ClockInActivity"
+            android:exported="true"
+            android:launchMode="singleInstance" />
+        <activity
+            android:name=".views.payrollphasethree.ticketstatus.TicketStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.CurrentShiftActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.CameraFaceDetectActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.PreviewShiftsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.CurrentTicketsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.FrontlineMyTicketsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.StatusPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.timecardcorrection.TimeCradCorrectionActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.PreviewTicketsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.ShiftRecapViewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.TimeCardCorrectionRequestActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.CorrectionRequestPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.FLCorrectionRequestPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.FLCorrectionRequestManagerPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.FLCorrectionRequestPayrollPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.TimeSheetListActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.clockoutpenalty.ClockoutPenaltyActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.CurrentTaskTicketDetailActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.MealBreakOneActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.MealBreakTwoActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.TimecardReviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.timecardcorrection.TimeCradCorrectionCreateActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.timecardcorrection.MyShiftTimeCradCorrectionActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.updatetimecard.UpdateTimeCardActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payrollphasethree.updatetimecard.UpdateTimeCardManagerActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.FLPayrollCalendarViewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.formsFlow.TrainingLogActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.TrainingLogListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.EditTrainingLogActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateRestroomPorteringFrequencyLogMenAndWomen"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.DailyKittingSafetyLogList"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateDailyKittySafetyLog"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.BuildingProfileListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateBuildingProfile"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewOrEditBuildingProfile"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewDetailBuildingProfile"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.AddDetailBuildingProfile"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.UpdateDetailBuildingProfile"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewOrEditDailyKitty"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateBulkStorageSuppliesUsageForm"
+            android:exported="false" />
+        <!--
+          <activity
+            android:name=".views.inventoryflow.EmergencyPickingTicketsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        -->
+        <activity
+            android:name=".views.inventoryflow.SubmitAssetFormActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.ScanningAssetQRActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.ScanAssetQrFlow"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.ScanAssetCheckOutQrFlow"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.AssetCheckInActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.PickingTicketListPreview"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.PickupDetailsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.ScanforDeliveryReturn"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.ListofInventoryActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.ListofItemsComingBackActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.InventoryThankYouActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.SurveyThankYouActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.PickingTicketPreview"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.ScanforDelivery"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.Scan_InventoryFlow"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.FulFilmentManagerActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.PickingTicketsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.inventoryflow.InventoryPullRequestFormActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.formsFlow.EditTeamCheckListManager"
+            android:exported="false" />
+        <activity
+            android:name=".analytics.AnalyticsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.main.tickets.TicketEventActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.main.inspections.InspectionScheudleEventActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.main.inspections.InspectionScheduleActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.logbookreview.LogBookDetails"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".views.qrflow.HistoryDetailActivity"
+            android:exported="true"
+            android:launchMode="singleInstance" />
+        <activity
+            android:name=".views.qrflow.FrontLineActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.qrflow.ProfileActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.qrflow.ShowLocation"
+            android:exported="true" />
+        <activity
+            android:name=".views.qrflow.UpcomingPastSchedule"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.qrflow.ScanQRActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.qrflow.ClockInScanQRActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.qrflow.MealBreakOneScanQRActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.qrflow.MealBreakTwoScanQRActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.LeaveDetailsPreviewActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.FrontLineUserLeaveUpdatesActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.FrontLineSubTaskTicketDetailActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.ApprovalStatusActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.payroll.ApprovalStatusFrontLineActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.logbookreview.LogBookPDFActivitiy"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.logbookreview.LogBookPDFNewActivitiy"
+            android:exported="true" />
+        <activity
+            android:name=".views.formsFlow.TeamCheckListManager"
+            android:exported="false" />
+        <activity
+            android:name=".views.qrflow.QrActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.imageDetails.ImageDetailActivity"
+            android:exported="true"
+            android:hardwareAccelerated="false" />
+        <activity
+            android:name=".views.resetpassword.ResetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.TeamCheckListManagerSummaryActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.formsFlow.LogbookEditAndViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.GetViewRequestForm"
+            android:exported="false" />
+        <activity
+            android:name=".views.main.inspections.CreateQuoteActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".views.main.tickets.CreateTicketActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".views.main.tickets.EditTicketActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".views.main.inspections.CreateEditInspectionActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".views.customerFeedback.CustomerFeedback"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".views.main.inspections.InspectionDetailActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.morefilters.MoreFilters"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.inventoryflow.CHISurveyActivty"
+            android:exported="true" />
+        <activity
+            android:name=".views.main.tickets.TicketDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.main.tickets.AllTicketDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:screenOrientation="fullSensor" />
+        <activity
+            android:name=".views.main.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Pegdesk"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".views.forgotpassword.ForgotPasswordActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.dashboard.OfflineSyncActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.login.LoginActivity"
+            android:exported="true" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.login.VerifyOtpActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.SplashActivity"
+            android:exported="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <data
+                    android:host="open"
+                    android:scheme="@string/uri_scheme" />
+                <data
+                    android:host="open"
+                    android:scheme="app" />
+                <data
+                    android:host="zvzcy.app.link"
+                    android:scheme="https" />
+                <data
+                    android:host="zvzcy.app.link"
+                    android:scheme="http" />
+                <data
+                    android:host="zvzcy-alternate.app.link"
+                    android:scheme="http" />
+                <data
+                    android:host="wwael.app.link"
+                    android:scheme="http" />
+                <data
+                    android:host="wwael.app.link"
+                    android:scheme="https" />
+                <data
+                    android:host="mjzut.app.link"
+                    android:scheme="https" />
+                <data
+                    android:host="mjzut-alternate.app.link"
+                    android:scheme="https" />
+
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".views.qrflow.TicketTrackingDetailActivity"
+            android:exported="true" />
+        <activity
+            android:name=".views.qrflow.PriorityEscalationTicketDetailActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true" />
+        <activity
+            android:name=".views.qrflow.PriorityEscalationTicketAcceptActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:launchMode="singleTask" />
+        <activity
+            android:name=".views.logbookreview.LogbookInitialReviewActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:launchMode="singleTask" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.logbookreview.LogbookAdminInitialReviewActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:launchMode="singleTask" />
+        <activity
+            android:name=".views.logbookreview.LogbookThankYouActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:launchMode="singleTask" />
+        <activity
+            android:name=".views.formsFlow.AddTeamChecklistLogActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.ViewEditTeamChecklistActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.TeamsChecklistLogActivity"
+            android:exported="false" />
+        <activity
+            android:name=".repository.com.pegdesk.android.views.formsFlow.TeamChecklistActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.EditTeamChecklistActivity"
+            android:exported="false" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.TeamsChecklistSupervisorActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.AddTeamChecklistSupervisorActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.EditTeamChecklistSupervisorActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.TeamsChecklistOneActivity" />
+        <activity
+            android:name=".views.formsFlow.EditDeepCleanTicketActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.DeepCleanMainChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.DeepCleanTicketPreviewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.DeepCleanChartTicketsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.DeepCleanChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.CreateNewTicketDeepCleanChartActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.formsFlow.LogbookRestroomFormActivity"
+            android:exported="false" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.CreateRequestFormActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.RequestFormEditAndViewActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.formsFlow.UpdateMonthlyCostReportAndSummaryActivity" />
+        <activity android:name=".repository.com.pegdesk.android.views.safetymodule.VehicleInspectionCreateActivity"
+            android:configChanges="orientation|screenSize"
+            />
+        <activity android:name=".repository.com.pegdesk.android.views.safetymodule.GolfCartCreateActivity"
+            android:configChanges="orientation|screenSize"/>
+        <activity android:name=".repository.com.pegdesk.android.views.safetymodule.TrailerInspectionCreateActivity"
+            android:configChanges="orientation|screenSize"/>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="@string/map_key" />
+        <meta-data
+            android:name="io.branch.sdk.BranchKey"
+            android:value="@string/branch_key" /> <!-- <meta-data -->
+        <!-- android:name="firebase_crashlytics_collection_enabled" -->
+        <!-- android:value="false" /> -->
+        <!-- <meta-data -->
+        <!-- android:name="firebase_crashlytics_collection_enabled" -->
+        <!-- android:value="${crashlyticsCollectionEnabled}" /> -->
+        <service
+            android:name=".repository.com.pegdesk.android.helpers.PushListenerService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/inspectionCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_15x"
+            app:cardCornerRadius="@dimen/margin_8x"
+            app:cardElevation="@dimen/margin_15x"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ticketContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/card_dash_line_red">
+                <!--android:onClick="@{() -> viewmodel.doSOmeActionHere(ticket.account_id)}"-->
+
+                <ImageView
+                    android:id="@+id/imgLock"
+                    android:layout_width="@dimen/size_30"
+                    android:layout_height="@dimen/size_30"
+                    android:padding="@dimen/size_5"
+                    android:src="@drawable/ic_lock"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                </ImageView>
+
+                <TextView
+                    android:id="@+id/leaveId"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/emp_id_user_name"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/user_id"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="2000"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintTop_toTopOf="@id/leaveId">
+
+                </TextView>
+
+
+                <TextView
+                    android:id="@+id/txtDateCreated"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/jobs"
+                    app:layout_constraintRight_toLeftOf="@+id/txtDate"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/user_id" />
+
+
+                <TextView
+                    android:id="@+id/txtDate"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="20365987 Android"
+                    app:layout_constraintBottom_toBottomOf="@+id/txtDateCreated"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/labelBarrier"
+                    app:layout_constraintTop_toTopOf="@id/txtDateCreated" />
+
+
+                <TextView
+                    android:id="@+id/txtJob"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/full_name"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDateCreated" />
+
+                <TextView
+                    android:id="@+id/jobValueTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Frontline"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintTop_toTopOf="@id/txtJob" />
+
+                <TextView
+
+                    android:id="@+id/txtDesc"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/password"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtJob">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/formDescTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="2000"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintTop_toTopOf="@id/txtDesc">
+
+                </TextView>
+
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/labelBarrier"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_4x"
+                    app:barrierDirection="right"
+                    app:constraint_referenced_ids="leaveId,txtDateCreated,txtPriority,txtStatus,txtId,daysOpen,txtJob,txtDueDate,txtcreatedBy,txtDesc,reminderDate,reminderNotes,txtcancelledBy"
+                    tools:ignore="NotSibling"
+                    tools:layout_editor_absoluteX="372dp"
+                    tools:layout_editor_absoluteY="10dp" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/buttonLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/padding_10x"
+            android:paddingTop="@dimen/padding_4x"
+            android:paddingEnd="@dimen/padding_10x"
+            android:paddingBottom="@dimen/padding_4x"
+            app:layout_constraintTop_toBottomOf="@+id/inspectionCardView">
+            <RelativeLayout
+                android:id="@+id/shiftButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/availabilityButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_murron_button"
+                android:padding="@dimen/margin_2x"
+                android:layout_centerInParent="true">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/ivShift"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar_forms"
+                        app:tint="@color/white" />
+                    <TextView
+                        android:id="@+id/tvShift"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="@string/shift"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_toRightOf="@id/ivShift"
+                        android:maxLines="1"
+                        android:layout_marginLeft="@dimen/margin_2x" />
+                </RelativeLayout>
+            </RelativeLayout>
+           <!-- <RelativeLayout
+                android:id="@+id/viewButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/availabilityButton"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_murron_button"
+                android:padding="@dimen/margin_2x"
+                >
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/ivTimeSheet"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/time_sheet"
+                        android:layout_centerVertical="true">
+
+                    </ImageView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="Timecard"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_centerVertical="true"
+                        android:layout_toRightOf="@id/ivTimeSheet"
+
+
+                        />
+                </RelativeLayout>
+            </RelativeLayout>-->
+            <RelativeLayout
+                android:id="@+id/availabilityButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/viewButton"
+                app:layout_constraintStart_toEndOf="@+id/shiftButton"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_murron_button"
+                android:padding="@dimen/margin_2x"
+                android:layout_margin="@dimen/margin_2x"
+                >
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/ivAvl"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar"
+                        android:layout_centerVertical="true"
+                        app:tint="@color/white">
+
+                    </ImageView>
+
+                    <TextView
+                        android:id="@+id/tvAval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="@string/availability"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_centerVertical="true"
+                        android:layout_toRightOf="@id/ivAvl"
+                        android:maxLines="1"
+
+
+                        />
+                </RelativeLayout>
+                <!--  <Button
+                      style="@style/Button.Primary"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_margin="@dimen/margin_2x"
+                      android:background="@drawable/custom_murron_button"
+                      android:maxLines="2"
+                      android:padding="1dp"
+                      android:text="@string/availability"
+                      app:icon="@drawable/ic_calendar"
+                      >
+
+                  </Button>-->
+            </RelativeLayout>
+            <RelativeLayout
+                android:id="@+id/viewButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/availabilityButton"
+                app:layout_constraintEnd_toStartOf="@+id/flshiftButton"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_black_button"
+                android:padding="@dimen/margin_2x">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/ivTimeSheet"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/time_sheet"
+                        android:layout_centerVertical="true" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="Timecard"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_centerVertical="true"
+                        android:layout_toRightOf="@id/ivTimeSheet" />
+                </RelativeLayout>
+            </RelativeLayout>
+        <!--    <RelativeLayout
+                android:id="@+id/shiftButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/flshiftButton"
+                app:layout_constraintStart_toEndOf="@id/availabilityButton"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_murron_button"
+                android:padding="@dimen/margin_2x"
+                android:layout_centerInParent="true"
+                >
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+                    <ImageView
+                        android:id="@+id/ivShift"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar_forms"
+                        app:tint="@color/white"
+                        >
+                    </ImageView>
+
+                    <TextView
+                        android:id="@+id/tvShift"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="@string/shift"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_toRightOf="@id/ivShift"
+                        android:maxLines="1"
+                        android:layout_marginLeft="@dimen/margin_2x"
+
+                        />
+                </RelativeLayout>
+
+            </RelativeLayout>-->
+            <!--            <Button
+                            android:id="@+id/shiftButton"
+                            style="@style/Button.Primary"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_2x"
+                            android:padding="1dp"
+                            android:text="@string/shift"
+                            app:icon="@drawable/ic_calendar_forms"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/flshiftButton"
+                            app:layout_constraintStart_toEndOf="@id/availabilityButton"
+                            app:layout_constraintTop_toTopOf="parent" />-->
+            <RelativeLayout
+                android:id="@+id/flshiftButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/viewButton"
+                app:layout_constraintTop_toTopOf="parent"
+                android:background="@drawable/custom_murron_button"
+                android:padding="@dimen/margin_2x"
+                android:layout_centerInParent="true"
+                >
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/ivShifts"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/my_shifts"
+                        app:tint="@color/white"
+                        >
+                    </ImageView>
+
+                    <TextView
+                        android:id="@+id/tvShifts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="1dp"
+                        android:text="Shifts"
+                        android:textColor="@color/white"
+                        style="@style/TextView.Body3"
+                        android:layout_toRightOf="@id/ivShifts"
+                        android:maxLines="1"
+                        android:layout_marginLeft="@dimen/margin_2x"
+
+                        />
+                </RelativeLayout></RelativeLayout>
+            <!--  <Button
+                  android:id="@+id/flshiftButton"
+                  style="@style/Button.Primary"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_margin="@dimen/margin_2x"
+                  android:padding="1dp"
+                  android:text="Shifts"
+                  app:icon="@drawable/my_shifts"
+                  app:layout_constraintBottom_toBottomOf="parent"
+                  app:layout_constraintEnd_toEndOf="parent"
+                  app:layout_constraintStart_toEndOf="@id/shiftButton"
+                  app:layout_constraintTop_toTopOf="parent" />-->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

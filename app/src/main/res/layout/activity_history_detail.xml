@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_8x"
+    tools:context=".views.qrflow.HistoryDetailActivity">
+
+
+    <include
+        android:id="@+id/cleanedDetailToolBar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/areaNameTxt"
+        style="@style/TextView.Headline6"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/area"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cleanedDetailToolBar">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/lastCleanedTV"
+        style="@style/TextView.Rectangle.Box"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_50x"
+        android:layout_margin="@dimen/margin_6x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:gravity="center_vertical|center_horizontal"
+        android:paddingLeft="@dimen/margin_10x"
+        android:text="@string/last_clean"
+        app:layout_constraintTop_toBottomOf="@+id/areaNameTxt">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/nxtScheduleTV"
+        style="@style/TextView.Rectangle.Box"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_50x"
+        android:layout_margin="@dimen/margin_6x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:gravity="center_vertical|center_horizontal"
+        android:paddingLeft="@dimen/margin_10x"
+        android:text="@string/next_schedule"
+        app:layout_constraintTop_toBottomOf="@+id/lastCleanedTV">
+
+    </TextView>
+
+
+    <TextView
+        android:id="@+id/txtPastService"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_marginTop="@dimen/margin_2x"
+        android:text="@string/past_service"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/nxtScheduleTV">
+
+    </TextView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/pastSerRv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_5x"
+        android:padding="@dimen/margin_5x"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtPastService">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+    <Button
+        android:id="@+id/loadMoreBut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/pastSerRv"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/load_more">
+
+    </Button>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

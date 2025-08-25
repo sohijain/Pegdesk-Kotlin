@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="spinner_entries">
+        <item>Yes</item>
+        <item>No</item>
+        <!-- Add more items as needed -->
+    </string-array>
+    <string-array name="building_profile_areas">
+        <item>Restrooms</item>
+        <item>Urinals</item>
+        <item>Toilets</item>
+        <item>Sinks</item>
+        <item>Fountains</item>
+        <item>Showers</item>
+        <item>Carpet sq. ft.</item>
+        <item>Tile sq. ft.</item>
+        <item>Common Area sq. ft.</item>
+        <item>Total rooms</item>
+        <item>Stairwells</item>
+        <item>Room rotation</item>
+        <item>Storage</item>
+        <item>Equipment</item>
+        <item>Other-Terazzo</item>
+        <item>Area sq. ft.</item>
+
+    </string-array>
+
+
+    <string-array name="building_profile_yesno">
+        <item>Yes</item>
+        <item>No</item>
+    </string-array>
+
+    <string-array name="building_profile_options">
+        <item>Decrease labor</item>
+        <item>Improve quality</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="building_profile_schedules">
+        <item>Monday - Friday</item>
+        <item>Sunday - Thursday</item>
+        <item>24/7</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="building_profile_times">
+        <item>5:00 p.m.</item>
+        <item>5:30 p.m.</item>
+        <item>6:00 p.m.</item>
+        <item>Other</item>
+    </string-array>
+
+</resources>

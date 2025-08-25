@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/txtScale"
+                style="@style/QuestionBlackText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5sp"
+                android:text="Step 4"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#c8c8c9"
+                android:layout_marginTop="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtScale"/>
+
+
+            <TextView
+                android:id="@+id/tvFrontlineUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_15"
+                android:text="@string/timecard_employee_name"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtScale" />
+
+            <EditText
+                android:id="@+id/frontlineName"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Harry"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:padding="@dimen/padding_10x"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvFrontlineUser" />
+
+            <TextView
+                android:id="@+id/empSign_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/emp_sign"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/frontlineName" />
+
+            <com.github.gcacace.signaturepad.views.SignaturePad
+                android:id="@+id/empSignValue"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginTop="@dimen/value_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/empSign_title"
+                android:background="@drawable/custom_rectangle">
+
+            </com.github.gcacace.signaturepad.views.SignaturePad>
+
+            <Button
+                android:id="@+id/clearEmpSignButton"
+                style="@style/Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/margin_16x"
+                android:layout_marginTop="@dimen/margin_32x"
+                android:text="@string/clear_signature"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/empSignValue" />
+
+
+
+
+            <TextView
+                android:id="@+id/clock_in_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="Date signed"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/clearEmpSignButton" />
+
+            <EditText
+                android:id="@+id/empDateSigned"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="12-12-2024"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:padding="@dimen/padding_10x"
+                android:cursorVisible="false"
+                android:focusable="false"
+                app:drawableEndCompat="@drawable/baseline_calendar_month_24"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/clock_in_title" />
+
+            <TextView
+                android:id="@+id/meal_clock_out_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="Supervisor/Manager Name"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/empDateSigned" />
+
+            <AutoCompleteTextView
+                android:id="@+id/supervisorNameAutoTv"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Supervisor/Manager Name"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:padding="@dimen/padding_10x"
+                android:focusable="false"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/meal_clock_out_title" />
+
+            <TextView
+                android:id="@+id/supervisorManagSignTxt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/sup_manager_sign"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/supervisorNameAutoTv" />
+
+            <com.github.gcacace.signaturepad.views.SignaturePad
+                android:id="@+id/supervisorManagSignValue"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginTop="@dimen/value_label"
+                app:penColor="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/supervisorManagSignTxt"
+                android:background="@drawable/custom_rectangle">
+
+            </com.github.gcacace.signaturepad.views.SignaturePad>
+            <TextView
+                android:id="@+id/clock_out_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="Date Signed"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/supervisorManagSignValue" />
+
+            <TextView
+                android:id="@+id/supervisorDateSignedTv"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="12-12-2024"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:focusable="false"
+                android:cursorVisible="false"
+                android:padding="@dimen/padding_10x"
+                app:drawableEndCompat="@drawable/baseline_calendar_month_24"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/clock_out_title" />
+
+
+            <TextView
+                android:id="@+id/reason_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="Payroll Name"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/supervisorDateSignedTv" />
+
+            <TextView
+                android:id="@+id/payroll_name"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Payroll Name"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:padding="@dimen/padding_10x"
+                android:focusable="false"
+                app:drawableEndCompat="@drawable/baseline_calendar_month_24"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/reason_title" />
+
+            <TextView
+                android:id="@+id/paroll_sign_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/payroll_sign"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/payroll_name" />
+
+            <com.github.gcacace.signaturepad.views.SignaturePad
+                android:id="@+id/payroll_sign"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginHorizontal="@dimen/margin_16x"
+                android:layout_marginTop="@dimen/value_label"
+                app:penColor="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/paroll_sign_title"
+                android:background="@drawable/custom_rectangle">
+
+            </com.github.gcacace.signaturepad.views.SignaturePad>
+
+
+            <TextView
+                android:id="@+id/date_payell_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="Date Signed"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/payroll_sign" />
+
+            <EditText
+                android:id="@+id/payroll_date_sign"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="12-12-2024"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:padding="@dimen/padding_10x"
+                android:focusable="false"
+                android:cursorVisible="false"
+                app:drawableEndCompat="@drawable/baseline_calendar_month_24"
+                android:drawableEnd="@drawable/ic_down_aero"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/date_payell_title" />
+
+            <com.wang.avi.AVLoadingIndicatorView
+                android:id="@+id/loader"
+                style="@style/AVLoadingIndicatorView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:visibility="gone"
+                app:indicatorColor="@color/maroon"
+                app:indicatorName="BallSpinFadeLoaderIndicator" />
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

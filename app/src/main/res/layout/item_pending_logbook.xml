@@ -1,0 +1,333 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_height="wrap_content"
+    android:layout_width="match_parent">
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inspectionCardView"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_4x"
+        android:layout_width="match_parent"
+        app:cardCornerRadius="@dimen/margin_8x"
+        app:cardPreventCornerOverlap="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:cardUseCompatPadding="true">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/ticketContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dashline"
+            android:padding="@dimen/padding_8x">
+            <!--android:onClick="@{() -> viewmodel.doSOmeActionHere(ticket.account_id)}"-->
+
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineCenter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".43" />
+
+            <TextView
+                android:id="@+id/txtJob"
+                style="@style/TextView.List.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/jobName"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <TextView
+                android:id="@+id/jobValueTxt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/txtJob"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+                />
+
+            <TextView
+
+                android:id="@+id/logTxt"
+                style="@style/TextView.List.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Log ID:"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob">
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/logsId"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/logTxt"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob"
+                android:textColor="@color/primary"
+
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtLogbook"
+                style="@style/TextView.List.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/log_name"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/logTxt">
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/logbbokNameTv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtLogbook"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtlId"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/logbook_id"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtLogbook">
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/logbookIdTv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtlId"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtStatus"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/review_status"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtlId">
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/txtReviewStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtStatus"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtSchDate"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/schedule_date_head"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtStatus"
+
+                >
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/txtScheduleDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtSchDate"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/size_14"
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtCriticalLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/critical"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtSchDate"
+
+                >
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/txtCritical"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtCriticalLabel"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/size_14"
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/txtPDFLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Playbook PDF:"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtCritical"
+
+                >
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Value"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/pdf_link"
+                android:layout_width="0dp"
+                android:text="PDF Link"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/txtPDFLabel"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/size_14"
+                >
+
+            </TextView>
+
+            <TextView
+
+                android:id="@+id/click_title"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Click Here:"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtPDFLabel"
+
+                >
+
+            </TextView>
+
+            <com.google.android.material.button.MaterialButton
+                app:layout_constraintEnd_toEndOf="parent"
+                android:id="@+id/reviews"
+                app:backgroundTint="#fff"
+                android:fontFamily="@font/optimabold"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tap Here To Review"
+                android:textAllCaps="false"
+                android:textAlignment="center"
+                app:iconGravity="textStart"
+                android:gravity="center"
+                app:icon="@drawable/click"
+                app:iconTint="@color/blue"
+                android:layout_marginTop="@dimen/height_10x"
+                app:layout_constraintTop_toTopOf="@id/click_title"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                android:textColor="@color/blue"
+                android:textSize="@dimen/padding_16x">
+
+            </com.google.android.material.button.MaterialButton>
+
+            <Button
+                android:id="@+id/scanQRButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_qr"
+                app:icon="@drawable/ic_baseline_remove_red_eye_24"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/reviews"
+                android:layout_margin="@dimen/margin_20x"
+               >
+
+            </Button>
+            <Button
+                android:id="@+id/viewButtonLog"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/view"
+                app:icon="@drawable/ic_baseline_remove_red_eye_24"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/scanQRButton"
+                android:layout_marginLeft="@dimen/margin_20x"
+                android:layout_marginRight="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_8x"
+               >
+
+            </Button>
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

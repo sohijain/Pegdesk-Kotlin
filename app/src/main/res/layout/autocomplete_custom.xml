@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/dropdownListPreferredItemHeight"
+    android:id="@+id/any_id"
+    android:fontFamily="@font/abel_regular"
+    android:textSize="15sp"
+    android:singleLine="true"
+    android:ellipsize="marquee"
+    android:paddingLeft="@dimen/height_10x"
+    android:textColor="@color/black"/>

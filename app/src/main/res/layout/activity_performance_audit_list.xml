@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.PerformanceAuditListActivity">
+    <include
+        android:id="@+id/toolbarPerformanceAudit"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:layout_width="match_parent"
+        android:id="@+id/swipeRefreshLayout"
+        app:layout_constraintTop_toBottomOf="@+id/toolbarPerformanceAudit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/margin_50x"
+        app:layout_constraintTop_toBottomOf="@+id/toolbarPerformanceAudit">
+
+        <RelativeLayout
+            android:id="@+id/relative_search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EBF0F7"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/padding_20x">
+
+
+                <LinearLayout
+                    android:id="@+id/dateSelfAuditLinear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/height_15x"
+                    android:weightSum="2">
+
+                    <EditText
+                        android:id="@+id/tv_from_date"
+                        style="@style/EditText.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/margin_5x"
+                        android:layout_weight="1"
+                        android:background="@color/white"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:hint="@string/from_date"
+                        android:inputType="date"
+                        android:padding="@dimen/padding_5x" />
+
+                    <ImageView
+                        android:id="@+id/ivDate"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:src="@drawable/ic_calendar_forms"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <EditText
+                        android:id="@+id/tv_to_date"
+                        style="@style/EditText.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_10x"
+                        android:layout_weight="1"
+                        android:background="@color/white"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:hint="@string/to_date"
+                        android:inputType="date"
+                        android:padding="@dimen/padding_5x" />
+
+                    <ImageView
+                        android:id="@+id/ivtoDataDelete"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginStart="@dimen/margin_10x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:src="@drawable/ic_calendar_forms"
+                        android:visibility="visible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_20x"
+                    android:gravity="center"
+                    android:weightSum="2">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/goButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/height_35x"
+                        android:background="@drawable/number_background_selected"
+                        android:fontFamily="@font/optimabold"
+                        android:text="@string/go"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white" />
+
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/resetButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/height_35x"
+                        android:layout_marginStart="@dimen/margin_10x"
+                        android:background="@drawable/background_button_cancel"
+                        android:fontFamily="@font/optimabold"
+                        android:padding="@dimen/padding_5x"
+                        android:text="@string/reset"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </RelativeLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/relative_search">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvList"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:padding="@dimen/padding_10x"
+                android:paddingBottom="@dimen/padding_20x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvNoData"
+                style="@style/TextView.List.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/padding_2x"
+                android:text="No Performance Audit List Found"
+                android:textColor="@color/dark_gray"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/buttonAddPerformanceAudit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_20x"
+            android:backgroundTint="@color/primary"
+            android:src="@drawable/ic_add"
+            app:contentDescription="floating add"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#E7EEF5"
+    android:padding="@dimen/padding_8x">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".5" />
+
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:background="@drawable/custom_button_corner"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RadioButton
+            android:id="@+id/internalRadioBut"
+            style="@style/RadioButton.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/internal">
+
+        </RadioButton>
+
+        <RadioButton
+            android:id="@+id/externalRadioBut"
+            style="@style/RadioButton.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/external"/>
+
+
+    </RadioGroup>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        app:layout_constraintTop_toBottomOf="@id/radioGroup"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:cursorVisible="true"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:drawableStart="@drawable/search"
+        android:hint="@string/search_by_pickup_id"
+        android:id="@+id/fullfilmentManagerET"/>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        app:layout_constraintTop_toBottomOf="@id/fullfilmentManagerET"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:cursorVisible="true"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:drawableStart="@drawable/search"
+        android:hint="@string/search_by_statuss"
+        android:id="@+id/approverET"/>
+
+
+
+    <EditText
+        app:layout_constraintTop_toBottomOf="@id/approverET"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:cursorVisible="true"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:hint="@string/ticket_title"
+        android:visibility="gone"
+        android:id="@+id/idTitle"/>
+
+
+    <Spinner
+        android:id="@+id/statusSpinner"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:prompt="@string/search_by_approvers"
+        android:hint="@string/search_by_approvers"
+        app:layout_constraintTop_toBottomOf="@+id/idTitle"/>
+
+    <EditText
+        android:id="@+id/idET"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:cursorVisible="true"
+        android:hint="@string/ID"
+        android:imeOptions="actionDone"
+        android:inputType="number"
+        app:layout_constraintTop_toBottomOf="@id/statusSpinner" />
+
+
+
+
+    <Button
+        android:id="@+id/resetBut"
+        style="@style/Button.Black"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:text="@string/reset"
+        android:layout_marginStart="@dimen/size_40"
+        app:layout_constraintLeft_toRightOf="@+id/guidelineCenter"
+        app:layout_constraintTop_toBottomOf="@+id/idET" />
+
+    <Button
+        android:id="@+id/goBut"
+        style="@style/Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_height="wrap_content"
+        android:text="@string/go"
+        app:layout_constraintEnd_toStartOf="@id/resetBut"
+        app:layout_constraintTop_toBottomOf="@+id/idET" />
+
+    <Button
+        android:id="@+id/backBut"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_height="wrap_content"
+        android:text="@string/bac"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/moreFiltersBut" />
+
+
+
+
+    <Button
+        android:id="@+id/moreFiltersBut"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_height="wrap_content"
+        android:text="@string/more_filters"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@+id/goBut"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/statusSpinner" />
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/llCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_8x"
+        app:layout_constraintTop_toBottomOf="@id/moreFiltersBut"
+        android:visibility="gone"
+        >
+        <TextView
+            android:id="@+id/tvOpenCount"
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:background="@drawable/bg_count"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/padding_4x"
+            android:paddingVertical="@dimen/padding_8x"
+            android:text="@string/open"
+            android:visibility="visible"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:textSize="15sp"/>
+        <TextView
+            android:id="@+id/tvAcceptCount"
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:background="@drawable/bg_count"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/padding_4x"
+            android:paddingVertical="@dimen/padding_8x"
+            android:text="@string/accepted_"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/fgfg"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:textSize="15sp"/>
+        <TextView
+            android:id="@+id/tvResolveCount"
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:background="@drawable/bg_count"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/padding_4x"
+            android:paddingVertical="@dimen/padding_8x"
+            android:text="@string/resolved"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/fgfg"
+            android:layout_weight="1"
+            android:singleLine="true"
+            android:textSize="15sp"/>
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

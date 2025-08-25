@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.SelfAuditActivity">
+
+    <include
+        android:id="@+id/toolbarSelfAudit"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarSelfAudit">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/bulkStorageConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/locationConstraint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/edit_text_selector"
+                    android:padding="@dimen/padding_15x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/customerTv"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/customer_label"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/selectCustomerEt"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Select Customer"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/customerTv" />
+
+                    <TextView
+                        android:id="@+id/jobTv"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:text="@string/job_labels"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/selectCustomerEt" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/jobEt"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Job"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/jobTv" />
+
+                    <TextView
+                        android:id="@+id/infoTv"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:text="@string/info_label"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/jobEt" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/infoEt"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Info"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/infoTv" />
+
+
+
+                    <TextView
+                        android:id="@+id/locationTv"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:text="@string/location_labels"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/infoEt" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/locationEt"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Customer Info"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/locationTv" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/collectionSpecialistTv"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    android:text="@string/collection_specialist"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/locationConstraint" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/collectionConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/bulkStorageConstraint">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/collectionSpecialistList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_10x"
+                    android:paddingBottom="@dimen/padding_20x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <TextView
+                android:id="@+id/restroomSpecialistTv"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:text="@string/restroom_specialist"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/collectionConstraint" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/restroomConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/restroomSpecialistTv">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/restroomSpecialistList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_10x"
+                    android:paddingBottom="@dimen/padding_20x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/utilitySpecialistTv"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:text="@string/utility_specialist"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/restroomConstraint" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/utilityConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/utilitySpecialistTv">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/utilitySpecialistList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_10x"
+                    android:paddingBottom="@dimen/padding_20x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/vacuumSpecialistTv"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:text="@string/vacuum_specialist"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/utilityConstraint" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/vacuumConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/vacuumSpecialistTv">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/vacuumSpecialistList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_10x"
+                    android:paddingBottom="@dimen/padding_20x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/supervisorSpecialistTv"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:text="@string/supervisor"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/vacuumConstraint" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/supervisorConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/supervisorSpecialistTv">
+
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/supervisorSpecialistList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_10x"
+                    android:paddingBottom="@dimen/padding_20x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_20x"
+                android:weightSum="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/supervisorConstraint">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelButtonSelfAudit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_button_cancel"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/submitButtonSelfAudit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/submit"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintWidth_percent="0.48" />
+
+            </LinearLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

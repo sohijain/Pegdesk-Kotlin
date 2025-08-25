@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.payroll.EditLeaveRequestActivity">
+
+
+
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/edit_leavereq_toolbar"
+                layout="@layout/toolbar_base"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+            </include>
+
+            <TextView
+                android:id="@+id/jobLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/leave_type"
+                android:layout_marginTop="@dimen/value_label"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/edit_leavereq_toolbar"/>
+
+            <TextView
+                android:id="@+id/jobLabel1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="*"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/jobLabel"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/leaveTypeAutoTV"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                app:layout_constraintTop_toBottomOf="@+id/jobLabel">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <TextView
+                android:id="@+id/dateDeliveryLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/time_dur"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/leaveTypeAutoTV"/>
+
+            <RadioGroup
+                android:id="@+id/durationRadioGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="@dimen/height_10x"
+                app:layout_constraintStart_toEndOf="@+id/dateDeliveryLabel"
+                app:layout_constraintTop_toBottomOf="@+id/leaveTypeAutoTV">
+
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/edit_full_day"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:text="@string/full_day">
+
+                </RadioButton>
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/edit_half_day"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:text="@string/partial_day">
+
+                </RadioButton>
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/dateDeliveryTV"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/height_10x"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawablePadding="@dimen/size_5"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:fontFamily="@font/roboto_regular"
+                android:gravity="center_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryLabel">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/startDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/start_date"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV"/>
+
+            <TextView
+                android:id="@+id/jobLabel3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="visible"
+
+                app:layout_constraintStart_toEndOf="@+id/startDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/startDateTv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="08/08/2023"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/end_date"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintStart_toStartOf="@+id/endDateTV"
+                app:layout_constraintTop_toTopOf="@+id/startDateLabel"/>
+
+            <TextView
+                android:id="@+id/jobLabel4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="visible"
+
+                app:layout_constraintStart_toEndOf="@+id/endDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endDateTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="08/08/2023"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/startDateTv"
+                app:layout_constraintTop_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/start_time"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV"/>
+
+            <TextView
+                android:id="@+id/startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:visibility="gone"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/startTimeTv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:visibility="gone"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/end_time"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV"
+                app:layout_constraintStart_toStartOf="@+id/endTimeTV" />
+
+            <TextView
+                android:id="@+id/endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/dateDeliveryTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:visibility="gone"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/startTimeTv"
+                app:layout_constraintTop_toBottomOf="@+id/endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/partialstartDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/start_date"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startTimeTv"/>
+
+            <TextView
+                android:id="@+id/partialjobLabel3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/partialstartDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/startTimeTv">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/partialStartDateTv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="08/08/2023"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/partialstartDateLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/partialEndDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/end_date"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@+id/partialEndDateTV"
+                app:layout_constraintTop_toBottomOf="@+id/endTimeTV"/>
+
+            <TextView
+                android:id="@+id/partialJobLabel4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/partialEndDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/endTimeTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/partialEndDateTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="08/08/2023"
+                android:visibility="gone"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintTop_toBottomOf="@+id/partialEndDateLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/additi_tv"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/additional_info"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startDateTv"/>
+
+            <EditText
+                android:id="@+id/additional_info_tv"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_80x"
+                android:layout_marginTop="@dimen/height_10x"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/additional_info_hint"
+                android:fontFamily="@font/roboto_regular"
+                android:gravity="start"
+                android:cursorVisible="true"
+                android:paddingTop="@dimen/height_10x"
+                app:layout_constraintTop_toBottomOf="@+id/additi_tv"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAttachment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_10x"
+                android:gravity="center"
+                android:textAllCaps="false"
+                android:background="@drawable/btn_bag"
+                app:icon="@drawable/ic_baseline_camera_alt_24"
+                app:iconTint="@color/black"
+                android:textColor="@color/black"
+                app:backgroundTint="@null"
+                android:text="@string/take_photo"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/additional_info_tv" />
+
+            <TextView
+                android:id="@+id/attachmentTvLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/upload_attach"
+                android:textColor="@color/primary"
+                app:layout_constraintTop_toBottomOf="@id/btnAttachment"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:drawableStart="@drawable/ic_attachments"
+                android:drawableTint="@color/primary"
+                app:layout_constraintStart_toStartOf="parent"
+                android:drawablePadding="@dimen/padding_2x" />
+
+
+
+            <TextView
+                android:id="@+id/star"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/attachmentTvLabel"
+                app:layout_constraintTop_toBottomOf="@+id/btnAttachment"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/editLeaveAttachmentsRV"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintHeight_percent=".13"
+                app:layout_constraintTop_toBottomOf="@id/attachmentTvLabel" />
+
+
+
+            <TextView
+                android:id="@+id/top_site"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/job"
+                android:visibility="visible"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/editLeaveAttachmentsRV"/>
+
+            <TextView
+                android:id="@+id/star2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:visibility="visible"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/top_site"
+                app:layout_constraintTop_toBottomOf="@+id/editLeaveAttachmentsRV">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/editLeaveJobAutoCompleteTv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:visibility="visible"
+                android:drawableEnd="@drawable/drop_down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/select"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/top_site"
+                app:layout_constraintWidth_percent="0.5">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <TextView
+                android:id="@+id/depart"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/department"
+                app:layout_constraintStart_toStartOf="@+id/department_tv"
+                app:layout_constraintTop_toTopOf="@+id/top_site"/>
+
+            <TextView
+                android:id="@+id/jobLabel5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/depart"
+                app:layout_constraintTop_toBottomOf="@+id/editLeaveAttachmentsRV">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/department_tv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:drawableEnd="@drawable/drop_down_arrow"
+                android:gravity="center_vertical"
+                android:hint="@string/select"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintTop_toBottomOf="@+id/depart"
+                app:layout_constraintWidth_percent="0.46">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+
+
+            <TextView
+                android:id="@+id/manager_lable"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/manager_name_col"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/department_tv"/>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/manager_name_tv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/manager_lable"
+                app:layout_constraintWidth_percent="0.5">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <TextView
+                android:id="@+id/manager_mail_lable"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/manager_mail_col"
+                app:layout_constraintBottom_toBottomOf="@+id/manager_lable"
+                app:layout_constraintStart_toStartOf="@+id/manager_mail_tv"
+                app:layout_constraintTop_toTopOf="@+id/manager_lable"/>
+
+            <TextView
+                android:id="@+id/manager_mail_tv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:gravity="center_vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/manager_name_tv"
+                app:layout_constraintTop_toBottomOf="@+id/manager_lable"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <Button
+                android:id="@+id/cancelButton"
+                style="@style/Button.Black"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel"
+                android:textAllCaps="true"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/submitButton"
+                app:layout_constraintTop_toBottomOf="@id/manager_name_tv"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <Button
+                android:id="@+id/submitButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/update"
+                android:textAllCaps="true"
+                android:layout_marginStart="@dimen/margin_8x"
+                app:layout_constraintStart_toEndOf="@id/cancelButton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/cancelButton"/>
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+
+
+</RelativeLayout>

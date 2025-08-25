@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".repository.com.pegdesk.android.views.payrollsecondphase.CreateSwapRequest">
+
+    <include
+        android:id="@+id/editShiftDetailScreen"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_10x"
+        android:padding="@dimen/size_5"
+        android:background="@drawable/border_corner"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editShiftDetailScreen">
+
+        <TextView
+            android:id="@+id/Job"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Job: "
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/JobValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Netflix"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/Job" />
+
+        <TextView
+            android:id="@+id/jobAddress"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Job Address:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/Job" />
+
+        <TextView
+            android:id="@+id/jobAddressValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="123, Mount Road , CA "
+            android:textColor="@color/black"
+            app:layout_constraintBottom_toBottomOf="@+id/jobAddress"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/jobAddress" />
+
+        <TextView
+            android:id="@+id/dateValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Oct 23, 2023"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/date" />
+
+        <TextView
+            android:id="@+id/date"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Date:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="@+id/jobAddress"
+            app:layout_constraintTop_toBottomOf="@+id/jobAddress" />
+
+        <TextView
+            android:id="@+id/shiftTiming"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Shift Timings:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/date" />
+
+        <TextView
+            android:id="@+id/shiftTimingValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="9 AM - 6AM (PST)"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/shiftTiming" />
+
+        <TextView
+            android:id="@+id/notes"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Notes:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/shiftTiming" />
+
+        <TextView
+            android:id="@+id/notesValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Clean the 3rd Floor Corridor"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/notes" />
+
+        <TextView
+            android:id="@+id/assignee"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Assignee:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/notes" />
+
+        <TextView
+            android:id="@+id/assigneeValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Johan"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/assignee" />
+
+        <TextView
+            android:id="@+id/swapStatus"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="Swap Status:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/assignee" />
+
+        <TextView
+            android:id="@+id/swapStatusValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Requested"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/swapStatus" />
+
+        <TextView
+            android:id="@+id/selectSwappingEmployee"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/myshift_swap_emp"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/swapStatus" />
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/selectSwappingEmployeeValueTxt"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_rectangle_ash"
+            android:padding="@dimen/padding_5x"
+            android:hint="Select"
+            android:textColor="@color/black"
+            app:drawableEndCompat="@drawable/down_arrow"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/selectSwappingEmployee" />
+
+        <TextView
+            android:id="@+id/shiftSwapDate"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="Shift Swap Date:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectSwappingEmployee" />
+
+        <TextView
+            android:id="@+id/shiftSwapDateValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_rectangle_ash"
+            android:padding="@dimen/padding_5x"
+            android:hint="Date"
+            android:textColor="@color/black"
+            app:drawableEndCompat="@drawable/calendar"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/shiftSwapDate" />
+
+        <TextView
+            android:id="@+id/availswift"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="Available Shift:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/shiftSwapDate" />
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/selectavailswift"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_rectangle_ash"
+            android:padding="@dimen/padding_5x"
+            android:hint="Select"
+            android:focusable="false"
+            android:textColor="@color/black"
+            app:drawableEndCompat="@drawable/down_arrow"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/availswift" />
+
+        <TextView
+            android:id="@+id/selectShiftTime"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="Select Shift Time:"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/selectavailswift" />
+
+        <TextView
+            android:id="@+id/shiftSwapTimeValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_5x"
+            android:maxLines="5"
+            android:textColor="@color/blue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/selectShiftTime" />
+
+        <TextView
+            android:id="@+id/reasonForSwapping"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/myshift_swap_res"
+            app:layout_constraintRight_toLeftOf="@id/labelBarrier"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/shiftSwapTimeValueTxt" />
+
+        <EditText
+            android:id="@+id/reasonForSwappingValueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:maxLines="10"
+            android:padding="@dimen/padding_5x"
+            android:hint="Type here"
+            android:background="@drawable/custom_rectangle_ash"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/reasonForSwapping" />
+
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labelBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4x"
+            app:barrierDirection="right"
+            app:constraint_referenced_ids="Job,jobAddress,date,shiftTiming,selectSwappingEmployee, selectShiftTime,shiftSwapDate" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_30x"
+        android:weightSum="2"
+        app:layout_constraintTop_toBottomOf="@+id/constraint">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/cancelButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_15x"
+            android:layout_marginEnd="@dimen/margin_10x"
+            android:layout_weight="1"
+            android:background="@drawable/custom_black_button"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintWidth_percent="0.48" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/saveButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/height_15x"
+            android:layout_weight="1"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/submit"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.48" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
+

@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.SetupDays">
+
+    <include
+        android:id="@+id/toolbarSetUp"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarSetUp">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/createSetUp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <EditText
+                    android:id="@+id/etType"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:cursorVisible="true"
+                    android:hint="Day"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/setUp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_15x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/createSetUp">
+
+
+                <EditText
+                    android:id="@+id/cleanElevator"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:cursorVisible="true"
+                    android:textSize="14sp"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="CLEAN ELEVATOR WALLS AND MOP FLOORS"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <TextView
+                    android:id="@+id/tvTime"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/cleanElevator" />
+
+                <TextView
+                    android:id="@+id/etTime"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime" />
+
+                <TextView
+                    android:id="@+id/tvNotes"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime" />
+
+                <EditText
+                    android:id="@+id/etNotes"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes" />
+
+                <View
+                    android:id="@+id/view"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes" />
+
+                <EditText
+                    android:id="@+id/core"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="CORE I DETAIL MOP DETAIL STAIR RECYCLE"
+                    android:textAlignment="center"
+                    android:textSize="14sp"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view" />
+
+                <TextView
+                    android:id="@+id/tvTime2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core" />
+
+
+                <TextView
+                    android:id="@+id/etTime2"
+                    app:layout_constraintTop_toBottomOf="@id/tvTime2"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    tools:layout_editor_absoluteX="52dp"
+                    tools:layout_editor_absoluteY="7dp" />
+
+                <TextView
+                    android:id="@+id/tvNotes2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime2" />
+
+                <EditText
+                    android:id="@+id/etNotes2"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes2" />
+
+                <View
+                    android:id="@+id/view2"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes2" />
+
+                <EditText
+                    android:id="@+id/core2"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="8dp"
+                    android:cursorVisible="true"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="CORE II SPOT CLEAN"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view2" />
+
+                <TextView
+                    android:id="@+id/tvTime3"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core2" />
+
+                <TextView
+                    android:id="@+id/etTime3"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime3" />
+
+                <TextView
+                    android:id="@+id/tvNotes3"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime3" />
+
+                <EditText
+                    android:id="@+id/etNotes3"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes3" />
+
+                <View
+                    android:id="@+id/view3"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes3" />
+
+                <EditText
+                    android:id="@+id/core3"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="CORE III SPOT CLEAN"
+                    android:textSize="14sp"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view3" />
+
+                <TextView
+                    android:id="@+id/tvTime4"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core3" />
+
+                <TextView
+                    android:id="@+id/etTime4"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime4" />
+
+                <TextView
+                    android:id="@+id/tvNotes4"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime4" />
+
+                <EditText
+                    android:id="@+id/etNotes4"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes4" />
+
+                <View
+                    android:id="@+id/view4"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes4" />
+
+                <EditText
+                    android:id="@+id/core4"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:hint="CORE IV SPOT CLEAN"
+                    android:textSize="14sp"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view4" />
+
+                <TextView
+                    android:id="@+id/tvTime5"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core4" />
+
+                <TextView
+                    android:id="@+id/etTime5"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime5" />
+
+                <TextView
+                    android:id="@+id/tvNotes5"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime5" />
+
+                <EditText
+                    android:id="@+id/etNotes5"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes5" />
+
+                <View
+                    android:id="@+id/view5"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes5" />
+
+                <EditText
+                    android:id="@+id/core5"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:hint="REMOVE ALL TRASH TO DUMPSTER"
+                    android:textSize="14sp"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view5" />
+
+                <TextView
+                    android:id="@+id/tvTime6"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core5" />
+
+                <TextView
+                    android:id="@+id/etTime6"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime6" />
+
+                <TextView
+                    android:id="@+id/tvNotes6"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime6" />
+
+                <EditText
+                    android:id="@+id/etNotes6"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes6" />
+
+                <View
+                    android:id="@+id/view6"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes6" />
+
+
+                <EditText
+                    android:id="@+id/core6"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:hint="REMOVE ALL TRASH TO DUMPSTER"
+                    android:textSize="14sp"
+                    android:visibility="gone"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:textAlignment="center"
+                    android:textColorHint="@color/text_color"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/view6" />
+
+                <TextView
+                    android:id="@+id/tvTime7"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Time"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/core6" />
+
+                <TextView
+                    android:id="@+id/etTime7"
+                    style="@style/TextView.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="10dp"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTime7" />
+
+                <TextView
+                    android:id="@+id/tvNotes7"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Notes"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etTime7" />
+
+                <EditText
+                    android:id="@+id/etNotes7"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="70dp"
+                    android:layout_marginTop="10dp"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="top"
+                    android:hint="@string/type_here"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes7" />
+
+                <View
+                    android:id="@+id/view7"
+                    android:visibility="gone"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/edit_text_selector"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etNotes7" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/addsubmit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginBottom="@dimen/margin_50x"
+                android:background="@drawable/custom_murron_button"
+                android:fontFamily="@font/optimabold"
+                android:text="Submit"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/setUp"
+                app:layout_constraintWidth_percent="0.48" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/addcancel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginBottom="@dimen/margin_50x"
+                android:visibility="gone"
+                android:background="@drawable/background_button_cancel"
+                android:fontFamily="@font/optimabold"
+                android:text="@string/cancel"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/addsubmit"
+                app:layout_constraintWidth_percent="0.48" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.inventoryflow.SubmitAssetFormActivity">
+
+    <include
+        android:id="@+id/submit_asset_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/scanConst"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_10x"
+        android:background="@drawable/custom_rectangle_ash"
+        app:layout_constraintTop_toBottomOf="@+id/submit_asset_toolbar">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineBegin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@dimen/margin_20x"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </androidx.constraintlayout.widget.Guideline>
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineEnd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="@dimen/margin_20x"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </androidx.constraintlayout.widget.Guideline>
+
+        <TextView
+            android:id="@+id/jobLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/job_name"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/jobAutoTV"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/job"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@+id/jobLabel">
+
+        </com.pegdesk.android.ui.InstantAutoComplete>
+
+        <TextView
+            android:id="@+id/dateDeliveryLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:visibility="gone"
+            android:text="@string/date_time_purchased"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintTop_toBottomOf="@+id/jobAutoTV">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/datePurechasedTV"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:background="@drawable/custom_rectangle_ash"
+            android:drawablePadding="@dimen/size_5"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            android:fontFamily="@font/roboto_regular"
+            android:gravity="center_vertical"
+            android:hint="@string/select"
+            android:backgroundTint="@color/divider_color"
+            app:layout_constraintTop_toBottomOf="@+id/dateDeliveryLabel">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/detailDescLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/detailed_desc"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintTop_toBottomOf="@+id/datePurechasedTV">
+
+        </TextView>
+
+        <EditText
+            android:id="@+id/detailDescET"
+            style="@style/EditText.Multiline.Square"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:hint="@string/type_here"
+            android:visibility="gone"
+            android:paddingTop="@dimen/size_40"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@+id/detailDescLabel">
+
+        </EditText>
+
+        <Button
+            android:id="@+id/submitBut"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/etComments"
+            android:layout_marginTop="@dimen/margin_20x"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            android:textAllCaps="false"
+            app:layout_constraintWidth_percent="0.5"
+            android:text="@string/submit">
+
+        </Button>
+
+        <TextView
+            android:id="@+id/locationLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/select_location"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintTop_toBottomOf="@+id/jobAutoTV">
+
+        </TextView>
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/locationsAutoTV"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/select_location"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@+id/locationLabel">
+
+        </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+
+        <TextView
+            android:id="@+id/buildingLabel"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:text="Assigned Area"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/locationsAutoTV" />
+
+        <EditText
+            android:id="@+id/etAssignedArea"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:hint="Type Here"
+            android:cursorVisible="true"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/buildingLabel" />
+
+        <TextView
+            android:id="@+id/emergencyRequestLabel"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:text="@string/safety_check"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/etAssignedArea" />
+
+        <RadioGroup
+            android:id="@+id/safetyCheckRequestGroup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            style="@style/CheckboxNA"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/emergencyRequestLabel">
+
+            <RadioButton
+                android:id="@+id/rbYes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yes" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="wrap_content" />
+
+            <RadioButton
+                android:id="@+id/rbNo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no"
+                android:checked="true"/>
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvComment"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:text="@string/comment_s"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/safetyCheckRequestGroup" />
+
+        <EditText
+            android:id="@+id/etComments"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_70x"
+            android:hint="Type Here"
+            android:cursorVisible="true"
+            app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+            app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+            app:layout_constraintTop_toBottomOf="@id/tvComment" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

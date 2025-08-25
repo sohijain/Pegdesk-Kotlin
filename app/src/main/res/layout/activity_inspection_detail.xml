@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.main.inspections.InspectionDetailActivity">
+
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/toolbar_base">
+    </include>
+    <TextView
+        android:id="@+id/tvMarkComplete"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/size_40"
+        android:background="@drawable/custom_murron_button"
+        style="@style/TextView.Section.Header"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/mark_as_completed"
+        android:gravity="center"
+        android:paddingLeft="@dimen/padding_8x"
+        android:paddingRight="@dimen/padding_8x"
+        android:layout_margin="@dimen/margin_8x"
+        app:layout_constraintTop_toBottomOf="@id/toolBar"
+        android:visibility="gone">
+
+    </TextView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/titleTV"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        android:layout_marginTop="@dimen/margin_16x"
+        style="@style/TextView.Detail.Title"
+        app:layout_constraintTop_toBottomOf="@id/tvMarkComplete"/>
+    <LinearLayout
+        android:id="@+id/llInspectionStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/titleTV"
+        android:layout_marginTop="@dimen/margin_4x">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/inspectionStatusHeading"
+            android:layout_marginLeft="@dimen/margin_16x"
+            style="@style/TextView.Detail.Title"
+            android:text="@string/inspection_status"
+          />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/inspectionStatus"
+            style="@style/TextView.Detail.Title"
+            android:layout_marginLeft="@dimen/margin_4x"
+            android:textColor="@color/red"
+          />
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/llSmsCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/titleTV"
+        app:layout_constraintRight_toRightOf="@id/llInspectionStatus"
+        android:layout_marginTop="@dimen/margin_4x"
+        android:visibility="gone"
+        android:layout_marginRight="@dimen/margin_16x">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/smsCount"
+            android:layout_marginLeft="@dimen/margin_16x"
+            style="@style/TextView.Detail.Title"
+            android:text="SMS Sent :"
+          />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tvSmsCount"
+            style="@style/TextView.Detail.Title"
+            android:layout_marginLeft="@dimen/margin_4x"
+            android:text="0"
+          />
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/llEmailCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/llSmsCount"
+        app:layout_constraintRight_toRightOf="@id/llInspectionStatus"
+        android:layout_marginTop="@dimen/margin_4x"
+        android:visibility="gone"
+        android:layout_marginRight="@dimen/margin_16x">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/emailCount"
+            android:layout_marginLeft="@dimen/margin_16x"
+            style="@style/TextView.Detail.Title"
+            android:text="Email Sent :"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/tvEmailCount"
+            style="@style/TextView.Detail.Title"
+            android:layout_marginLeft="@dimen/margin_4x"
+            android:text="0"
+            />
+
+    </LinearLayout>
+
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/llInspectionStatus"
+        >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+          >
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/inspectionDetailRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_8x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            <androidx.cardview.widget.CardView
+                android:id="@+id/noteItemCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_16x"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/buttonLayout"
+                android:visibility="gone"
+                >
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/margin_20x">
+
+                    <TextView
+                        android:id="@+id/noteTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Notes:"
+                        android:textColor="@color/black"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="MissingConstraints"
+                        android:fontFamily="@font/optima_medium"
+                        android:padding="@dimen/margin_4x"
+                        android:textSize="16sp"
+                        />
+
+
+                    <TextView
+                        android:id="@+id/noteTextTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/opensans_regular"
+                        app:layout_constraintTop_toBottomOf="@id/noteTv"
+                        android:textSize="14sp"
+                        android:padding="@dimen/padding_4x"
+                        tools:ignore="MissingConstraints"
+                        tools:text="Notes"/>
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/notesRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_100x"
+                        app:layout_constraintTop_toBottomOf="@id/noteTextTv"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        />
+
+<!--
+                    <EditText
+                        android:id="@+id/noteET"
+                        style="@style/EditText.Multiline.Square"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/margin_8x"
+                        android:hint="Type your notes"
+                       />
+-->
+
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

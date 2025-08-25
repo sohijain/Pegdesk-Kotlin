@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/submitTicketDialogCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/height_20x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:background="@color/white"
+        app:cardCornerRadius="@dimen/margin_6x"
+        app:cardElevation="@dimen/margin_10x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nestedView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@+id/submitTicketDialogCard">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x">
+
+
+                <TextView
+                    android:id="@+id/txtQuoteTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:textColor="@color/black"
+                    android:textSize="17sp"
+                    android:fontFamily="@font/optimabold"
+                    android:padding="@dimen/padding_3x"
+                    android:text="Resolve Ticket">
+
+                </TextView>
+
+                <ImageView
+                    android:id="@+id/closeImg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/txtQuoteTitle"
+                    android:src="@drawable/closeicon">
+
+                </ImageView>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/quoteConsLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtQuoteTitle">
+
+
+
+
+
+
+                    <TextView
+                        android:id="@+id/txtDescription"
+                        style="@style/TextTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:padding="@dimen/padding_3x"
+                        android:text="Comments*"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                       >
+
+                    </TextView>
+
+                    <EditText
+                        android:id="@+id/editxtDesc"
+                        style="@style/EditText.Multiline.Square"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_100x"
+                        android:background="@drawable/edit_text_square"
+                        android:cursorVisible="true"
+                        android:gravity="start"
+                        android:inputType="text"
+                        android:paddingStart="@dimen/margin_5x"
+                        android:paddingEnd="@dimen/padding_5x"
+                        android:textCursorDrawable="@drawable/shape_cursor_line"
+                        app:layout_constraintTop_toBottomOf="@+id/txtDescription">
+
+                    </EditText>
+
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/pinImg"
+                        android:layout_width="@dimen/size_30"
+                        android:layout_height="@dimen/size_30"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:padding="@dimen/padding_3x"
+                        android:src="@drawable/paperclip"
+                        android:tint="@color/maroon"
+                        app:civ_border_color="@color/maroon"
+                        app:civ_border_width="@dimen/margin_2x"
+                        app:civ_circle_background_color="@color/maroon"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/editxtDesc">
+
+                    </de.hdodenhof.circleimageview.CircleImageView>
+
+                    <TextView
+                        style="@style/TextView.List.Primary"
+                        android:id="@+id/txtAttachment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:padding="@dimen/padding_5x"
+                        android:text="@string/attachment"
+                        android:textColor="@color/maroon"
+                        android:textSize="@dimen/height_15x"
+                        app:layout_constraintLeft_toRightOf="@+id/pinImg"
+                        app:layout_constraintTop_toBottomOf="@+id/editxtDesc">
+
+                    </TextView>
+
+
+                    <TextView
+                        android:id="@+id/txtuptoTen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_2x"
+                        android:fontFamily="@font/abel_regular"
+                        android:textColor="@color/red"
+                        android:textSize="@dimen/height_12x"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="@+id/txtAttachment"
+                        app:layout_constraintTop_toBottomOf="@+id/txtAttachment">
+
+                    </TextView>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvAttachment"
+                        android:layout_width="match_parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtuptoTen"
+                        android:visibility="gone"
+                        android:layout_height="@dimen/height_100x"
+                        android:orientation="horizontal"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                        app:layout_constraintHeight_percent=".13"
+                        >
+
+                    </androidx.recyclerview.widget.RecyclerView>
+
+                    <Button
+                        android:id="@+id/btnAccept"
+                        style="@style/Button.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/size_50"
+                        android:layout_marginEnd="@dimen/size_50"
+                        android:backgroundTint="@color/green"
+                        android:fontFamily="@font/optimabold"
+                        android:layout_marginTop="@dimen/size_20"
+                        android:text="@string/resolve"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/rvAttachment" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.cardview.widget.CardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

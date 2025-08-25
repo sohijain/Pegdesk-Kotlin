@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/deleteDialogCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/height_10x"
+    android:background="@color/white"
+    app:cardCornerRadius="@dimen/margin_6x"
+    app:cardElevation="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/custom_rectangle_ash"
+        android:padding="@dimen/margin_20x">
+
+
+        <TextView
+            android:id="@+id/leaveId"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_job"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/user_id"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/leaveId">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtDateCreated"
+            style="@style/TextView.List.Label"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_address"
+            android:visibility="visible"
+            app:layout_constraintRight_toLeftOf="@+id/txtDate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/user_id"/>
+
+
+        <TextView
+            android:id="@+id/txtDate"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:visibility="visible"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/txtDateCreated"
+            app:layout_constraintTop_toTopOf="@id/txtDateCreated" />
+
+        <TextView
+            android:id="@+id/hour_type_title"
+            style="@style/TextView.List.Label"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:layout_width="wrap_content"
+            android:visibility="gone"
+            android:layout_height="wrap_content"
+            android:text="@string/new_hour"
+            app:layout_constraintRight_toLeftOf="@+id/txtDate"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtDate"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/txtDate1"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:background="@drawable/custom_rectangle_ash"
+            android:drawableEnd="@drawable/ic_down_aero"
+            android:drawablePadding="@dimen/size_5"
+            android:padding="@dimen/size_5"
+            android:visibility="gone"
+            android:focusableInTouchMode="false"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/hour_type_title"
+            app:layout_constraintTop_toTopOf="@id/hour_type_title" />
+
+        <TextView
+            android:id="@+id/pay_title"
+            style="@style/TextView.List.Label"
+            android:layout_marginTop="@dimen/height_10x"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_pay"
+            android:visibility="gone"
+            app:layout_constraintRight_toLeftOf="@+id/txtDate1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtDate1"/>
+
+        <RadioGroup
+            android:id="@+id/durationRadioGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginStart="@dimen/height_10x"
+            android:visibility="gone"
+            app:layout_constraintStart_toEndOf="@id/pay_title"
+            app:layout_constraintBottom_toBottomOf="@+id/pay_title"
+            app:layout_constraintTop_toTopOf="@id/pay_title">
+
+
+            <RadioButton
+                android:theme="@style/RadioButtonStyle"
+                android:id="@+id/full_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_customer_pay">
+
+            </RadioButton>
+
+            <RadioButton
+                android:theme="@style/RadioButtonStyle"
+                android:id="@+id/half_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_pegassure_pay">
+
+            </RadioButton>
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/hour_type_title_fl"
+            style="@style/TextView.List.Label"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_hour"
+            app:layout_constraintRight_toLeftOf="@+id/durationRadioGroup"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/durationRadioGroup"/>
+
+        <TextView
+            android:id="@+id/txtDate_fl"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/hour_type_title_fl"
+            app:layout_constraintTop_toTopOf="@id/hour_type_title_fl" />
+
+        <TextView
+            android:id="@+id/pay_title_fl"
+            style="@style/TextView.List.Label"
+            android:layout_marginTop="@dimen/height_10x"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_pay"
+            app:layout_constraintRight_toLeftOf="@+id/txtDate_fl"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtDate_fl"/>
+
+        <TextView
+            android:id="@+id/pay_fl"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:text="-"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/pay_title_fl"
+            app:layout_constraintTop_toTopOf="@id/pay_title_fl" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labelBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="right"
+            android:layout_margin="@dimen/margin_4x"
+            app:constraint_referenced_ids="leaveId,hour_type_title"
+            tools:layout_editor_absoluteX="372dp"
+            tools:layout_editor_absoluteY="10dp"
+            tools:ignore="NotSibling" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.cardview.widget.CardView>

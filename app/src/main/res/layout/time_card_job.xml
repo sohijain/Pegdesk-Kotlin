@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/job_titles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="Job Name"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/job_names"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint=""
+        android:focusable="false"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:padding="@dimen/padding_10x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/job_titles" />
+
+    <TextView
+            android:id="@+id/meal_clock_out_titless"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/start_time"
+            android:textColor="@color/black"
+            android:textStyle="bold"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/job_names" />
+
+    <TextView
+        android:id="@+id/end_time_titless"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/end_time"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="@+id/job_end"
+        app:layout_constraintTop_toBottomOf="@+id/job_names"/>
+
+        <TextView
+            android:id="@+id/job_end"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:background="@drawable/custom_rectangle_ash"
+            android:fontFamily="@font/roboto_regular"
+            app:drawableEndCompat="@drawable/baseline_access_alarm_24"
+            android:gravity="center_vertical"
+            android:hint="06:30AM"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:visibility="visible"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintTop_toBottomOf="@+id/meal_clock_out_titless"
+            app:layout_constraintWidth_percent="0.46">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/job_start"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            app:drawableEndCompat="@drawable/baseline_access_alarm_24"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="06:30AM"
+            android:visibility="visible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_clock_out_titless"
+            app:layout_constraintWidth_percent="0.5">
+
+        </TextView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

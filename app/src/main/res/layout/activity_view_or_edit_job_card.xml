@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.ViewOrEditJobCard">
+
+    <include
+        android:id="@+id/toolbarJobCardsss"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarJobCardsss">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/createJobCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/jobCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/edit_text_selector"
+                    android:padding="@dimen/padding_15x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tvType"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Type"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/etType"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/please_select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvType"
+                        tools:layout_editor_absoluteX="0dp"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"/>
+
+                    <TextView
+                        android:id="@+id/tvVersionDate"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Version Date"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etType" />
+
+                    <TextView
+                        android:id="@+id/tvTimeZone"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toEndOf="@+id/tvVersionDate"
+                        app:layout_constraintTop_toBottomOf="@id/etType" />
+
+                    <TextView
+                        android:id="@+id/viewEditVersionDate"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawableEnd="@drawable/ic_calendar"
+                        android:drawablePadding="@dimen/size_5"
+                        app:layout_constraintTop_toBottomOf="@+id/tvVersionDate"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- By Section -->
+                    <TextView
+                        android:id="@+id/tvBy"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="By"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/viewEditVersionDate" />
+
+                    <EditText
+                        android:id="@+id/etBy"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Enter name"
+                        app:layout_constraintTop_toBottomOf="@+id/tvBy"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Facility Section -->
+                    <TextView
+                        android:id="@+id/tvFacility"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Facility"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etBy" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/etFacility"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Search facility"
+                        app:layout_constraintTop_toBottomOf="@+id/tvFacility"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Location Section -->
+                    <TextView
+                        android:id="@+id/tvLocation"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Location"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etFacility" />
+
+                    <EditText
+                        android:id="@+id/etLocation"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Enter location"
+                        app:layout_constraintTop_toBottomOf="@+id/tvLocation"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvShiftHours"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Shift Hours"
+
+
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etLocation" />
+
+                    <EditText
+                        android:id="@+id/etShiftHours"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Enter shift hours"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvShiftHours"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Team Section -->
+                    <TextView
+                        android:id="@+id/tvTeam"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Team"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etShiftHours" />
+
+                    <EditText
+                        android:id="@+id/etTeam"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Enter team details"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTeam"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Start Time Section -->
+                    <TextView
+                        android:id="@+id/tvStartTime"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Start Time"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etTeam" />
+
+                    <TextView
+                        android:id="@+id/tvTimeZone1"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toEndOf="@+id/tvStartTime"
+                        app:layout_constraintTop_toBottomOf="@id/etTeam" />
+
+                    <TextView
+                        android:id="@+id/etStartTime"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/baseline_watch_later_24"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="HH:MM"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStartTime"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Finish Time Section -->
+                    <TextView
+                        android:id="@+id/tvFinishTime"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Finish Time"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etStartTime" />
+
+                    <TextView
+                        android:id="@+id/tvTimeZone2"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toEndOf="@+id/tvFinishTime"
+                        app:layout_constraintTop_toBottomOf="@id/etStartTime" />
+
+                    <TextView
+                        android:id="@+id/etFinishTime"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="HH:MM"
+                        android:drawableEnd="@drawable/baseline_watch_later_24"
+                        app:layout_constraintTop_toBottomOf="@+id/tvFinishTime"
+                        tools:layout_editor_absoluteX="0dp" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/viewButtons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_15x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/createJobCard">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewDay1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="View Day 1"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewDay2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="View Day 2"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewDay1" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewDay3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="View Day 3"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewDay2" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewDay4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="View Day 4"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewDay3" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/viewDay5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:background="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="View Day 5"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/viewDay4" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/coreMaps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/viewButtons">
+
+                <!-- Core Map (I) Section -->
+                <TextView
+                    android:id="@+id/tvCoreMapI"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Core Map (I)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etCoreMapI"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Core Map (I) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCoreMapI" />
+
+                <!-- Core Map (II) Section -->
+                <TextView
+                    android:id="@+id/tvCoreMapII"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Core Map (II)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etCoreMapI" />
+
+                <EditText
+                    android:id="@+id/etCoreMapII"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Core Map (II) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCoreMapII" />
+
+                <!-- Core Map (III) Section -->
+                <TextView
+                    android:id="@+id/tvCoreMapIII"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Core Map (III)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etCoreMapII" />
+
+                <EditText
+                    android:id="@+id/etCoreMapIII"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Core Map (III) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCoreMapIII" />
+
+                <!-- Core Map (IV) Section -->
+                <TextView
+                    android:id="@+id/tvCoreMapIV"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Core Map (IV)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etCoreMapIII" />
+
+                <EditText
+                    android:id="@+id/etCoreMapIV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Core Map (IV) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCoreMapIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/Notes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/coreMaps">
+
+                <TextView
+                    android:id="@+id/tvNotes"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Notes (I) Section -->
+                <TextView
+                    android:id="@+id/tvNotesI"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    android:text="Notes (I)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotes" />
+
+                <EditText
+                    android:id="@+id/etNotesI"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Notes (I) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotesI" />
+
+                <!-- Notes (II) Section -->
+                <TextView
+                    android:id="@+id/tvNotesII"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notes (II)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etNotesI" />
+
+                <EditText
+                    android:id="@+id/etNotesII"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Notes (II) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotesII" />
+
+                <!-- Notes (III) Section -->
+                <TextView
+                    android:id="@+id/tvNotesIII"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notes (III)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etNotesII" />
+
+                <EditText
+                    android:id="@+id/etNotesIII"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Notes (III) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotesIII" />
+
+                <!-- Notes (IV) Section -->
+                <TextView
+                    android:id="@+id/tvNotesIV"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Notes (IV)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etNotesIII" />
+
+                <EditText
+                    android:id="@+id/etNotesIV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Enter Notes (IV) details"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNotesIV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/shiftLengthLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/Notes">
+
+                <!-- Shift Length Section -->
+                <TextView
+                    android:id="@+id/tvShiftLength"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shift Length"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etShiftLength"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:inputType="number"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Minutes"
+                    app:layout_constraintTop_toBottomOf="@+id/tvShiftLength" />
+
+                <!-- Mon-Thu Detail Time Section -->
+                <TextView
+                    android:id="@+id/tvMonThuDetailTime"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Mon-Thu Detail Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etShiftLength" />
+
+                <EditText
+                    android:id="@+id/etMonThuDetailTime"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:inputType="number"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Minutes"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMonThuDetailTime" />
+
+                <!-- Friday Project Time Section -->
+                <TextView
+                    android:id="@+id/tvFridayProjectTime"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Friday Project Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etMonThuDetailTime" />
+
+                <EditText
+                    android:id="@+id/etFridayProjectTime"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:inputType="number"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="Minutes"
+                    app:layout_constraintTop_toBottomOf="@+id/tvFridayProjectTime" />
+
+                <!-- Routine Time (3 Cores) Section -->
+                <TextView
+                    android:id="@+id/tvRoutineTime3Cores"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Routine Time (3 Cores)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etFridayProjectTime" />
+
+                <EditText
+                    android:id="@+id/etRoutineTime3Cores"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:inputType="number"
+                    android:hint="Minutes Per Core"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRoutineTime3Cores" />
+
+                <!-- Routine Time (4 Cores) Section -->
+                <TextView
+                    android:id="@+id/tvRoutineTime4Cores"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Routine Time (4 Cores)"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etRoutineTime3Cores" />
+
+                <EditText
+                    android:id="@+id/etRoutineTime4Cores"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:inputType="number"
+                    android:hint="Minutes per core"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRoutineTime4Cores" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_20x"
+                android:weightSum="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/shiftLengthLayout">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelButtonJobCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_button_cancel"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/updateButtonJobCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/update"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                    app:layout_constraintWidth_percent="0.48" />
+
+            </LinearLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

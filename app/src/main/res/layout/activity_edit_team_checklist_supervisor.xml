@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.AddTeamChecklistLogActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/staticLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tvOrganization"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/organization"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/organizationAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOrganization"
+                    tools:layout_editor_absoluteX="0dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+                <TextView
+                    android:id="@+id/tvJob"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/job"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/organizationAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/editJobAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvJob"
+                    tools:layout_editor_absoluteX="0dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+                <TextView
+                    android:id="@+id/tvTcReturned"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/supervisor"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/editJobAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/supervisorAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTcReturned"
+                    tools:layout_editor_absoluteX="0dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+                <TextView
+                    android:id="@+id/tvManager"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/manager_tv"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/supervisorAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/managerAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvManager"
+                    tools:layout_editor_absoluteX="0dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+                <TextView
+                    android:id="@+id/tvMonth"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/month"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/managerAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/monthTVEdit"
+                    style="@style/TextView.Singleline.Box"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:background="@drawable/custom_rectangle"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="center_vertical"
+                    android:hint="@string/select"
+                    android:textColor="@color/black"
+                    app:drawableEndCompat="@drawable/calendar"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMonth"
+                    tools:layout_editor_absoluteX="1dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+                <TextView
+                    android:id="@+id/tvYear"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/year"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/monthTVEdit" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/yearTVEdit"
+                    style="@style/TextView.Singleline.Box"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:background="@drawable/custom_rectangle"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:gravity="center_vertical"
+                    android:hint="@string/select"
+                    android:textColor="@color/black"
+                    app:drawableEndCompat="@drawable/calendar"
+                    app:layout_constraintTop_toBottomOf="@+id/tvYear"
+                    tools:layout_editor_absoluteX="1dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cleanWorkerLl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/staticLayout">
+
+                <TextView
+                    android:id="@+id/tvClean"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cleanworker"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/cleaningworkerAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvClean"
+                    tools:layout_editor_absoluteX="0dp">
+
+                </com.pegdesk.android.ui.InstantAutoComplete>
+
+                <TextView
+                    android:id="@+id/tvSchDate"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/schedule_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/cleaningworkerAutoTV" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_2x"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    app:layout_constraintBottom_toBottomOf="@+id/tvSchDate"
+                    app:layout_constraintStart_toEndOf="@+id/tvSchDate"
+                    app:layout_constraintTop_toBottomOf="@id/cleaningworkerAutoTV" />
+
+                <TextView
+                    android:id="@+id/schDateTV"
+                    style="@style/TextView.Singleline.Box"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:background="@drawable/custom_rectangle"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="center_vertical"
+                    android:hint="MM/DD/YYYY"
+                    android:textColor="@color/black"
+                    app:drawableEndCompat="@drawable/calendar"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSchDate"
+                    tools:layout_editor_absoluteX="1dp">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/tvComplete"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/label_value"
+                    android:text="@string/completed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/schDateTV">
+
+                </TextView>
+
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/completeEt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:background="@drawable/custom_rectangle"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/optima_medium"
+                    android:gravity="start"
+                    android:hint="@string/please_select"
+                    android:padding="@dimen/padding_8x"
+                    android:singleLine="true"
+                    app:layout_constraintTop_toBottomOf="@+id/tvComplete" />
+
+                <TextView
+                    android:id="@+id/tvComDate"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/date_complete"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/completeEt" />
+
+
+                <TextView
+                    android:id="@+id/tvTimeZone1"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/label_value"
+                    app:layout_constraintStart_toEndOf="@+id/tvComDate"
+                    app:layout_constraintTop_toBottomOf="@+id/completeEt"/>
+
+
+                <TextView
+                    android:id="@+id/completeDateTV"
+                    style="@style/TextView.Singleline.Box"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:background="@drawable/custom_rectangle"
+                    android:drawablePadding="@dimen/size_5"
+                    android:gravity="center_vertical"
+                    android:hint="MM/DD/YYYY"
+                    android:textColor="@color/black"
+                    app:drawableEndCompat="@drawable/calendar"
+                    app:layout_constraintTop_toBottomOf="@+id/tvComDate"
+                    tools:layout_editor_absoluteX="1dp">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/tvComments"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:text="@string/comment"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/completeDateTV" />
+
+                <EditText
+                    android:id="@+id/commentET"
+                    style="@style/EditText.Multiline.Square"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvComments">
+
+                </EditText>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_20x"
+                android:weightSum="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cleanWorkerLl">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_button_cancel"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/submitButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/update"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                    app:layout_constraintWidth_percent="0.48" />
+
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

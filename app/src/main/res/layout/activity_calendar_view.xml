@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_16x"
+    tools:context=".views.payroll.CalendarViewActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/shiftGuideLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5">
+
+    </androidx.constraintlayout.widget.Guideline>
+
+
+    <include
+        android:id="@+id/calendar_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/addAvailabilityTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:drawablePadding="@dimen/size_5"
+        android:hint="@string/add_availability"
+        app:layout_constraintTop_toBottomOf="@+id/calendar_toolbar"
+        tools:layout_editor_absoluteX="0dp">
+
+    </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+
+    <TextView
+        android:id="@+id/toDateTV"
+        style="@style/TextView.Singleline.Box"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle"
+        android:drawablePadding="@dimen/size_5"
+        android:gravity="center_vertical"
+        android:hint="@string/to_date_hint"
+        app:drawableEndCompat="@drawable/calendar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/shiftGuideLine"
+        app:layout_constraintTop_toBottomOf="@+id/addAvailabilityTV"
+        app:layout_constraintWidth_percent="0.5">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/fromDateTV"
+        style="@style/TextView.Singleline.Box"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle"
+        android:drawablePadding="@dimen/size_5"
+        android:gravity="center_vertical"
+        android:hint="@string/to_date_hint"
+        app:drawableEndCompat="@drawable/calendar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/addAvailabilityTV"
+        app:layout_constraintWidth_percent="0.5">
+
+    </TextView>
+
+<!--    <com.view.calender.horizontal.umar.horizontalcalendarview.HorizontalCalendarView-->
+<!--        android:id="@+id/horizontalcalendarview"-->
+<!--        android:layout_width="match_parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/fromDateTV"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        android:layout_height="200dp">-->
+<!--    </com.view.calender.horizontal.umar.horizontalcalendarview.HorizontalCalendarView>-->
+
+
+
+  <!--  <TextView
+        style="@style/TextView.Body2"
+        android:id="@+id/selectedDateTv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:gravity="center_horizontal"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        android:fontFamily="@font/roboto_medium"
+        android:text="@string/selected_dummy_date">
+
+    </TextView>
+    -->
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

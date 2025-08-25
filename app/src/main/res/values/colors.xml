@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="primary">#6e1133</color>
+    <color name="primary_disabled">#596e1133</color>
+    <color name="primaryVariant">#dc2266</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="secondary">#54656c</color>
+    <color name="secondaryVariant">#6f868f</color>
+    <color name="secondaryLight">#C8C8C8</color>
+    <color name="onSecondary">#FFFFF0</color>
+    <color name="error">#dc2266</color>
+    <color name="onError">#FFFFFF</color>
+    <color name="onBackground">#FAFAFA</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="onSurface">#212121</color>
+
+    <color name="green_disabled">#5934c659</color>
+    <color name="green">#34c659</color>
+    <color name="text_color">#5C6B77</color>
+
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="blur">#8898AAB2</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="maroon">#6f1033</color>
+    <color name="yellow">#FAEC6F</color>
+    <color name="red1">#D10000</color>
+    <color name="payroll_green">#19BF3A</color>
+    <color name="edit_text">#dbdbdb</color>
+    <color name="edittext_hint_color">#344654</color>
+    <color name="background_edittext">#f2f4f2</color>
+    <color name="card_background_color">#ffffcb</color>
+    <color name="inspection_edittext_background">#e7e5e8</color>
+    <color name="profile_background">#adaaad</color>
+    <color name="ticketviewBlack">#7d838b</color>
+    <color name="dividerColor">#D9D8D5</color>
+    <color name="red">#8B0000</color>
+    <color name="lime_green">#00FF00</color>
+    <color name="light_marron">#aa7085</color>
+    <color name="progress_bar_bg">#e7e5e8</color>
+    <color name="semi_grey">#40000000</color>
+    <color name="black_disabled">#59000000</color>
+    <color name="settings_divider_line_color">#f3f2f4</color>
+    <color name="checkbox">#9ba5ac</color>
+    <color name="resolved_ticket">#449D44</color>
+    <color name="swipe">#FF4500</color>
+    <color name="dim_color">#f2f2f2</color>
+    <color name="time_line_inner">#e1e1e1</color>
+    <color name="swipe_cancel">#C82333</color>
+
+    <color name="time_line">#f2f2f2</color>
+    <color name="blue">#187bcd</color>
+    <color name="dark_blue">#00008B</color>
+    <color name="blue_grey_700">#455A64</color>
+    <color name="brown_700">#5D4037</color>
+    <color name="light_ash">#98a4b1</color>
+    <color name="alice_blue">#ebf0f7</color>
+    <color name="example_5_item_view_bg_color">#1B1B1B</color>
+    <color name="ash">#3E4B5099</color>
+    <color name="edit_text_border">#E4E4E4</color>
+    <color name="divider_color">#E2E8EB</color>
+    <color name="radio_button_color">#8B9396</color>
+    <color name="card_bg_color">#3E4B501A</color>
+    <color name="reject_red">#C70000</color>
+    <color name="checkbox_color">#7676764D</color>
+    <color name="availability_color">#77dd77</color>
+    <color name="override_availability">#a8ffa8</color>
+    <color name="sky_blue">#87CEEB</color>
+    <color name="dark_gray">#4A5E69</color>
+    <color name="leave">#ff6961</color>
+
+    <color name="day_green">#4CAF50</color>
+    <color name="overnight_red">#C62828</color>
+
+
+</resources>

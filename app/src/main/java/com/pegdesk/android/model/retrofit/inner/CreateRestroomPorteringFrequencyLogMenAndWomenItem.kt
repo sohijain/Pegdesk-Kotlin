@@ -1,0 +1,26 @@
+package com.pegdesk.android.repository.com.pegdesk.android.model.retrofit.inner
+
+class CreateRestroomPorteringFrequencyLogMenAndWomenItem (
+    val id: String,
+    val restroom: String,
+    var dayAndDate : String,
+    var shiftHours : String,
+    var firstOn : String,
+    var firstBreak : String,
+    var firstLunch : String,
+    var firstBreak2 : String,
+    var firstOff : String,
+    var firstLead : String,
+    var secondOn : String,
+    var secondBreak : String,
+    var secondLunch : String,
+    var secondBreak2 : String,
+    var secondOff : String,
+    var secondLead : String,
+    var thirdOn : String,
+    var thirdBreak : String,
+    var thirdLunch : String,
+    var thirdBreak2 : String,
+    var thirdOff : String,
+    var thirdLead : String,
+)

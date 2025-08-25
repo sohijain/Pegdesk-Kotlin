@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PegDesk Staging</string>
+    <string name="environment">1</string>
+
+
+    <!--string name="base_url">http://staging01-api.pegdesk.com/</string-->
+    <string name="base_url">https://qa-node.pegdesk.com/api/v1/</string>
+    <string name="base_url_v2">https://qa-node.pegdesk.com/api/v2/</string>
+    <string name="frontline_url">https://qa-node.pegdesk.com/</string>
+    <string name="payroll_base_url">https://stage-payroll.pegdesk.com/api/v1/</string>
+    <string name="branch_key">key_live_lp9OJkHEcFdcc4YRSjhGWplmFCb41X3C</string>
+    <string name="uri_scheme">pegdeskqa</string>
+    <string name="accountversiontwo_url">https://stage-payroll.pegdesk.com/api/v2/</string>
+</resources>

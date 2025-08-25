@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.DailyKittingSafetyLogList">
+
+  <include
+      android:id="@+id/toolbarDailyKittingSafetyLogList"
+      layout="@layout/toolbar_base"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+  </include>
+
+  <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+      android:id="@+id/swipeRefreshLayout"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/toolbarDailyKittingSafetyLogList">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/dailyKittyListRecyclerview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/padding_8x"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+  </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+  <LinearLayout
+      android:id="@+id/emptyStateLayout"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:gravity="center"
+      android:visibility="gone"
+      app:layout_constraintTop_toTopOf="@+id/swipeRefreshLayout"
+      app:layout_constraintBottom_toBottomOf="@+id/swipeRefreshLayout"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
+
+
+
+    <TextView
+        android:id="@+id/emptyStateTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No Offline Data Available"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/emptyStateMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Please connect to network to load data"
+        android:textSize="14sp"
+        android:textColor="@color/primary"
+        android:gravity="center"
+        android:layout_marginHorizontal="32dp" />
+
+  </LinearLayout>
+
+  <com.google.android.material.floatingactionbutton.FloatingActionButton
+      android:id="@+id/buttonAddDailyKitty"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_margin="@dimen/margin_20x"
+      android:backgroundTint="@color/primary"
+      android:src="@drawable/ic_add"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

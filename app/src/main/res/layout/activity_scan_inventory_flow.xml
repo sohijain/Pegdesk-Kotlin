@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.inventoryflow.Scan_InventoryFlow">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/scan_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:padding="@dimen/padding_3x">
+
+        <ImageView
+            android:id="@+id/closeImag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_3x"
+            android:src="@drawable/ic_back_arrow">
+
+        </ImageView>
+
+        <TextView
+            style="@style/ToolbarStyle"
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textSize="16sp"
+            android:padding="@dimen/padding_3x"
+            android:textStyle="bold"
+            android:textColor="@color/black">
+
+        </TextView>
+    </androidx.appcompat.widget.Toolbar>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/scanConst"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_30x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_30x"
+        android:background="@drawable/custom_rectangle_ash"
+        app:layout_constraintTop_toBottomOf="@+id/scan_toolbar">
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scanBut"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_50x"
+            android:text="@string/scan_for_pickup"
+            android:textAllCaps="false"
+            android:textColor="@color/primary"
+            app:cornerRadius="@dimen/margin_5x"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5"
+            app:strokeColor="@color/primary">
+
+        </com.google.android.material.button.MaterialButton>
+
+        <com.journeyapps.barcodescanner.BarcodeView
+            android:id="@+id/scannerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_50x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.6"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scanBut" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <Button
+        android:id="@+id/deliveryRtnBut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:text="@string/delivery_rtn"
+        android:visibility="gone"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scanConst">
+
+    </Button>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

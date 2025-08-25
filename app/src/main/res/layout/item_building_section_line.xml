@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="@dimen/padding_8x"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tvLabel"
+        style="@style/TextView.Filter"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/etNum"
+        app:layout_constraintBottom_toBottomOf="@id/etNum"
+        app:layout_constraintEnd_toStartOf="@id/etNum"
+        android:paddingHorizontal="@dimen/padding_8x"
+        android:layout_marginEnd="@dimen/padding_8x"
+        android:paddingVertical="@dimen/padding_2x"
+        android:background="@drawable/border" />
+
+    <EditText
+        android:id="@+id/etNum"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:layout_marginStart="@dimen/padding_8x"
+        android:paddingVertical="@dimen/padding_2x"
+        android:layout_height="wrap_content"
+        android:background="@drawable/border"
+        android:lines="1"
+        android:cursorVisible="true"
+        android:inputType="number"
+        android:paddingHorizontal="@dimen/padding_8x"
+        app:layout_constraintStart_toEndOf="@id/tvLabel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+       />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

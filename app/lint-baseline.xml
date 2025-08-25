@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 7.1.0" type="baseline" client="gradle" dependencies="false" name="AGP (7.1.0)" variant="fatal" version="7.1.0">
+
+    <issue
+        id="NotSibling"
+        message="`@+id/cancelButton` is not a sibling in the same `ConstraintLayout`"
+        errorLine1="                app:layout_constraintEnd_toStartOf=&quot;@+id/cancelButton&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_inventory_pull_request_form.xml"
+            line="430"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NotSibling"
+        message="`@+id/toolBar` is not a sibling in the same `ConstraintLayout`"
+        errorLine1="                app:layout_constraintTop_toBottomOf=&quot;@+id/toolBar&quot;>"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_log_book_details.xml"
+            line="45"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="NotSibling"
+        message="`@+id/txtDate` is not a sibling in the same `ConstraintLayout`"
+        errorLine1="                    app:layout_constraintRight_toLeftOf=&quot;@+id/txtDate&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/activity_shift_recap.xml"
+            line="224"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NotSibling"
+        message="`@id/questionList` is not a sibling in the same `ConstraintLayout`"
+        errorLine1="            app:layout_constraintTop_toBottomOf=&quot;@id/questionList&quot; />"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/fragment_performance_qustions.xml"
+            line="123"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NotSibling"
+        message="`@+id/clocked_out_time` is not a sibling in the same `ConstraintLayout`"
+        errorLine1="                    app:layout_constraintTop_toBottomOf=&quot;@+id/clocked_out_time&quot;>"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/item_view_shift_details.xml"
+            line="220"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                availablityLists.postValue(null)"
+        errorLine2="                                           ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/AvailablityListsRepository.kt"
+            line="61"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    availablityLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/AvailablityListsRepository.kt"
+            line="69"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    availablityLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/AvailablityListsRepository.kt"
+            line="75"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                deepCleanList.postValue(null)"
+        errorLine2="                                        ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="104"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanList.postValue(null)"
+        errorLine2="                                            ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="112"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanList.postValue(null)"
+        errorLine2="                                            ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="118"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                deepCleanMainChartList.postValue(null)"
+        errorLine2="                                                 ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="141"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanMainChartList.postValue(null)"
+        errorLine2="                                                     ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="148"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanMainChartList.postValue(null)"
+        errorLine2="                                                     ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="154"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                deepCleanTicketList.postValue(null)"
+        errorLine2="                                              ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="177"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanTicketList.postValue(null)"
+        errorLine2="                                                  ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="185"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanTicketList.postValue(null)"
+        errorLine2="                                                  ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="191"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                deepCleanTicketList.postValue(null)"
+        errorLine2="                                              ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="216"
+            column="47"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanTicketList.postValue(null)"
+        errorLine2="                                                  ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="224"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    deepCleanTicketList.postValue(null)"
+        errorLine2="                                                  ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/DeepCleanListRepository.kt"
+            line="230"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                summeryItemLists.postValue(null)"
+        errorLine2="                                           ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="69"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    summeryItemLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="76"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    summeryItemLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="81"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                summeryItemLists.postValue(null)"
+        errorLine2="                                           ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="141"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    summeryItemLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="148"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    summeryItemLists.postValue(null)"
+        errorLine2="                                               ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/MonthlyUsageRepository.kt"
+            line="153"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                shiftScheduleLists.postValue(null)"
+        errorLine2="                                             ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/ShiftScheduleListsRepository.kt"
+            line="61"
+            column="46"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    shiftScheduleLists.postValue(null)"
+        errorLine2="                                                 ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/ShiftScheduleListsRepository.kt"
+            line="69"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="NullSafeMutableLiveData"
+        message="Cannot set non-nullable LiveData value to `null`"
+        errorLine1="                    shiftScheduleLists.postValue(null)"
+        errorLine2="                                                 ~~~~">
+        <location
+            file="src/main/java/com/pegdesk/android/repository/ShiftScheduleListsRepository.kt"
+            line="75"
+            column="50"/>
+    </issue>
+
+</issues>

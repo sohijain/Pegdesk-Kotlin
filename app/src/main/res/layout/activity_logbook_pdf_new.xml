@@ -1,0 +1,36 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.button.MaterialButton
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/review"
+        app:backgroundTint="@color/primary"
+        android:fontFamily="@font/optimabold"
+        android:layout_marginHorizontal="@dimen/margin_20x"
+        android:background="@drawable/custom_murron_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tap Here To Review"
+        android:textAllCaps="false"
+        android:textAlignment="center"
+        app:iconGravity="textStart"
+        android:gravity="center"
+        app:icon="@drawable/click"
+        app:iconTint="@color/white"
+        android:layout_marginTop="@dimen/height_10x"
+        android:textColor="@color/white"
+        android:textSize="@dimen/padding_16x">
+
+    </com.google.android.material.button.MaterialButton>
+
+    <com.rajat.pdfviewer.PdfRendererView
+        android:id="@+id/pdfView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:pdfView_divider="@drawable/pdf_viewer_divider"
+        app:pdfView_showDivider="false" />
+
+
+</RelativeLayout>

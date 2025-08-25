@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/emerg_picking_ticket_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/emerg_picking_ticket_toolbar"
+        android:padding="@dimen/padding_16x">
+
+
+
+        <ImageView
+            android:id="@+id/profileIV"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/user_profile"
+            android:padding="@dimen/padding_5x"
+            android:src="@drawable/user"
+            app:layout_constraintDimensionRatio="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent=".35">
+
+        </ImageView>
+
+        <TextView
+            android:id="@+id/nameTV"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_24x"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@+id/profileIV" />
+
+        <TextView
+            android:id="@+id/requestedTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@+id/nameTV" />
+
+        <TextView
+            android:id="@+id/boxNumbLabel"
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:gravity="center"
+            android:text="@string/box_number"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@+id/ticketIdLabel"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/requestedTV" />
+
+        <TextView
+            android:id="@+id/boxNumbTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/boxNumbLabel"
+            app:layout_constraintStart_toStartOf="@id/boxNumbLabel"
+            app:layout_constraintTop_toBottomOf="@+id/boxNumbLabel" />
+
+
+        <TextView
+            android:id="@+id/ticketIdLabel"
+            style="@style/TextView.List.Value.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/ticket_id"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/boxNumbLabel"
+            app:layout_constraintTop_toTopOf="@+id/boxNumbLabel" />
+
+        <TextView
+            android:id="@+id/ticketIdTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/margin_8x"
+            app:layout_constraintEnd_toEndOf="@id/ticketIdLabel"
+            app:layout_constraintStart_toStartOf="@id/ticketIdLabel"
+            app:layout_constraintTop_toBottomOf="@+id/ticketIdLabel" />
+
+        <View
+            android:id="@+id/horizontalDivider"
+            android:layout_width="@dimen/divider"
+            android:layout_height="0dp"
+            android:background="@color/secondary"
+            app:layout_constraintBottom_toBottomOf="@id/boxNumbTV"
+            app:layout_constraintStart_toEndOf="@id/boxNumbLabel"
+            app:layout_constraintTop_toTopOf="@id/boxNumbLabel" />
+
+        <View
+            android:id="@+id/dashLine"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/secondary"
+            android:orientation="vertical"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintTop_toBottomOf="@+id/boxNumbTV"
+            app:layout_constraintStart_toStartOf="@id/boxNumbTV"
+            app:layout_constraintEnd_toEndOf="@id/ticketIdLabel">
+
+        </View>
+
+        <TextView
+            android:id="@+id/jobLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Leave Type"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dashLine" />
+
+        <TextView
+            android:id="@+id/emerReqLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Full / Partial Day"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/jobLabel" />
+
+        <TextView
+            android:id="@+id/approvedByLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Duration"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/emerReqLabel" />
+
+        <TextView
+            android:id="@+id/approverByStatus"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Reson"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/approvedByLabel" />
+
+        <TextView
+            android:id="@+id/fullfilmentManagerLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Requested by"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/approverByStatus" />
+
+        <TextView
+            android:id="@+id/supervisorLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Manager Name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fullfilmentManagerLabel" />
+
+        <TextView
+            android:id="@+id/supervisorTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/supervisorLabel"
+            app:layout_constraintBottom_toBottomOf="@+id/supervisorLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/fullfilmentManagerScannedLabel"
+            style="@style/TextView.List.Value.Multiline.Black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Approved By"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/supervisorLabel" />
+
+        <TextView
+            android:id="@+id/supervisorPickedLabel"
+            style="@style/TextView.List.Value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Status"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fullfilmentManagerScannedLabel" />
+
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/subDetailsBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="jobLabel,emerReqLabel,approvedByLabel,fullfilmentManagerLabel,fullfilmentManagerScannedLabel"
+            app:barrierDirection="right"/>
+
+        <TextView
+            android:id="@+id/jobTV"
+            style="@style/TextView.List.Value2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="@id/jobLabel"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+
+        <TextView
+            android:id="@+id/emergReqTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/emerReqLabel"
+            app:layout_constraintBottom_toBottomOf="@+id/emerReqLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/approvedByTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/approvedByLabel"
+            app:layout_constraintBottom_toBottomOf="@+id/approvedByLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/approverStTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/approverByStatus"
+            app:layout_constraintBottom_toBottomOf="@+id/approverByStatus"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/fullfilmentManagTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:visibility="gone"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/fullfilmentManagerLabel"
+            app:layout_constraintBottom_toBottomOf="@+id/fullfilmentManagerLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/fullfilmentManagScanTV"
+            style="@style/TextView.List.Value2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/fullfilmentManagerScannedLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/supervisorPickedTV"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_24x"
+            app:layout_constraintTop_toTopOf="@+id/supervisorPickedLabel"
+            app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/approval_status"
+            style="@style/TextView.List.Value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_50x"
+            android:layout_centerHorizontal="true"
+            android:layout_alignParentBottom="true"
+            android:text="Approval Status"
+            android:textColor="@color/white"
+            app:layout_constraintTop_toBottomOf="@+id/supervisorPickedTV" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

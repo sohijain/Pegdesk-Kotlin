@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".facerecognition.FaceRecognitionActivity">
+
+    <ScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_10x">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+            <ImageView
+                android:id="@+id/client_id_input_layout"
+                android:layout_width="@dimen/height_200x"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:layout_marginBottom="8dp"
+                android:src="@drawable/new_logo"
+                app:layout_constraintBottom_toTopOf="@+id/guideline"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent">
+
+            </ImageView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/face_clock_in"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_60x"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="@dimen/height_20x"
+                android:layout_marginRight="15dp"
+                android:background="@drawable/custom_pink_button"
+                android:backgroundTint="#ECD7E0"
+                android:enabled="true"
+                android:fontFamily="@font/optimabold"
+                android:text="Tap here to Capture Image \n&amp; Start Login"
+                android:textAllCaps="false"
+                android:textColor="@color/primary"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/guideline" />
+
+            <ImageView
+                android:id="@+id/face_meal_clock_in"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_250x"
+                android:layout_marginLeft="15dp"
+                android:layout_marginTop="@dimen/height_30x"
+                android:layout_marginRight="15dp"
+                android:enabled="true"
+                android:fontFamily="@font/optimabold"
+                android:src="@drawable/qr_scan_border"
+                android:text="@string/face_recog_meal_clock_in"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/face_clock_in" />
+
+            <ImageView
+                android:id="@+id/user"
+                android:layout_width="218dp"
+                android:layout_height="211dp"
+                android:enabled="true"
+                android:fontFamily="@font/optimabold"
+                android:src="@drawable/clockin_user"
+                android:text="@string/face_recog_meal_clock_in"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toBottomOf="@+id/face_meal_clock_in"
+                app:layout_constraintEnd_toEndOf="@+id/face_meal_clock_in"
+                app:layout_constraintStart_toStartOf="@+id/face_meal_clock_in"
+                app:layout_constraintTop_toTopOf="@+id/face_meal_clock_in" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.14" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</RelativeLayout>

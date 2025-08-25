@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_margin="@dimen/size_5"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+            <TextView
+                android:id="@+id/itemValueTv"
+                style="@style/TextView.List.Single"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/emergency">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/qtyValueTv"
+                style="@style/TextView.List.Single"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginEnd="@dimen/height_70x"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="5">
+
+            </TextView>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+

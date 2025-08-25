@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.5">
+
+
+        </androidx.constraintlayout.widget.Guideline>
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/itemTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/item"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_20x"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/itemValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/item"
+            app:layout_constraintTop_toTopOf="@+id/itemTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/manufacturerTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/manufactured"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_16x"
+            app:layout_constraintTop_toBottomOf="@+id/itemTxt"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/manufacturerValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/manufactured"
+            app:layout_constraintTop_toTopOf="@+id/manufacturerTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/skuDetailsTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sku_details"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_16x"
+            app:layout_constraintTop_toBottomOf="@+id/manufacturerTxt"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/skuDetailsValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sku_details"
+            app:layout_constraintTop_toTopOf="@+id/skuDetailsTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+        </TextView>
+
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/expirationTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/expiration_date"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_16x"
+            app:layout_constraintTop_toBottomOf="@+id/skuDetailsTxt"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/expirationValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/expiration_date"
+            app:layout_constraintTop_toTopOf="@+id/expirationTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/supplierTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/supplier"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_16x"
+            app:layout_constraintTop_toBottomOf="@+id/expirationTxt"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/supplierValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/supplier"
+            app:layout_constraintTop_toTopOf="@+id/supplierTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Label"
+            android:id="@+id/quantityTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/quantity"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_16x"
+            app:layout_constraintTop_toBottomOf="@+id/supplierTxt"
+            app:layout_constraintStart_toStartOf="parent">
+
+        </TextView>
+
+        <TextView
+            style="@style/TextView.List.Value"
+            android:id="@+id/quantityValueTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/quantity"
+            app:layout_constraintTop_toTopOf="@+id/quantityTxt"
+            app:layout_constraintLeft_toRightOf="@+id/guideline">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?android:attr/dividerVertical"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintTop_toBottomOf="@+id/quantityValueTxt">
+
+        </View>
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>

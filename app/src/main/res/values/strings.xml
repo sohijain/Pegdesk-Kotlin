@@ -1,0 +1,1255 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Pegdesk</string>
+    <string name="tool_bar_title">ToolBarTitle</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+
+    <!--SignIn-->
+    <string name="sign_in">Sign In</string>
+    <string name="enter_username">ENTER USERNAME OR EMAIL</string>
+    <string name="enter_password">ENTER PASSWORD</string>
+    <string name="forgot_password"><u>Forgot Your Password?</u></string>
+
+    <!--ErrorMsg-->
+    <string name="errror_mail">Please Enter Email</string>
+    <string name="error_password">Please Enter Password</string>
+    <string name="email_invalid">Please Enter Valid Email</string>
+
+    <string name="no_internet_connection">No internet connection</string>
+
+    <string name="base_url">https://qa-node.pegdesk.com/api/v1/</string>
+
+    <string name="environment">1</string>
+
+    <string name="branch_key">key_live_hp2N4mfs6e7EYHHZDpN5ZlnhuqfIotnf</string>
+    <string name="uri_scheme">pegdesk</string>
+
+    <!--Forgot Password-->
+    <string name="forgotpass">Forgot Password</string>
+    <string name="enter_mail_address">Please Enter the Email Address You Used When Creating Your Account.</string>
+    <string name="acc_email">ACCOUNT EMAIL ADDRESS</string>
+    <string name="send_reset">Send Reset Email</string>
+    <string name="check_email">Please Check Mail To Reset Password</string>
+
+
+    <!--navigation_drawer-->
+    <string name="all_inspections">All Inspections</string>
+    <string name="my_inspections">My Inspections</string>
+    <string name="all_tickets">All Tickets</string>
+    <string name="my_ticket">My Tickets</string>
+    <string name="inspections">Inspections</string>
+    <string name="tickets">Tickets</string>
+    <string name="tickets_hash">Tickets # :</string>
+    <string name="user_profile">User Profile</string>
+    <string name="settings">Settings</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="about_us">About Us</string>
+    <string name="logout">Log Out</string>
+    <string name="home">Home</string>
+    <string name="pending_inspections">Pending Inspections</string>
+    <string name="offline_sync">OfflineSync</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!--Build Version-->
+    <string name="version">Version:</string>
+    <string name="build_version">Build Version</string>
+
+    <!--Inspections-->
+    <string name="sort">Sort</string>
+    <string name="internal_mode">internal</string>
+    <string name="external_mode">external</string>
+    <string name="internal">Internal</string>
+    <string name="external">External</string>
+    <string name="todo">TODO</string>
+    <string name="job"><font size="20" />Job</string>
+    <string name="jobss"><font size="20" />Job :</string>
+    <string name="from_date"><font size="30" />From Date</string>
+    <string name="to_date"><font size="30" />To Date</string>
+    <string name="search_filters"><font size="30" />Search by Filters</string>
+    <string name="reset">Reset</string>
+    <string name="go">Go</string>
+    <string name="id">ID: </string>
+    <string name="iD">ID</string>
+    <string name="dummy_id_value">3099</string>
+    <string name="dummy_date">25.06.2021 (PST)</string>
+    <string name="datecreated">Date Created:</string>
+    <string name="title">Title:<font fgcolor="#6e1133">*</font></string>
+    <string name="jobName">Job Name: <font fgcolor="#6e1133">*</font></string>
+    <string name="logId">Log Id: <font fgcolor="#6e1133">*</font></string>
+    <string name="dummyJobName">Inspect Vendor</string>
+    <string name="form">Form: </string>
+    <string name="dummyFormName">Inspectional Form</string>
+    <string name="score">Score: </string>
+    <string name="dummy_score_txt">100</string>
+    <string name="inspector">Inspector: </string>
+    <string name="dummy_inspectortxt">Rob-Inspection</string>
+    <string name="region">Region: </string>
+    <string name="dummy_regiontxt">San Diego</string>
+    <string name="status">Status: </string>
+    <string name="dummy_status_text">Draft</string>
+    <string name="duration">Duration: </string>
+    <string name="min">5 mins</string>
+    <string name="qqvtext">No</string>
+    <string name="qqv">QQV: </string>
+    <string name="view">View</string>
+    <string name="swap">Swap</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="end_of_shift">End of Shift Inspection</string>
+    <string name="over_all_scores">Overall Scores</string>
+    <string name="inspection_hash">Inspection #:</string>
+    <string name="dummy_job_text">Checking Inspection</string>
+    <string name="job_hash">Job: </string>
+    <string name="inspection_loca">Inspection Location: </string>
+    <string name="inspection_date">Inspection Date: </string>
+    <string name="dummy_loation_text">2/A ,River Burn Street,Near Oxford University,Washington,Newyork-528009</string>
+    <string name="representative_text">Wilshere</string>
+    <string name="representative">Pegasus Representative: </string>
+    <string name="end_of_shiftreport">End of Shift Report</string>
+    <string name="search_by_id">Search By Id</string>
+    <string name="perform_inspection">Perform Inspection</string>
+    <string name="forms">Form</string>
+    <string name="preview_inspection">Preview Inspection</string>
+    <string name="save_as_draft">Save As Draft</string>
+    <string name="customer_feedback">Customer Feedback</string>
+    <string name="edit_inspection">Edit Inspection</string>
+    <string name="inspection_form_name">Inspection Form Name</string>
+    <string name="customer_contact">Customer Contact</string>
+    <string name="customer_representative_presentornot">Customer Representative not present during inspection</string>
+    <string name="enter_customer_name">Enter Customer Name Only.</string>
+    <string name="create_quote">Create Quote</string>
+    <string name="create_ticket">Create Ticket</string>
+    <string name="line_item_attrTxt">Line Item Attributes Text</string>
+    <string name="type_cmnt">Type your comment</string>
+    <string name="photo_attach">Photo attachments</string>
+    <string name="attach">Attachments</string>
+    <string name="customer_feed">Do you want to \u0022Enter Customer Feedback\u0022?</string>
+    <string name="default_score">(100)%</string>
+    <string name="default_rating">Pass</string>
+    <string name="deficiencies">User Selected Deficiencies :</string>
+    <string name="swipe_left">Swipe Left to mark the Line Item as N/A</string>
+    <string name="inspection_schedule">Inspection Schedule</string>
+
+
+    <string name="content">PRIVATE - If checked, this inspection and result will ONLY be visible to users with private insepction permissions. </string>
+
+
+    <!--Create Quote-->
+
+    <string name="create_quote_title">Add a New External Quote</string>
+    <string name="amount">Amount</string>
+    <string name="send_approve_mail">Send Approved Mail</string>
+    <string name="customer">Customer</string>
+    <string name="submit_later">Submit Later</string>
+    <string name="descrip">Description</string>
+    <string name="descripritions">Description :</string>
+    <string name="dirty_floor">Dirty Floor</string>
+    <string name="dirty_toilets">Dirty Toilets</string>
+    <string name="toilet_area">Toilet area is not cleaned properly</string>
+    <string name="accept">Accept</string>
+
+    <string name="prior_des">PegAssure Ticket</string>
+    <string name="prior_des_preview">PegAssure Preview Ticket</string>
+
+    <string name="sms_des">Sending SMS to tier level after accepting</string>
+
+    <string name="sample_des">you got</string>
+    <string name="sample_des2">PegAssure Ticket</string>
+    <string name="click"><u>Please click here.</u></string>
+
+    <string name="scan">Scan to clean</string>
+    <string name="esclation_button">Click here to close the priority esclation ticket</string>
+
+    <string name="esclation_des">If the Priority Escalation Ticket Closed by Admin/Inspector/Superadmin.</string>
+    <string name="photos">Take a Photo and upload it.</string>
+    <string name="attachments">Upload Attachments</string>
+    <string name="attachments_required">Upload Attachments*</string>
+
+    <string name="schedule_time_des">Restroom area scheduled time Aug 11,2022–8:00 AM PST</string>
+    <string name="cleans">Are you sure you want to clean now?</string>
+
+    <!--Profile-->
+    <string name="firstName">First Name:</string>
+    <string name="lastName">Last Name:</string>
+    <string name="mode">Mode:</string>
+    <string name="position">Position:</string>
+    <string name="email">Email:</string>
+    <string name="description">Description:</string>
+    <string name="priority">Priority: <font fgcolor="#6e1133">*</font></string>
+    <string name="days_open">Days Open:</string>
+
+    <!--Ticket-->
+
+    <string name="ID">ID</string>
+    <string name="ID_colon">ID : </string>
+    <string name="more_filters">More Filters</string>
+    <string name="priority_without_colon">Priority</string>
+
+    <!--CreateTicket-->
+    <string name="ticket_job">Job<font fgcolor="#6e1133">*</font></string>
+    <string name="category">Category<font fgcolor="#6e1133">*</font></string>
+    <string name="category_">Category</string>
+    <string name="select">Select</string>
+    <string name="privat">Private</string>
+    <string name="subject">Subject<font fgcolor="#6e1133">*</font></string>
+    <string name="subject_">Subject</string>
+    <string name="hint_subj">Subject</string>
+    <string name="message">Message<font fgcolor="#6e1133">*</font></string>
+    <string name="message_">Message</string>
+    <string name="hint_msg">Detailed Message</string>
+    <string name="assignedto">Assigned To<font fgcolor="#6e1133">*</font></string>
+    <string name="assigned_to">Assigned To</string>
+    <string name="due">Due on<font fgcolor="#6e1133">*</font></string>
+    <string name="priori">Priority<font fgcolor="#6e1133">*</font></string>
+    <string name="attachment"><u>Attachments</u></string>
+    <string name="upto_10">Up to 10 attachments (10mb each).</string>
+    <string name="submit">Submit</string>
+    <string name="cancel">Cancel</string>
+    <string name="new_ticket_title">Submit a New Ticket</string>
+    <string name="commentandcancel">Comment &amp; Cancel</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="cancelled_by">Cancelled By :</string>
+
+    <string name="submit_ticket">Submit a Ticket</string>
+    <string name="skip">Skip</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+
+    <string name="private_dialog">Private (You cannot change private settings since it is inherited from inspection ) </string>
+
+
+    <!--TicketDetails-->
+    <string name="remainder_date">Remainder Date:\n&amp; Time</string>
+    <string name="remainder_notes">Reminder Notes:</string>
+    <string name="due_date">Due Date: </string>
+    <string name="job_dot">Job:</string>
+    <string name="assigned_to_dot">Assigned To:</string>
+    <string name="catergoy_dot">Category:</string>
+    <string name="createdby_dot">Created By:</string>
+    <string name="created_by">Created By</string>
+    <string name="createdon_dot">Created On:</string>
+    <string name="updatedby_dot">Updated By:</string>
+    <string name="updatedon_dot">Updated On:</string>
+    <string name="last_activity">Last Activity:</string>
+    <string name="last_activity_">Last Activity</string>
+    <string name="subject_dot">Subject:</string>
+    <string name="message_dot">Message:</string>
+    <string name="comment">Comment</string>
+    <string name="comment_ressolve">Comment &amp; Resolve</string>
+    <string name="add_comment">Add Comment</string>
+    <string name="manager_dot">Manager Name :</string>
+    <string name="manager_email_dot">Manager Email</string>
+
+    <!--Schedule Ticket-->
+    <string name="schedule_ticket">Scheduled Tickets</string>
+    <string name="ticket_cleaning">Ticket Area for Cleaning</string>
+    <string name="ticket_title">Title</string>
+
+    <!--MoreFilters-->
+    <string name="clear_all">Clear All</string>
+    <string name="apply_filters">Apply Filters</string>
+    <string name="spanish_yes">Sí</string>
+
+
+    <!--Dialog Confirmation-->
+    <string name="confirmation">Confirmation!</string>
+    <string name="dialog_content">Are you sure want to delete this inspection?</string>
+    <!--Dialog Exit-->
+    <string name="dialog_exit">Are you sure want to exit the inspection?</string>
+
+
+    <!--Location-->
+
+    <string name="no_location_detected">
+        No location detected. Make sure location is enabled on the device.
+    </string>
+
+    <string name="permission_rationale">Location permission is needed for core functionality</string>
+    <string name="permission_denied_explanation">Permission was denied, but is needed for core
+        functionality.</string>
+    <string name="error_latitude">Latitude Should Not Be Empty</string>
+    <string name="error_longitude">Longitude Should Not Be Empty</string>
+    <string name="error_accound_id">Accound Id Should Not Be Empty</string>
+    <string name="error_inspection_formId">Inspection Form Should Not Be Empty</string>
+    <string name="error_time">Time Should Not Be Empty</string>
+    <string name="error_form">Form should not be Empty</string>
+    <string name="error_job">Job should not be Empty</string>
+
+    <!--    PerformInspection-->
+
+    <string name="storage_permission_denied">Permission Denied</string>
+    <string name="next">Next</string>
+    <string name="scale">On a scale of 0-10, What is the impression of our service?</string>
+    <string name="reason_score">What is the reason for the score of</string>
+    <string name="post_your_cmts">Post your Comments</string>
+    <string name="type_here">Type here</string>
+    <string name="thanks_feedback">Thank you for your feedback</string>
+    <string name="important">This is important for us to understand where we are suceeding and where we need to get better.</string>
+    <string name="summary_inspection">A summary of response will accompany this inspection report.</string>
+    <string name="back">back</string>
+    <string name="bac">Back</string>
+    <string name="improve">Where can we improve?</string>
+    <string name="additional_feedback">Is there any additional feedback?</string>
+
+
+    <!--DashBoardActivity-->
+    <string name="downloading_data">Please wait.Downloading data so that you can perform inspections even when you\'re offline</string>
+    <string name="dashboard_header">Please wait. Downloading data so you can perform inspections even when you\'re offline</string>
+    <string name="failed_to_sync">Failed to sync data, please try again</string>
+    <string name="default_api_failure">Something went wrong</string>
+    <string name="empty">Nothing to display</string>
+    <string name="add">Add</string>
+    <string name="search_by_status">Search by Status</string>
+    <string name="tickets_list_empty">No Tickets Found\nPull to refresh</string>
+    <string name="inspections_list_empty">No Inspections Found\nPull to refresh</string>
+    <string name="location">Location</string>
+    <string name="inspection_location">Inspection Location</string>
+    <string name="job_label">Job:</string>
+    <string name="inspection_location_label">Inspection Location:</string>
+    <string name="customer_participated_in_inspection">Customer Participated in Inspection:</string>
+    <string name="inspection_id_dot">Inspection Id:</string>
+    <string name="upto_10_attachments">Upto 10 attachments (10MB each).</string>
+    <string name="update_comment">UPDATE COMMENT</string>
+
+
+    <!--Settings Screen-->
+    <string name="reset_pass">Reset Password</string>
+    <string name="terms">Terms &amp; Conditions </string>
+    <string name="privacy">Privacy Policy</string>
+    <string name="log_out">Logout</string>
+    <string name="cus_feed_des">Thank you for participating in this brief survey about your experience with Pegasus. This survey consists of 2 questions and should only take a few minutes to complete. Your Opinions are important to us. Thank you for taking time to offer your feedback </string>
+    <string name="cus_feed_des2">Use this space to provide additional feedback or general comments about your experience with Pegasus (optional)</string>
+    <string name="cus_feed_des3">Overall, how satisfied have you been with Pegasus services.</string>
+
+    <!--Reset Password-->
+    <string name="current_pass">Current Password</string>
+    <string name="new_pass">New Password</string>
+    <string name="confirm_pass">Confirm Password</string>
+    <string name="save">Save</string>
+    <string name="error_confirm_pass">Please Enter Confirm Password</string>
+    <string name="error_new_pass">Please Enter New Password</string>
+    <string name="error_curent_pass">Please Enter Current Password</string>
+    <string name="error_password_same">Your New Password Should Not Be Same As Current Password</string>
+    <string name="error_confim_pass_same">New Password And Confirm Password Should Be Same</string>
+
+
+    <!--Google Map Key-->
+    <string name="map_key">AIzaSyBcKLzed_FfeuqU3A3nrkHyxS5UfSDqpdQ</string>
+    <string name="no_more_inspections">No more inspections to show</string>
+
+
+    <!--QrFlow-->
+
+    <string name="mark_service">Mark Service Completed</string>
+    <string name="mark_unavailable">Mark Unavailable</string>
+    <string name="upcoming">Upcoming &amp; Past Schedule</string>
+    <string name="upcoming_schedule">Upcoming Schedule</string>
+    <string name="no_upcoming_schedule">No Future Schedule available</string>
+    <string name="no_past_schedule">No Past Schedule available</string>
+    <string name="scan_qr">Scan QR Code</string>
+    <string name="in_use">In-use</string>
+    <string name="mins">(30 Mins)</string>
+    <string name="past_schedule">Past Schedule</string>
+    <string name="no_schedule">No Upcoming &amp; Past Schedule</string>
+    <string name="area">Area</string>
+    <string name="area_colen">Area :</string>
+    <string name="confirm">Confirm</string>
+    <string name="clean_room">Clean Room</string>
+    <string name="last_clean">Last Cleaned</string>
+    <string name="next_schedule">Next Schedule</string>
+    <string name="past_service">Past Service</string>
+    <string name="error_admin">Please Contact Administrator</string>
+    <string name="not_cleaned">Not Cleaned Yet</string>
+    <string name="attachment_error">Attachment is Required</string>
+    <string name="load_more">Load More</string>
+
+
+    <!--Latest Perform Inspection-->
+    <string name="account_name">Account Name</string>
+    <string name="active_status">Active Status:</string>
+    <string name="account_name_dot">Account Name:</string>
+    <string name="inspection_form_name_dot">Inspection Form Name:</string>
+    <string name="no_inspection_found">No Recent Inspections Found</string>
+    <string name="mark_as_completed">Mark As Completed</string>
+    <string name="inspection_form_colon">Inspection Form:</string>
+    <string name="job_colon">Job Name:</string>
+    <string name="inspection_status">Inspection Status:</string>
+    <string name="priority_ticket_closed">Priority Ticket Closed by Frontline Workers</string>
+    <string name="performed_by">Performed By:</string>
+    <string name="performed_on">Performed On:</string>
+    <string name="total_noti_sent">Total Notification Sent:</string>
+    <string name="track">Track Status</string>
+    <string name="resolvedBy">Resolved By:</string>
+    <string name="resolved">Resolved</string>
+    <string name="resolve">Resolve</string>
+    <string name="accepted_">Accepted</string>
+    <string name="accepted">Accepted By:</string>
+    <string name="ticket">Ticket ID:</string>
+    <string name="scan_logbook">Scan For Logbook Review</string>
+    <string name="your_name">Please Enter Your Name</string>
+    <string name="your_name_hint">Your Name</string>
+    <string name="provide_intal">Please Provide Your signature</string>
+    <string name="lobbook_verified">Logbook data has been verified successfully</string>
+    <string name="thank_you">Thank You</string>
+    <string name="no_logbook">No Pending Logbook Review</string>
+    <string name="schedule_date">Schedule Date</string>
+    <string name="schedule_date_head">Schedule Date:</string>
+    <string name="critical">Critical:</string>
+    <string name="area_logbook">Logbook Area Name</string>
+    <string name="log_name">Logbook Name:</string>
+    <string name="logbook_id">Logbook Id:</string>
+    <string name="review_status">Review Status:</string>
+    <string name="quality_approved_by">Quality Approved By:</string>
+    <string name="reason">Reason:</string>
+    <string name="quality_approved_at">Quality Approved At:</string>
+    <string name="pending_logbook">PegAssure Logbook Logs</string>
+    <string name="clear_signature">Clear Signature</string>
+    <string name="comments">Please enter any comments about this logbook</string>
+    <string name="comment_s">Comments</string>
+    <string name="your_cmt">Your Comment</string>
+    <string name="initial_accordance">I attest to the completion of this log in accordance with Good Documentation Practices.</string>
+    <string name="qr_scanning">Scan QR Code</string>
+
+    <!--LogBookDetails-->
+    <string name="logbook_log_det">LogBook Log Details</string>
+
+    <string name="reviewed_by">Reviewed by:</string>
+    <string name="logbook_comments">Comments:</string>
+    <string name="status_log">Status Log :</string>
+    <string name="initial">Initial:</string>
+    <string name="reviewed_date_head">Reviewed Date:</string>
+
+    <!--Inspection Schedule-->
+
+    <string name="events">Events:</string>
+    <string name="event_name">Vertigo</string>
+    <string name="event_details">Event Details</string>
+    <string name="ticket_events">Ticket Events</string>
+
+    <!--SmartLook Token-->
+    <string name="smart_look_token">e0aa4ffe41e0dbc4a95dd85e4f5100439fd26c95</string>
+
+    <!--Inventory Flow-->
+    <string name="isEmerg">Is Emergency</string>
+    <string name="job_name">Job Name </string>
+    <string name="date_of_delivery">Date Of Delivery</string>
+    <string name="pickup_date">Pickup Date</string>
+    <string name="item">Item</string>
+    <string name="quantity">Quantity</string>
+    <string name="add_more_item">+ Add More Item</string>
+    <string name="remove_items">- Remove Items</string>
+    <string name="select_fullfillment_manager">Select Fulfillment Manager </string>
+    <string name="emergency_request">Emergency Request</string>
+    <string name="select_approver">Select Approver *</string>
+    <string name="select_location">Select Location *</string>
+    <string name="select_supervisor">Select Supervisor</string>
+    <string name="inventory_form">INVENTORY PULL REQUEST FORM</string>
+    <!--    <string name="inventory_form_title">Inventory Form</string>-->
+    <string name="inventory_form_title">Pull Request Form</string>
+
+    <string name="search_by_fulfilment">Search by Fulfilment Manager</string>
+    <string name="search_by_approver">Search by Approver</string>
+    <string name="delivery_date">Delivery Date:</string>
+    <string name="fullfilment_manager">Fulfilment Manager:</string>
+    <string name="approver">Approver:</string>
+    <string name="emergency">Emergency:</string>
+    <string name="picking_tickets">Picking Tickets List</string>
+    <string name="emergency_tickets">Emergency Tickets</string>
+    <string name="pick_up_tickets">Pickup Tickets</string>
+    <string name="assets_sc">Asset Scan</string>
+    <string name="select_box">Select Box <font fgcolor="#6e1133">*</font></string>
+    <string name="ready_for_pickup">Ready for Pickup</string>
+    <string name="pickup">readyForPickup</string>
+    <string name="picked">picked</string>
+    <string name="configure_box">Configure Box</string>
+
+    <string name="fullfilmentManagerTitle">FULFILMENT MANAGER</string>
+    <string name="box_association">Box Association</string>
+    <string name="scan_for_pickup">Scan for Pickup</string>
+    <string name="ready_for_delivery">Ready for Delivery</string>
+    <string name="box_number">Box Number</string>
+    <string name="ticket_id">Ticket Id</string>
+    <string name="emer_req">Emergency Request</string>
+    <string name="approved_by">Approved By</string>
+    <string name="fullfilment_mng_scan">Fullfilment Manager \n Scanned On </string>
+    <string name="supervisor_pick_on">Supervisor Picked On</string>
+    <string name="supervisor_del_date">Supervisor Delivery Date</string>
+    <string name="fulfilment_mng">Fulfillment Manager</string>
+    <string name="req_item">Requested Item</string>
+    <string name="picking_tick_preview">Picking Ticket Preview</string>
+    <string name="qty">Quantity</string>
+    <string name="upload_image">Upload Image</string>
+    <string name="take_photo">Take a Photo and Upload it</string>
+    <string name="any_additional_package">Are there any additional products in the storage area <font fgcolor="#6e1133">*</font></string>
+    <string name="scan_for_del_title">Scan For Delivery</string>
+    <string name="scan_for_delivery">Scan for Delivery</string>
+    <string name="delivery_rtn">Scan for Delivery Return</string>
+    <string name="list_of_invent_title">LIST OF INVENTORY</string>
+    <string name="scan_for_delivery_return">Scan for Delivery Return</string>
+    <string name="ready_for_pickups">Ready for Pickup</string>
+    <string name="scans_for_del">Scan for Delivery</string>
+    <string name="ware_house_done">Warehouse delivery return has been done</string>
+    <string name="floor_scrubber">Floor Scrubber has been scanned</string>
+    <string name="select_job">Select Job<font fgcolor="#6e1133">*</font></string>
+    <string name="date_time_purchased">Date &amp; Time Purchased <font fgcolor="#6e1133">*</font></string>
+    <string name="detailed_desc">Detailed Description</string>
+    <string name="list_of_items_coming_back_title">List  of items coming back</string>
+    <string name="item_name">Item<font fgcolor="#6e1133">*</font></string>
+    <string name="add_more">+ Add More</string>
+    <string name="add_item">Please add items if It’s not shown in the list.</string>
+    <string name="authorised">Authorised</string>
+    <string name="asset_scanning_checkin">ASSET SCANNING FOR CHECK IN</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="emergency_picking_tickets_title">Emergency Picking Tickets</string>
+    <string name="select_item">Select Item</string>
+    <string name="scan_asset_qr">Scan Asset QR</string>
+    <string name="inventory_role">Inventory \nRole:</string>
+    <string name="pickup_tickets">PickUp Tickets</string>
+    <string name="check_out_scan">Check Out Scan</string>
+    <string name="ass_box">Associate Box</string>
+    <string name="asset_check_in">Asset Check In</string>
+    <string name="asset_check_out">Asset Check Out</string>
+    <string name="asset_scan_check_in">Asset Scanning For Check In</string>
+    <string name="asset_scan_check_out">Asset Scanning For Check Out</string>
+    <string name="inventory_settings">Inventory Settings</string>
+    <string name="ticket_approved">Ticket Approved Successfully</string>
+    <string name="ticket_rejected">Ticket Rejected Successfully</string>
+    <string name="approved">approved</string>
+    <string name="rejected">reject</string>
+    <string name="supervisor">Supervisor</string>
+    <string name="search_by_pickup_id">Search by ID</string>
+    <string name="search_by_statuss">Search by Status</string>
+    <string name="search_by_approvers">Search by Approver</string>
+    <string name="configure_ticket_with_box">Configurating Ticket With Box</string>
+    <string name="pick_tick_activity">Picking Ticket Activity</string>
+
+    <!--User Role-->
+    <string name="manager_tv">Manager</string>
+    <string name="approver_tv">Approver</string>
+    <string name="superVisor_tv">SuperVisor</string>
+    <string name="fulfillment_mananger_tv">Fulfillment Mananger</string>
+
+    <!--Supervisor Role-->
+    <string name="start_pickup">Start Pick Up</string>
+    <string name="pick_up_details">Pick up Details</string>
+    <string name="delivered">Deliver</string>
+    <string name="manufactured">Manufacturer</string>
+    <string name="sku_details">SKU Details</string>
+    <string name="expiration_date">Expiration Date</string>
+    <string name="supplier">Supplier</string>
+    <string name="scan_for_ware_house_return">Scan For WareHouse Return</string>
+    <string name="pick_up_id">Pickup ticket ID</string>
+    <string name="return_items">Returned Items</string>
+    <string name="return_product">Return Product</string>
+    <string name="return_new_product">Return New Product</string>
+    <string name="is_authorised">Is Authorised</string>
+
+    <string name="front_line_tickets">FrontLine Tickets</string>
+    <string name="requested_leaves">Requested Leaves</string>
+    <string name="task_name">Task Name</string>
+    <string name="task_schedule_date">Task Schedule Date</string>
+    <string name="company">Company</string>
+    <string name="view_sub_tasks">View Sub Tasks</string>
+    <string name="scheduled_task_details">Scheduled Task Details</string>
+    <string name="taskName">Task Name: </string>
+    <string name="company1">Company: </string>
+    <string name="taskScheduledDate">Task Scheduled Date: </string>
+    <string name="viewSubTasks">View Sub Tasks</string>
+    <string name="leave_request_form">Leave Request Form</string>
+    <string name="leave_update">Leave Updates</string>
+    <string name="leave_request">Leave Request</string>
+    <string name="scheduled_tasks">Scheduled Tasks</string>
+    <string name="enter_your_reason_for_rejection">Enter Your Reason For Rejection*</string>
+    <string name="reason_for_rejection">Reason For Rejection</string>
+
+
+    <!--Payroll Leave Request-->
+    <string name="leave_type">Leave Type</string>
+    <string name="time_dur">Time Duration</string>
+    <string name="full_day">Full Day</string>
+    <string name="partial_day">Partial Day</string>
+    <string name="start_date">Start Date</string>
+    <string name="end_date">End Date</string>
+    <string name="additional_info">Additional Information</string>
+    <string name="additional_info_hint">Add Your Comments</string>
+    <string name="upload_pic">Take a Photo and upload it</string>
+    <string name="upload_attach">Upload Attachments</string>
+    <string name="job_site">Job Site</string>
+    <string name="department">Department</string>
+    <string name="manager_name">Manager Name</string>
+    <string name="manager_mail">Manager Email</string>
+    <string name="manager_name_col">Manager Name <font fgcolor="#6e1133">*</font></string>
+    <string name="manager_mail_col">Manager Email <font fgcolor="#6e1133">*</font></string>
+    <string name="job_name_label">Job Name<font fgcolor="#6e1133">*</font></string>
+    <string name="pickUp_date">Pickup Date<font fgcolor="#6e1133">*</font></string>
+    <string name="item_asterisk">Item<font fgcolor="#6e1133">*</font></string>
+    <string name="quantity_label">Quantity<font fgcolor="#6e1133">*</font></string>
+    <string name="item_description_label">Item Description</string>
+    <string name="packaged_asterisk_label">Packaged<font fgcolor="#6e1133">*</font></string>
+    <string name="select_fulfillment_manager_location_asterisk">Select Fulfillment Manager Location<font fgcolor="#6e1133">*</font></string>
+    <string name="select_supervisor_asterisk">Select Supervisor<font fgcolor="#6e1133">*</font></string>
+    <string name="select_approver_asterisk">Select Approver<font fgcolor="#6e1133">*</font></string>
+    <string name="building_asterisk">Building<font fgcolor="#6e1133">*</font></string>
+    <string name="emergency_request_asterisk">Emergency Request<font fgcolor="#6e1133">*</font></string>
+    <string name="safety_check">Power Cord Safety Check<font fgcolor="#6e1133">*</font></string>
+    <string name="bulkStorage">Bulk Storage Supplies Usage Form</string>
+
+
+    <string name="request_leave">Request Leave</string>
+    <string name="can">Cancel</string>
+    <string name="schedule">Schedule</string>
+    <string name="start_time">Start Time</string>
+    <string name="end_time">End Time</string>
+
+
+    <string name="leave_type_colon">Leave Type:</string>
+    <string name="days_colon">Full/Partial Day:</string>
+    <string name="date_of_leave_colon">Date of Leave:</string>
+    <string name="dur_colon">Duration:</string>
+    <string name="reson_colon">Reason:</string>
+    <string name="info_colon">Info:</string>
+    <string name="manager_name_colon">Manager Name:</string>
+    <string name="req_by_colon">Requested By:</string>
+    <string name="approved_by_colon">Approved By:</string>
+    <string name="additional_information_colon">Additional \nInformation:</string>
+    <string name="reques_created">Request \nCreated On:</string>
+    <string name="rejected_reason">Rejected \nReason:</string>
+
+    <!--Payroll Approval Status-->
+    <string name="leave_type_hint">Sick Leave</string>
+    <string name="partial_day_hint">2Hrs</string>
+    <string name="dur">Duration</string>
+    <string name="dur_hint">June 1, 2023 - Jun 5,2023</string>
+    <string name="reson">Reason</string>
+    <string name="reson_hint">Not feeling well</string>
+    <string name="req_by">Requested By</string>
+    <string name="req_by_hint">John</string>
+    <string name="super_admin_schedule_tasks">Super Admin Scheduled Tasks</string>
+    <string name="date_of_leave">Date of Leave</string>
+
+    <!--Fronline User Leave Updates-->
+    <string name="days">Full/Partial Day</string>
+    <string name="rejected_status">rejected</string>
+    <string name="reject_status">reject</string>
+
+    <string name="frontline_schedule_tasks">Frontline - Scheduled Tasks</string>
+
+    <!--SuperAdminScheduledTasks-->
+    <string name="super_admin_schedule_task">Super Admin Scheduled Tasks</string>
+    <string name="schedule_task"> Scheduled Tasks</string>
+    <string name="edit_leave">Update Leave Request</string>
+    <string name="select_date">Select Date</string>
+    <string name="request_for_change_in_availability">Request For Change In Availability</string>
+    <string name="select_time">Select Time</string>
+    <string name="netflix_job_address">Netflix - Job Address</string>
+    <string name="icon_job_address">Icon - Job Address</string>
+    <string name="frontLine_user">Frontline User</string>
+    <string name="please_select">Please Select</string>
+    <string name="notes">Notes</string>
+    <string name="add_notes">Add Notes</string>
+    <string name="add_shift">Add Shift</string>
+
+    <!--Add Availability Screen-->
+    <string name="sunday">Sunday</string>
+    <string name="monday">Monday</string>
+    <string name="tuesday">Tuesday</string>
+    <string name="wednesday">Wednesday</string>
+    <string name="thursday">Thursday</string>
+    <string name="friday">Friday</string>
+    <string name="saturday">Saturday</string>
+    <string name="add_availability">Add Availability</string>
+    <string name="availability">Availability</string>
+    <string name="availability_calendar_view">Availability Calendar</string>
+
+
+    <string name="to_date_hint">Oct 28,203</string>
+    <string name="selected_dummy_date">Wednesday,September 20,2023</string>
+    <string name="date_select">Please Select Date</string>
+    <string name="start_time_error">Please Select Start Time</string>
+    <string name="end_time_error">Please Select End Time</string>
+
+    <!--Payroll Frontline User-->
+    <string name="emp_id_user_name">EMP ID/UserName:</string>
+    <string name="jobs">Job:</string>
+    <string name="full_name">Full Name:</string>
+    <string name="password">Password:</string>
+    <string name="calendar">Calendar</string>
+
+    <!--Shift Schedule-->
+    <string name="search_by_job">Search by Job</string>
+    <string name="front_line_user">Frontline user</string>
+    <string name="shift_date">Shift Date:</string>
+    <string name="shift_datess">Shift Date</string>
+    <string name="frontline_user">Frontline User:</string>
+
+    <!--View Shift Details-->
+    <string name="dates">Date:</string>
+    <string name="dayss">Days:</string>
+    <string name="type">Type:</string>
+    <string name="clocked_in_at">Clocked In at:</string>
+    <string name="meal_break">Meal Break:</string>
+    <string name="clocked_out_at">Clocked Out at:</string>
+    <string name="overtime">Overtime:</string>
+    <string name="total_hours">Total Hours:</string>
+    <string name="completed">Completed</string>
+
+    <!--Shift-->
+    <string name="upcoming_shift">Upcoming Shift</string>
+    <string name="shift_calendar_view">Shift Calendar View</string>
+
+    <!--Shift Preview-->
+    <string name="shift_job">Job:</string>
+    <string name="shift_address">Job Address:</string>
+    <string name="shift_dates">Date:</string>
+    <string name="shift_timings">Shift Timing:</string>
+    <string name="shift_notes">Notes:</string>
+    <string name="shift_asign">Assignee:</string>
+    <string name="shift_swap_status">Status:</string>
+    <string name="shift_employe">Swaping Employee:</string>
+    <string name="shift_swap_date">Shift Swap Date:</string>
+    <string name="shift_timing">Shift Timing:</string>
+    <string name="shift_timing2">Shift Swap Timing:</string>
+    <string name="shift_day">Shift Swap Day:</string>
+    <string name="shift_reason">Reason for\nSwapping:</string>
+    <string name="shift">Shift</string>
+
+    <string name="shift_clock_time">Clocked In Time:</string>
+    <string name="shift_clock_out_time">Clocked Out Time:</string>
+    <string name="shift_meal_break_time">Meal Break Time:</string>
+    <string name="shift_total_work_hour">Total Working Hours:</string>
+    <string name="shift_work_ticket">Worked Tickets:</string>
+    <string name="shift_face_log">Facial Logs:</string>
+
+    <string name="search_by_name">Search By Name</string>
+
+    <!--Swap Request-->
+    <string name="swap_from">Swap From:</string>
+    <string name="swap_to">Swap To:</string>
+    <string name="assigned_user">Assigned User:</string>
+    <string name="swaping_with">Swaping With:</string>
+    <string name="swap_status">Swap Status:</string>
+
+    <!--Override Request-->
+    <string name="override_date">Overriding Date:</string>
+    <string name="override_start_time">Start Time:</string>
+    <string name="override_end_time">End Time:</string>
+    <string name="override_requested_by">Requested By:</string>
+    <string name="override_approved_by">Approved By:</string>
+    <string name="override_status">Override Status:</string>
+    <string name="override_availability">Override Availability</string>
+
+    <!--MyShift Data-->
+    <string name="myshift_job">Job:</string>
+    <string name="myshift_job_address">Job/Address:</string>
+    <string name="myshift_date">Date:</string>
+    <string name="myshift_days">Days:</string>
+    <string name="myshift_time">Time:</string>
+    <string name="myshift_swap_emp">Select Swapping\n Employee:</string>
+    <string name="myshift_swap_res">Reason For\n Swapping:</string>
+    <string name="myshift_times">Time</string>
+
+    <string-array name="status_time_card">
+        <item>Search By Status</item>
+        <item>Requested</item>
+        <item>Approved by Manager</item>
+        <item>Approved by Payroll</item>
+    </string-array>
+
+    <string-array name="status_array">
+        <item>Approved</item>
+        <item>Requested</item>
+        <item>Rejected</item>
+    </string-array>
+
+    <string-array name="shift_array">
+        <item>Search By Shift</item>
+        <item>Today\'s Shift</item>
+        <item>Upcoming Shifts</item>
+        <item>Past Shifts</item>
+    </string-array>
+    <string-array name="exception_array">
+        <item>Search By Exception Status</item>
+        <item>Pending</item>
+        <item>Updated</item>
+    </string-array>
+
+    <string-array name="ticket_array">
+        <item>Search By Tickets</item>
+        <item>Today\'s Tickets</item>
+        <item>Upcoming Tickets</item>
+        <item>Past Tickets</item>
+    </string-array>
+
+    <string-array name="shift_status">
+        <item>Created</item>
+        <item>Cancelled</item>
+    </string-array>
+
+    <string-array name="ticket_status">
+        <item>Search By Status</item>
+        <item>Open</item>
+        <item>Resolved</item>
+    </string-array>
+
+
+    <string name="no_more_shift">No more Shift to show</string>
+    <string name="teamChecklistLog">Team Checklist Log</string>
+    <string name="viewRequestForm">View Request Form</string>
+    <string name="editRequestForm">Edit Request Form</string>
+    <string name="requestForm">Request Form</string>
+    <string name="trainingLog">Training Log</string>
+    <string name="buildingProfile">Building Profile</string>
+    <string name="dailyKitty">Daily Kitting: Safety Log</string>
+    <string name="createBuildingProfile">Building Profile</string>
+    <string name="jobCard">Job and Core Map Cards</string>
+    <string name="viewJobCard">View Job And Core Map Card Light Duty</string>
+    <string name="editJobCard">Edit Job And Core Map Card Light Duty</string>
+    <string name="createDailyKitty">Daily Kitting: Safety Log</string>
+    <string name="addAsset">Add Asset</string>
+    <string name="editAsset">Edit Asset</string>
+    <string name="viewAsset">View Asset</string>
+    <string name="viewDailyKitty">View Daily Kitting: Safety Log</string>
+    <string name="editDailyKitty">Edit Daily Kitting: Safety Log</string>
+    <string name="viewBuildingProfile">View Building Profile</string>
+    <string name="updateBuildingProfile">Edit Building Profile</string>
+    <string name="teamChecklist">Team Checklist</string>
+
+    <string name="teamChecklistManager">Team Checklist Manager Summary</string>
+    <string name="manager_assistant_manager_colon">Manager/Assistant Manager :</string>
+    <string name="tcIssued_colon"># Tc Issued </string>
+    <string name="tcReturned_colon"># Tc Returned </string>
+    <string name="percentageReturned_colon">% Returned </string>
+    <string name="manager_assistant_manager">Manager/Assistant Manager</string>
+    <string name="tcIssued"># Tc </string>
+    <string name="tcReturned"># Tc Returned</string>
+    <string name="percentageReturned">% Returned</string>
+    <string name="organization">Organization</string>
+    <string name="organization_colon">Organization :</string>
+    <string name="job_headeing">Job :</string>
+    <string name="supervisor_colon">Supervisor :</string>
+    <string name="manager_colon">Manager :</string>
+    <string name="month">Month</string>
+    <string name="month_colon">Month :</string>
+    <string name="year">Year</string>
+    <string name="year_colon">Year :</string>
+    <string name="cleanworker_colon">Cleaning Worker :</string>
+    <string name="cleanworker">Cleaning Worker</string>
+    <string name="schedule_date_colon">Scheduled Date :</string>
+    <string name="complete_colon">Completed :</string>
+    <string name="date_complete">Date Completed</string>
+    <string name="date_complete_without">Date Completed</string>
+    <string name="commets_colon">Comments :</string>
+    <string name="teamChecklistSupervisor">Team Checklist Supervisor Summary</string>
+    <string name="restRoomPortering">Restroom Portering Frequency Log : Men / Women</string>
+    <string name="areas">Area Details</string>
+    <string name="viewrestRoomPortering">View Restroom Portering Frequency Log : Men / Women</string>
+    <string name="editrestRoomPortering">Edit Restroom Portering Frequency \n Log : Men / Women</string>
+    <string name="editteamChecklistSupervisor">Edit Team Checklist Supervisor Summary</string>
+    <string name="update">Update</string>
+    <string name="edit_team_checklist_log">Edit Team Checklist Log</string>
+    <string name="view_team_checklist_log">View Team Checklist Log</string>
+    <string name="edit_training_log">Edit Training Log</string>
+    <string name="edit_logbook_rest">View Restroom Portering Frequency Log: Men / Women</string>
+    <string name="view_logbook_rest">Edit Restroom Portering Frequency Log: Men / Women</string>
+    <string name="edit_team_checklist_manager_summary">Edit Team Checklist Manager Summary</string>
+    <string name="date">Date</string>
+    <string name="specialist">Specialist</string>
+    <string name="employee">Employee</string>
+    <string name="conductedBy">Conducted By</string>
+    <string name="location_colon">Location :</string>
+    <string name="date_colon">Date :</string>
+    <string name="specialist_colon">Specialist :</string>
+    <string name="employee_colon">Employee :</string>
+    <string name="conductedBy_colon">Conducted By :</string>
+    <string name="collection">Collection </string>
+    <string name="vaccum_colon">Vacuum :</string>
+    <string name="restroom_colon">Restroom :</string>
+    <string name="utility_colon">Utility :</string>
+    <string name="daily_colon">Daily Kitting :</string>
+    <string name="accessories_colon">Accessories :</string>
+    <string name="beyond_colon">Beyond Compliance :</string>
+    <string name="control_colon">Control Items :</string>
+    <string name="pantry_colon">Pantry :</string>
+    <string name="comments_text">Comments</string>
+    <string name="goals">Goals</string>
+    <string name="scoreOf">Score __________ of __________ \n % __________ </string>
+    <string name="view_team_checklist">View Team Checklist</string>
+    <string name="edit_team_checklist">Edit Team Checklist</string>
+    <string name="team_checklist">Team Checklist</string>
+    <!--<string name="scoreOf">Score ________________ of ________________ \n % ___________________ </string>-->
+    <string name="no_more_data">No more data to show</string>
+    <string name="vacuum">Vaccum</string>
+    <string name="restroom">Restroom</string>
+    <string name="utility">Utility</string>
+    <string name="daily_kitting">Daily Kitting :Safety Log</string>
+    <string name="list_assets">List Of Assets</string>
+    <string name="accessories">Accessories</string>
+    <string name="beyond_compliance">Beyond Compliance</string>
+    <string name="control_items">Control Items</string>
+    <string name="pantry">Pantry</string>
+    <string name="this_field_is_required">This field is required</string>
+    <string name="dayAndDate"><![CDATA[Day & Date :]]></string>
+    <string name="restroom_logbook_title">Restroom Portering Frequency \n Log: Men / Women</string>
+    <string name="tcIssued_issued">Issued</string>
+    <string name="tcIssued_issued_semi">Issued :</string>
+    <string name="tcReturned_semi">Returned :</string>
+    <string name="tcPercentageSemi">% Returned :</string>
+    <string name="building">Building</string>
+    <string name="building_required">Building<font fgcolor="#6e1133">*</font></string>
+    <string name="area_required">Area<font fgcolor="#6e1133">*</font></string>
+    <string name="manager">Manager<font fgcolor="#6e1133">*</font></string>
+    <string name="manager_">Manager</string>
+    <string name="detailed_message">Detailed Message</string>
+    <string name="scheduled_project">Scheduled Project</string>
+    <string name="tagWork">Tag Work</string>
+    <string name="createNewTicketSchedule">Create New Ticket Schedule</string>
+    <string name="uploadAttachments">Upload Attachments (10MB each)</string>
+    <string name="eventRecurring">Event Recurring<font fgcolor="#6e1133">*</font></string>
+    <string name="recurring">Recurring</string>
+    <string name="nonRecurring">Non-Recurring</string>
+    <string name="setReminderTimeAndNotes">Set Reminder Time And Notes</string>
+    <string name="reminderType">Reminder Type</string>
+    <string name="select_hours">Select Hours</string>
+    <string name="select_job_name">Select Job Name</string>
+    <string name="scheduleNow">Schedule Now</string>
+    <string name="deepCleanChart">Deep Clean Chart</string>
+    <string name="schedule_required">Schedule<font fgcolor="#6e1133">*</font></string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+    <string name="quarterly">Quarterly</string>
+    <string name="recurWeeksOn">Recur Week(s) on<font fgcolor="#6e1133">*</font></string>
+    <string name="selectDay">Select Day<font fgcolor="#6e1133">*</font></string>
+    <string name="rangeOfRecurrence">Range Of Recurrence<font fgcolor="#6e1133">*</font></string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
+    <string name="yearly_recurring">Yearly Recurring</string>
+    <string name="select_week">Select Week</string>
+    <string name="months">Month(s)</string>
+    <string name="ticket_schedule_date">Ticket Scheduled Date:</string>
+    <string name="ticket_title_colon">Ticket Title:</string>
+    <string name="building_colon">Building :</string>
+    <string name="deepClean">Deep Clean</string>
+    <string name="previewTicketDeepClean">Preview Ticket (Deep Clean)</string>
+    <string name="created_on">Created On</string>
+    <string name="select_month_year">Month and Year</string>
+    <string name="request">Request :</string>
+    <string name="requester">Requestor :</string>
+    <string name="given_to">Given To :</string>
+    <string name="count">Count :</string>
+    <string name="before">Before</string>
+    <string name="after">After</string>
+    <string name="project_colon">"Project : "</string>
+    <string name="timesPerYear_colon">"Times Per Year : "</string>
+    <string name="edit_ticket">Edit Ticket</string>
+    <string name="job_required">Job<font fgcolor="#6e1133">*</font></string>
+    <string name="due_on_required">Due On (PST)<font fgcolor="#6e1133">*</font></string>
+    <string name="priority_required">Priority<font fgcolor="#6e1133">*</font></string>
+
+    <string name="created_overwrite_availability">OverRide Availability Created </string>
+    <string name="no_leave">No Leave Request Found</string>
+
+    <string name="account_insp_config_prod">https://api.pegdesk.com/api/v2/</string>
+    <string name="account_insp_config_staging">https://qa-node.pegdesk.com/api/v2/</string>
+    <string name="deepCleanScheduleTickets">Deep Clean Schedule Tickets</string>
+    <string name="endBy">End By</string>
+    <string name="title_without_colon">Title</string>
+    <string name="jobName_withoutcolon">Job Name :</string>
+    <string name="remainder_notes_without_colon">Reminder Notes</string>
+    <string name="priority_with_colon">Priority:</string>
+    <string name="noDeepCleanChartListFound">No Deep Clean Chart List Found</string>
+    <string name="noDeepCleanScheduledTicketFound">No Deep Clean Scheduled Tickets Found</string>
+    <string name="occurrence_list">Occurrence List</string>
+    <string name="customer_label">Customer<font fgcolor="#6e1133">*</font></string>
+    <string name="info_label">Info<font fgcolor="#6e1133">*</font></string>
+    <string name="job_labels">Job<font fgcolor="#6e1133">*</font></string>
+    <string name="location_labels">Location<font fgcolor="#6e1133">*</font></string>
+    <string name="collection_specialist">Collection Specialist</string>
+    <string name="restroom_specialist">Restroom Specialist</string>
+    <string name="utility_specialist">Utility Specialist</string>
+    <string name="vacuum_specialist">Vaccum Specialist</string>
+    <string name="self_audit_question_one">Give the proper name of the cart used?</string>
+    <string name="self_audit_question_two">Show how to properly mix your all-purpose chemical bottle?</string>
+    <string name="self_audit_question_three">Show were the SDS for you primary chemical is kept?</string>
+    <string name="self_audit_question_four">Identify by proper name what tool is used to clean surfaces?</string>
+    <string name="self_audit_question_five">Demonstrate how to read a Job Card?</string>
+    <string name="self_audit_question_six">Using your field guide explain the steps in the flow chart?</string>
+    <string name="correct">Correct</string>
+    <string name="Incorrect">Incorrect</string>
+    <string name="sno">S.No. :</string>
+    <string name="created_at">Created At :</string>
+    <string name="submitted_by">Submitted By :</string>
+    <string name="self_audit">Self Audit</string>
+    <string name="edit_self_audit">Edit Self Audit</string>
+
+    <string name="select_type">Please select Type</string>
+    <string name="select_ver">Please Select Version</string>
+    <string name="select_by">Please Select By</string>
+    <string name="select_facility">Please Select Facility</string>
+    <string name="select_shift_hours">Please Select Shift Hours</string>
+    <string name="select_team">Please Select Team</string>
+    <string name="select_start_time">Please Select Start Time</string>
+    <string name="select_finish_time">Please Select Finish Time</string>
+    <string name="select_coreMap1">Please Select Core Map 1</string>
+    <string name="select_coreMap2">Please Select Core Map 2</string>
+    <string name="select_coreMap3">Please Select Core Map 3</string>
+    <string name="select_coreMap4">Please Select Core Map 4</string>
+    <string name="select_notes1">Please Select Notes1</string>
+    <string name="select_notes2">Please Select Notes2</string>
+    <string name="select_notes3">Please Select Notes3</string>
+    <string name="select_notes4">Please Select Notes4</string>
+    <string name="select_shift_length_min">Please Select Shift Length Min</string>
+    <string name="select_mon_thu">Please Select Mon-Thu Detail Time</string>
+    <string name="select_friday_time">Please Select Friday Project Time</string>
+    <string name="select_routine_time">Please Select Routine Time 3</string>
+    <string name="select_routine_time_4">Please Select Routine Time 4</string>
+    <string name="create">Create</string>
+
+    <!--Phase 3-->
+    <string name="proceed_clock_in">Proceed to Clock In</string>
+    <string name="clock_in_out">Clock In/Out</string>
+    <string name="clock_in">Clock In</string>
+    <string name="today_shift">Current Shift</string>
+    <string name="today_ticket">Current Tickets</string>
+    <string name="clock_in_des">You are clocked in to the system at</string>
+
+    <!--Meal Break-->
+    <string name="clock_in_meal_break">Meal Break</string>
+    <string name="clock_in_meal_break_time">Meal Break Time</string>
+    <string name="clock_in_meal_break_time_end_title">End 1st Meal Break</string>
+    <string name="clock_in_meal_break_time_end_title_two">End 2nd Meal Break</string>
+
+    <!--Current Shifts-->
+    <string name="current_shift_job">Allocated Job:</string>
+    <string name="current_shift_job_address">Job Address:</string>
+    <string name="current_shift_date">Date:</string>
+    <string name="current_shift_time">Shift Timings:</string>
+
+    <!--Current Tickets-->
+    <string name="current_ticket_id">ID:</string>
+    <string name="current_ticket_date">Date Created:</string>
+    <string name="current_ticket_job">Job Name:</string>
+    <string name="current_ticket_subtask">Subtask Name:</string>
+    <string name="current_ticket_schedule">Scheduled Date Time:</string>
+    <string name="current_ticket_status">Status:</string>
+    <string name="current_ticket_assignee">Assignee:</string>
+
+    <!--Attestation-->
+    <string name="attestation_first">I clarify i was able to \n take my rest break today \n in accordance with state law. </string>
+    <string name="attestation_second">I clarify i was able to take my \n uninterrupted meal break today \n accordance with state law. </string>
+    <string name="attestation_third">I clarify that i performed my \n work today without sustaining \n any work injury. </string>
+    <string name="attestation_four">I clarify that my work hours \n today are complete \n and accurate. </string>
+    <string name="explain">Please Explain </string>
+
+    <!--Status Preview-->
+    <string name="status_date">Date: </string>
+    <string name="status_clockin">Clocked in at: </string>
+    <string name="status_meal_break">Meal Break: </string>
+    <string name="status_overtime">Overtime: </string>
+    <string name="status_total_worked_hours">Total Worked Hours: </string>
+    <string name="status_worked_tickets">Worked Tickets: </string>
+    <string name="status_clockedout">Clocked Out At: </string>
+
+    <!--Timecard Correction-->
+    <string name="timecard_title">Timecard Correction \nRequest Form </string>
+    <string name="timecard_employee_name">Employee Name </string>
+    <string name="timecard_update_time">Timecard</string>
+    <string name="timecard_employee_id">Employee ID# </string>
+
+    <string name="timecard_correction_steps">I Certify that I agree  with the error(s) above, and i agree to have my payroll/record changed
+
+    to reflect these corrections. I understand that failing to Following the Peg Time policy will result in discipline, up to and including termination.</string>
+
+    <string name="timecard_correction_step_three">*** For a clock out error, the employee must complete the attestation question***</string>
+    <string name="timecard_correction_step_three_sub">1. I certify i was able to take my meal and rest breaks today in accordance with state law,
+    I performed my work today without sustaining any work injury and that my work hours are complete and accurate. (circle the applicable answer)</string>
+    <string name="meal_out">Meal Out</string>
+    <string name="meal_in">Meal In</string>
+    <string name="clock_out">Clock Out</string>
+    <string name="emp_sign">Employee Signature</string>
+    <string name="sup_manager_sign">Supervisor/Manager Signature</string>
+    <string name="payroll_sign">Payroll Signature</string>
+
+
+    <string name="timecard_created_date">Created Date: </string>
+    <string name="timecard_employe_name">Employee Name: </string>
+    <string name="timecard_superviser_name">Manager Name: </string>
+    <string name="timecard_payroll_name">Payroll Name: </string>
+    <string name="timecard_status">Status: </string>
+    <string name="time_card_correction">Time Card Request</string>
+    <string name="first_meal">First Meal</string>
+    <string name="second_meal">Second Meal</string>
+    <string name="first_meal_start">First Meal Start Time</string>
+    <string name="first_meal_end">First Meal End Time</string>
+    <string name="second_meal_start">Second Meal Start Time</string>
+    <string name="second_meal_end">Second Meal End Time</string>
+    <string name="shift_detail_job">ShiftDetailJob </string>
+
+    <!--Timesheet-->
+    <string name="timesheet_sno">S.NO : </string>
+    <string name="timesheet_shift_id">Shift ID: </string>
+    <string name="timesheet_date">Date: </string>
+    <string name="timesheet_clockin">Clocked In: </string>
+    <string name="timesheet_mealbreak_one">Meal Break 1: </string>
+    <string name="timesheet_mealbreak_two">Meal Break 2: </string>
+    <string name="timesheet_clockout">Clocked Out: </string>
+    <string name="timesheet_partialy_hour">Penalty Hours: </string>
+    <string name="timesheet_hour_type">Hours Type: </string>
+    <string name="timesheet_holiday_pay">Holiday Pay: </string>
+    <string name="timesheet_actual_hour">Actual Hours: </string>
+    <string name="timesheet_total_working_hour">Total W.Hours: </string>
+    <string name="timesheet_download_csv">Download Payroll CSV</string>
+    <string name="timesheet_no_list">No Timesheet List Found</string>
+    <string name="timesheet_week">Week</string>
+    <string name="timesheet_month">Month</string>
+
+    <!--Timecard Review-->
+    <string name="timecard_id">Timecard ID : </string>
+    <string name="timecard_created_dates">Created Date : </string>
+    <string name="timecard_employee_names">Employee Name : </string>
+    <string name="timecard_manager_names">Manager Name : </string>
+    <string name="timecard_payroll_names">Payroll Name : </string>
+    <string name="timecard_statuss">Status : </string>
+    <string name="timecard_no_list">No Timecard List Found</string>
+    <string name="time_card_reviews">Timecard Request List</string>
+
+
+    <string name="meal_penalty">You haven\'t had Meal Break, Can you please explain that.</string>
+
+    <!--Hours Type-->
+    <string name="hours_job">Job: </string>
+    <string name="hours_code">Hours Code: </string>
+    <string name="hours_description">Description: </string>
+    <string name="hours_pay">Holiday Pay: </string>
+
+    <!--New Shift-->
+    <string name="new_job">Allocated Job: </string>
+    <string name="new_address">Address: </string>
+    <string name="new_hour">Hours Code / \nHours Type: </string>
+    <string name="new_pay">Pay: </string>
+    <string name="new_customer_pay">Customer Pay </string>
+    <string name="new_pegassure_pay">Pegasus Pay </string>
+
+
+    <string name="select_customer">Please select Customer</string>
+    <string name="select_jobs">Please Select Job</string>
+    <string name="select_info">Please Enter Info</string>
+    <string name="select_locations">Please Enter Location</string>
+    <string name="answer_all_questions">Need to answer every questions!!</string>
+    <string name="no_self_audit_list_Found">No self audit list Found</string>\
+    <string name="shift_created_state">created</string>
+
+    <!--Shift Recap-->
+    <string name="shiftcap_date">Shift Date : </string>
+    <string name="shiftcap_clock_in">Clocked In At : </string>
+    <string name="shiftcap_clock_out">Clocked Out At : </string>
+    <string name="shiftcap_meal_break">Meal Break 1 : </string>
+    <string name="shiftcap_meal_break2">Meal Break 2 : </string>
+    <string name="shiftcap_overtime">Overtime : </string>
+    <string name="shiftcap_work_hour">Worked Hours in : </string>
+    <string name="shiftcap_work_hour1">Worked Hours in : </string>
+    <string name="shiftcap_work_hour2">Worked Hours in : </string>
+    <string name="shiftcap_work_hour3">Worked Hours in : </string>
+    <string name="shiftcap_work_hour4">Worked Hours in : </string>
+    <string name="shiftcap_worked_ticket">Worked Tickets : </string>
+    <string name="shiftcap_worked_ticket1">Worked Tickets : </string>
+
+    <!--Face App-->
+    <string name="face_recog_clock_in">Clock in via Face Recognition</string>
+    <string name="face_recog_meal_clock_in">Meal Check-in via Face Recognition</string>
+    <string name="face_recog_meal_clock_out">Meal Check-out via Face Recognition</string>
+    <string name="face_recog_clock_out">Clock out via Face Recognition</string>
+    <string name="face_recog_title">Center Your Face In The Box</string>
+    <string name="preview">Preview</string>
+    <string name="previous">Previous</string>
+    <string name="login_using_cred">Invalid facial login attempt 3 times in a row. Please try login using your credentials. Please implement this change.</string>
+    <string name="exception">Exception:</string>
+
+    <string name="date_required">Date<font fgcolor="#6e1133">*</font></string>
+    <string name="employeeemail">Employee Email</string>
+    <string name="unit">Unit<font fgcolor="#6e1133">*</font></string>
+    <string name="unit_number">Unit Number<font fgcolor="#6e1133">*</font></string>
+    <string name="mileage">Mileage<font fgcolor="#6e1133">*</font></string>
+    <string name="carwash">Car Wash<font fgcolor="#6e1133">*</font></string>
+    <string name="headlamps">Head Lamps<font fgcolor="#6e1133">*</font></string>
+    <string name="breaklight">Break Lights<font fgcolor="#6e1133">*</font></string>
+    <string name="turnindicator">Turn Indicators<font fgcolor="#6e1133">*</font></string>
+    <string name="taillamps">Tail Lamps<font fgcolor="#6e1133">*</font></string>
+    <string name="transmission">Transmission<font fgcolor="#6e1133">*</font></string>
+    <string name="leaks">Leaks<font fgcolor="#6e1133">*</font></string>
+    <string name="tirepres">Tire Pres/Wear<font fgcolor="#6e1133">*</font></string>
+    <string name="mirrors">Mirrors<font fgcolor="#6e1133">*</font></string>
+    <string name="instruments">Instruments<font fgcolor="#6e1133">*</font></string>
+    <string name="horn">Horn<font fgcolor="#6e1133">*</font></string>
+    <string name="windows">Windows<font fgcolor="#6e1133">*</font></string>
+    <string name="Upholstery">Upholstery<font fgcolor="#6e1133">*</font></string>
+    <string name="tools">Tools/Jack<font fgcolor="#6e1133">*</font></string>
+    <string name="AccidentForm">Accident Form<font fgcolor="#6e1133">*</font></string>
+    <string name="insurance">Insurance / Reg<font fgcolor="#6e1133">*</font></string>
+    <string name="enterprise">Enterprise Card<font fgcolor="#6e1133">*</font></string>
+    <string name="vehicleBody">vehicle Body<font fgcolor="#6e1133">*</font></string>
+    <string name="serviceLight">Any service engine light on?<font fgcolor="#6e1133">*</font></string>
+    <string name="portableJump">Does vehicle have Portable jump starter?<font fgcolor="#6e1133">*</font></string>
+    <string name="readysubmit">Ready to Submit<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_head_lamps">Describe the repair needed for the Head Lamps<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_brake_lights">Describe the repair needed for the Brake Lights<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_turn_indicators">Describe the repair needed for the Turn Indicators<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_tail_lamps">Describe the repair needed for the Tail Lamps<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_transmission">Describe the repair needed for the Transmission<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_tire_pres_wear_repairs">Describe Tire Pres/Wear Repairs<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_leaks">Describe the repair needed for the Leaks<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_mirror_repairs">Describe Mirror Repairs<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_instruments_repair">Describe Instruments Repair<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_horn_repair">Describe Horn Repair<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_window_repairs">Describe Window Repairs<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_upholstery_repair">Describe Upholstery Repair<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_tools_jack_repair">Describe Tools/Jack Repair<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_accident_form">Describe Accident Form<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_insurance_reg">Describe Insurance/Reg<font fgcolor="#6e1133">*</font></string>
+    <string name="additional_note">Additional Note<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_problem">Describe the problem<font fgcolor="#6e1133">*</font></string>
+    <string name="upload_4_photos_of_the_front_view_back_view_and_both_sides">Upload 10 photos of the Front View, Back View and Both Sides</string>
+    <string name="send_me_a_copy_of_my_responses">Send me a copy of my responses</string>
+    <string name="email_address">Email Address</string>
+    <string name="fuel">Fuel Card<font fgcolor="#6e1133">*</font></string>
+    <string name="seat">Seat Belt<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_enterprise_card">Describe Enterprise Card<font fgcolor="#6e1133">*</font></string>
+    <string name="employee_name">Employee Name<font fgcolor="#6e1133">*</font> </string>
+    <string name="hr_operation_mileage">Hours of Operations/Mileage<font fgcolor="#6e1133">*</font></string>
+    <string name="turnsignal">Turn Signals<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_turn_signals">Describe the repair needed for the Turn Signals</string>
+    <string name="headlight">Headlight<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_headlight">Describe the repair needed for the Headlight</string>
+    <string name="ExtensionCordQuality">Extension Cord Quality<font fgcolor="#6e1133">*</font></string>
+    <string name="TailLights">Tail Lights<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_the_repair_needed_for_the_tailLights">Describe the repair needed for the Tail Lights</string>
+    <string name="FrontRightPSI">Front Right PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="FrontLeftPSI">Front Left PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="RearRightPSI">Rear Right PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="rearLeftPSI">Rear Left PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="toolsGage">Tools/ PSI Gage<font fgcolor="#6e1133">*</font></string>
+    <string name="chargerPlug">Charger Plug<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_charger">Describe the repair needed for the Charger Plug</string>
+    <string name="SeatCondition">Seat Condition<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_seatCondition">Describe the repair needed for the Seat</string>
+    <string name="seatbelt">Seat Belt Conditions<font fgcolor="#6e1133">*</font></string>
+    <string name="backupCam">Backup Camera<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_backupCam">Describe the repair needed for the Backup Camera</string>
+    <string name="brakes">Brakes<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_brakes">Describe the repair needed for the Brakes</string>
+    <string name="exteriorBody">Exterior Body<font fgcolor="#6e1133">*</font></string>
+    <string name="describe_exteriorBody">Describe the repair needed for the Exterior Body</string>
+    <string name="upload_4_photos">Please provide 4 images of the vehicle. Front, Back, Left and Right sides.</string>
+    <string name="TrailerLicenseplate">Trailer License plate #<font fgcolor="#6e1133">*</font></string>
+    <string name="gen_hr">Generator Hours<font fgcolor="#6e1133">*</font></string>
+    <string name="tirepressure">Tire Pressure<font fgcolor="#6e1133">*</font></string>
+    <string name="rightWheel">Right Wheel PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="leftWheel">Left Wheel PSI<font fgcolor="#6e1133">*</font></string>
+    <string name="Insurance">Insurance<font fgcolor="#6e1133">*</font></string>
+    <string name="reg">Registration<font fgcolor="#6e1133">*</font></string>
+    <string name="gasCard">Gas Card<font fgcolor="#6e1133">*</font></string>
+
+</resources>

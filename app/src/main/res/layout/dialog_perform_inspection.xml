@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="@dimen/margin_16x"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout_editor_absoluteX="16dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:id="@+id/containerLayout"
+            android:padding="@dimen/padding_16x">
+
+            <TextView
+                android:id="@+id/performInspectionHeader"
+                style="@style/TextView.Header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/perform_inspection"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/jobLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:text="@string/job"
+                android:textColor="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/performInspectionHeader">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/jobAutoTV"
+                style="@style/EditText.Filter.AutoTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:ellipsize="end"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/drop_down_arrow"
+                android:dropDownHeight="wrap_content"
+                android:hint="@string/select"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:maxLines="1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/jobLabel" />
+
+
+            <TextView
+                android:id="@+id/formLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:text="@string/forms"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/jobAutoTV">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/formAutoTV"
+                style="@style/EditText.Filter.AutoTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:drawableEnd="@drawable/drop_down_arrow"
+                android:dropDownHeight="wrap_content"
+                android:hint="@string/select"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/formLabel"
+                android:cursorVisible="true" />
+
+            <CheckBox
+                android:id="@+id/privateCB"
+                style="@style/Base.Checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:ellipsize="end"
+                android:fontFamily="@font/abel_regular"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/formAutoTV" />
+
+            <ImageView
+                android:id="@+id/lockIV"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/margin_12x"
+                android:layout_marginBottom="@dimen/margin_12x"
+                android:src="@drawable/ic_lock"
+                app:layout_constraintBottom_toBottomOf="@id/privateCB"
+                app:layout_constraintDimensionRatio=".9"
+                app:layout_constraintStart_toEndOf="@id/privateCB"
+                app:layout_constraintTop_toTopOf="@id/privateCB" />
+
+            <TextView
+                android:id="@+id/contentText"
+                style="@style/TextView.List.Value.Secondary.VariantLight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="@string/content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/privateCB">
+
+            </TextView>
+
+            <Button
+                android:id="@+id/submitButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:text="@string/submit"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/contentText"
+                app:layout_constraintWidth_percent="0.48" />
+
+
+            <Button
+                android:id="@+id/cancelButton"
+                style="@style/Button.Black"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintLeft_toRightOf="@+id/submitButton"
+                app:layout_constraintTop_toTopOf="@id/submitButton"
+                app:layout_constraintWidth_percent="0.48">
+
+            </Button>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:id="@+id/progressContainer"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/containerLayout"
+            app:layout_constraintEnd_toEndOf="@id/containerLayout"
+            app:layout_constraintBottom_toBottomOf="@id/containerLayout"
+            app:layout_constraintTop_toTopOf="@id/containerLayout"
+            android:background="@color/semi_grey"
+            android:orientation="vertical">
+
+            <com.wang.avi.AVLoadingIndicatorView
+                android:id="@+id/loader"
+                style="@style/AVLoadingIndicatorView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:indicatorColor="@color/maroon"
+                app:indicatorName="BallSpinFadeLoaderIndicator" />
+
+
+        </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.cardview.widget.CardView>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="invisible" />
+</FrameLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation_header_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/padding_16x"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/headerImg"
+        android:layout_width="@dimen/size_30"
+        android:layout_height="@dimen/size_30"
+        android:src="@drawable/nav_left_align"
+        android:tint="@color/maroon"
+        android:paddingBottom="@dimen/padding_3x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="UseAppTint">
+
+    </ImageView>
+
+    <ImageView
+        android:id="@+id/logoImg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/new_logo"
+        android:layout_margin="@dimen/size_5"
+        app:layout_constraintLeft_toRightOf="@+id/headerImg"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </ImageView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

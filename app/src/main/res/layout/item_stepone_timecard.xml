@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/jobName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/job"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <EditText
+        android:id="@+id/jobNameEdtTxt"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:padding="@dimen/padding_20x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobName" />
+
+    <TextView
+        android:id="@+id/startTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/start_time"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobNameEdtTxt" />
+
+    <EditText
+        android:id="@+id/startTimeEdtTxt"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/start_time"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:padding="@dimen/padding_10x"
+        android:focusable="false"
+        app:drawableEndCompat="@drawable/baseline_access_alarm_24"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startTime" />
+
+    <TextView
+        android:id="@+id/endTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/end_time"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:visibility="visible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startTimeEdtTxt" />
+
+    <EditText
+        android:id="@+id/endTimeEdtTxt"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/start_time"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:padding="@dimen/padding_10x"
+        android:focusable="false"
+        app:drawableEndCompat="@drawable/baseline_access_alarm_24"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/endTime" />
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

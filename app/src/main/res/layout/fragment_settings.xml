@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".fragments.settings.SettingsFragment">
+
+
+        <TextView
+            android:id="@+id/inventory_access_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="Inventory Access"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine0"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            app:layout_constraintStart_toStartOf="@+id/txtResetPass"
+            app:layout_constraintTop_toBottomOf="@+id/inventory_access_tv">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtResetPass"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/reset_pass"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dividerLine0">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine2"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            app:layout_constraintStart_toStartOf="@+id/txtResetPass"
+            app:layout_constraintTop_toBottomOf="@+id/txtResetPass">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtTerms"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/terms"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+
+            app:layout_constraintTop_toBottomOf="@+id/dividerLine2">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine3"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            app:layout_constraintStart_toStartOf="@+id/txtTerms"
+            app:layout_constraintTop_toBottomOf="@+id/txtTerms">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtPrivacy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/privacy_policy"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dividerLine3">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine4"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            app:layout_constraintStart_toStartOf="@+id/txtPrivacy"
+            app:layout_constraintTop_toBottomOf="@+id/txtPrivacy">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtOfflineSync"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/offline_sync"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dividerLine4">
+
+        </TextView>
+
+        <View
+            android:id="@+id/offlineSyncDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@+id/txtPrivacy"
+            app:layout_constraintTop_toBottomOf="@+id/txtOfflineSync">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/log_out"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/offlineSyncDivider">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine5"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtLogout">
+
+        </View>
+
+        <TextView
+            android:id="@+id/chi_sur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="Quartely Feedback"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dividerLine5">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine6"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@color/settings_divider_line_color"
+            android:padding="1dp"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/chi_sur">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/version"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/txtBuildVersion"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent" />
+
+        <TextView
+            android:id="@+id/txtBuildVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/betanormal"
+            android:padding="@dimen/padding_3x"
+            android:text="@string/build_version"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent">
+
+        </TextView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

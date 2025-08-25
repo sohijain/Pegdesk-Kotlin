@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/txtScale"
+                style="@style/QuestionBlackText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5sp"
+                android:text="Attestation"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <LinearLayout
+                app:layout_constraintStart_toStartOf="parent"
+                android:id="@+id/toggle"
+                android:layout_width="wrap_content"
+                android:orientation="horizontal"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_10x"
+                app:layout_constraintTop_toBottomOf="@+id/txtScale">
+
+                <TextView
+                    android:id="@+id/tv_language_english"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="15dp"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="English"
+                    android:textAllCaps="false"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_title2" />
+
+                <Switch
+                    android:id="@+id/switch_language"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+                <TextView
+                    android:id="@+id/tv_language_spanish"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginRight="15dp"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="Spanish"
+                    android:textAllCaps="false"
+                    android:textColor="@color/black"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_title2" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtDateCreated"
+                android:textSize="16dp"
+                android:fontFamily="@font/optima_medium"
+                android:textColor="@color/black"
+                android:maxLines="5"
+                android:lineSpacingExtra="4sp"
+                android:layout_marginTop="@dimen/height_10x"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/toggle"/>
+
+            <RadioGroup
+                android:id="@+id/durationRadioGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="@dimen/size_20"
+                app:layout_constraintStart_toEndOf="@+id/txtDateCreated"
+                app:layout_constraintTop_toTopOf="@id/txtDateCreated">
+
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/full_day"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/optima_medium"
+                    android:padding="@dimen/margin_4x"
+                    android:text="@string/yes">
+
+                </RadioButton>
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/half_day"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/optima_medium"
+                    android:padding="@dimen/margin_4x"
+                    android:text="@string/no">
+
+                </RadioButton>
+            </RadioGroup>
+
+
+            <TextView
+                android:id="@+id/txtJob"
+                android:textSize="16dp"
+                android:fontFamily="@font/optima_medium"
+                android:textColor="@color/black"
+                android:maxLines="5"
+                android:lineSpacingExtra="4sp"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/durationRadioGroup"/>
+
+            <RadioGroup
+                android:id="@+id/durationRadioGroup2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="@dimen/size_20"
+                app:layout_constraintStart_toEndOf="@+id/txtJob"
+                app:layout_constraintTop_toTopOf="@id/txtJob">
+
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/full_day1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/yes">
+
+                </RadioButton>
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/half_day1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/no">
+
+                </RadioButton>
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/txtJob2"
+                android:textSize="16dp"
+                android:fontFamily="@font/optima_medium"
+                android:textColor="@color/black"
+                android:maxLines="5"
+                android:layout_width="250dp"
+                android:lineSpacingExtra="4sp"
+                android:layout_height="wrap_content"
+                android:text="@string/attestation_third"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob"/>
+
+            <RadioGroup
+                android:id="@+id/durationRadioGroup3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="@dimen/size_20"
+                app:layout_constraintStart_toEndOf="@+id/txtJob2"
+                app:layout_constraintTop_toTopOf="@id/txtJob2">
+
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/full_day2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/yes">
+
+                </RadioButton>
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/half_day2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/no">
+
+                </RadioButton>
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/txtJob3"
+                android:textSize="16dp"
+                android:fontFamily="@font/optima_medium"
+                android:textColor="@color/black"
+                android:layout_height="wrap_content"
+                android:maxLines="5"
+                android:lineSpacingExtra="4sp"
+                android:layout_width="250dp"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob2"/>
+
+            <RadioGroup
+                android:id="@+id/durationRadioGroup4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginStart="@dimen/size_20"
+                app:layout_constraintStart_toEndOf="@+id/txtJob3"
+                app:layout_constraintTop_toTopOf="@id/txtJob3">
+
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/full_day3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/yes">
+
+                </RadioButton>
+
+                <RadioButton
+                    android:theme="@style/RadioButtonStyle"
+                    android:id="@+id/half_day3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/margin_4x"
+                    android:fontFamily="@font/optima_medium"
+                    android:text="@string/no">
+
+                </RadioButton>
+            </RadioGroup>
+
+
+            <EditText
+                android:id="@+id/first"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:text="@string/attestation_four"
+                android:textColor="@color/white"
+                android:background="@null"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob3"/>
+
+            <EditText
+                android:id="@+id/second"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:text="@string/attestation_four"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:background="@android:color/transparent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/first"/>
+
+            <EditText
+                android:id="@+id/three"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:text="@string/attestation_four"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:background="@android:color/transparent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/second"/>
+
+            <EditText
+                android:id="@+id/four"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:text="@string/attestation_four"
+                android:textColor="@color/white"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:background="@android:color/transparent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/three"/>
+
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/labelBarrier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="right"
+                android:layout_margin="@dimen/margin_4x"
+                app:constraint_referenced_ids="leaveId,txtDateCreated,txtPriority,txtStatus,txtId,daysOpen,txtJob,txtDueDate,txtcreatedBy,txtDesc,reminderDate,reminderNotes,txtcancelledBy"
+                tools:layout_editor_absoluteX="372dp"
+                tools:layout_editor_absoluteY="10dp"
+                tools:ignore="NotSibling" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

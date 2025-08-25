@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <TextView
+        android:id="@+id/itemLabel"
+        style="@style/TextView.List.Label.SingleLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/item"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" >
+
+    </TextView>
+
+    <EditText
+        android:id="@+id/itemEdt"
+        style="@style/TextView.Singleline.Box.Roboto"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle_ash"
+        android:fontFamily="@font/roboto_regular"
+        android:paddingStart="@dimen/margin_20x"
+        android:gravity="center_vertical"        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/itemLabel"
+        tools:text="Chocolate">
+
+    </EditText>
+
+    <TextView
+        android:id="@+id/qtyLabel"
+        style="@style/TextView.List.Label.SingleLine"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/quantity"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/itemEdt">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/qtyV"
+        style="@style/TextView.Singleline.Box.Roboto"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle_ash"
+        android:fontFamily="@font/roboto_regular"
+        android:paddingStart="@dimen/margin_20x"
+        android:gravity="center_vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/qtyLabel"
+        android:text="0">
+
+    </TextView>
+
+    <View
+        android:id="@+id/dashline1"
+        android:layout_width="1dp"
+        android:layout_height="@dimen/height_35x"
+        android:layout_marginEnd="@dimen/margin_5x"
+        android:background="@color/divider_color"
+        android:orientation="horizontal"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/qtyV"
+        app:layout_constraintRight_toLeftOf="@+id/dashline2"
+        app:layout_constraintTop_toTopOf="@+id/qtyV">
+
+    </View>
+
+    <View
+        android:id="@+id/dashline2"
+        android:layout_width="25dp"
+        android:layout_height="1dp"
+        android:layout_marginEnd="@dimen/margin_5x"
+        android:background="@color/divider_color"
+        android:orientation="vertical"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/qtyV"
+        app:layout_constraintEnd_toEndOf="@+id/qtyV"
+        app:layout_constraintLeft_toLeftOf="@+id/qtyV"
+        app:layout_constraintRight_toRightOf="@+id/qtyV"
+        app:layout_constraintTop_toTopOf="@+id/qtyV">
+
+    </View>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/addImg"
+        android:layout_width="@dimen/size_15"
+        android:layout_height="@dimen/size_15"
+        android:layout_marginEnd="@dimen/margin_15x"
+        android:layout_marginBottom="@dimen/margin_2x"
+        android:src="@drawable/add"
+        app:layout_constraintBottom_toTopOf="@+id/dashline2"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    </androidx.appcompat.widget.AppCompatImageView>
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/subImg"
+        android:layout_width="@dimen/size_15"
+        android:layout_height="@dimen/height_15x"
+        android:layout_marginTop="@dimen/margin_3x"
+        android:layout_marginEnd="@dimen/margin_15x"
+        android:src="@drawable/icon_sub"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dashline2">
+
+    </androidx.appcompat.widget.AppCompatImageView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

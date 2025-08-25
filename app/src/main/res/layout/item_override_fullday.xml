@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp">
+
+    <EditText
+        android:id="@+id/edtFullStartTime"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="48sp"
+        android:hint="Start Time"
+        android:focusable="false"
+        android:clickable="true" />
+
+    <EditText
+        android:id="@+id/edtFullEndTime"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="48sp"
+        android:hint="End Time"
+        android:focusable="false"
+        android:clickable="true"
+        android:layout_marginStart="8dp" />
+</LinearLayout>

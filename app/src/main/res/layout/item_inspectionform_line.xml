@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/lineItemCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_8x"
+    android:padding="@dimen/padding_8x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_20x">
+
+
+        <Button
+            android:id="@+id/createQuoteButton"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_size_small"
+            android:layout_marginEnd="@dimen/margin_8x"
+            android:text="@string/create_quote"
+            app:layout_constraintEnd_toStartOf="@+id/createTicketButton"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/createTicketButton"
+            style="@style/Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_size_small"
+            android:layout_marginStart="@dimen/margin_8x"
+            android:text="@string/create_ticket"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/createQuoteButton"
+            app:layout_constraintTop_toTopOf="@id/createQuoteButton" />
+
+
+        <kr.co.prnd.readmore.ReadMoreTextView
+            android:id="@+id/questionTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_8x"
+            android:fontFamily="@font/optima_medium"
+            android:paddingVertical="@dimen/padding_2x"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toStartOf="parent"
+            android:lineSpacingMultiplier="1.5"
+            app:layout_constraintTop_toTopOf="@id/nALabel"
+            app:layout_constraintWidth_percent=".6"
+            app:readMoreColor="@color/primary"
+            android:textStyle="bold"
+            app:readMoreMaxLine="3"
+            app:readMoreText="...More" />
+
+        <TextView
+            android:id="@+id/customerRepTxt"
+            style="@style/TextView.List.Value.Small"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:text="@string/customer_representative_presentornot"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@id/customerCB"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/questionTV" />
+
+        <CheckBox
+            android:id="@+id/customerCB"
+            style="@style/CheckboxNA"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/customerRepTxt"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/customerRepTxt" />
+
+
+        <TextView
+            android:id="@+id/nALabel"
+            style="@style/TextView.Header.NA"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="N/A"
+            app:layout_constraintEnd_toStartOf="@id/naCB"
+            app:layout_constraintTop_toBottomOf="@id/createTicketButton" />
+
+        <CheckBox
+            android:id="@+id/naCB"
+            style="@style/CheckboxNA"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="@dimen/margin_8x"
+            app:layout_constraintBottom_toBottomOf="@id/nALabel"
+            app:layout_constraintDimensionRatio="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/nALabel" />
+
+
+        <Spinner
+            android:id="@+id/ratingSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/value_label"
+            android:gravity="center"
+            android:hint="@string/select"
+            android:textAlignment="center"
+            app:layout_constraintTop_toBottomOf="@+id/customerRepTxt">
+
+        </Spinner>
+
+        <TextView
+            android:id="@+id/ratingInvalidTV"
+            style="@style/TextView.Form.Invalid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Please select Item"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/ratingSpinner"
+            app:layout_constraintTop_toBottomOf="@id/ratingSpinner" />
+
+        <EditText
+            android:id="@+id/commentET"
+            style="@style/EditText.Multiline.Square"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_8x"
+            app:layout_constraintTop_toBottomOf="@id/ratingInvalidTV" />
+
+        <TextView
+            android:id="@+id/commentInvalidTV"
+            style="@style/TextView.Form.Invalid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="This field is required"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/commentET"
+            app:layout_constraintTop_toBottomOf="@id/commentET" />
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/pinImg"
+            android:layout_width="@dimen/size_30"
+            android:layout_height="@dimen/size_30"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginEnd="@dimen/margin_8x"
+            android:padding="@dimen/padding_4x"
+            android:src="@drawable/paperclip"
+            android:tint="@color/maroon"
+            app:civ_border_color="@color/maroon"
+            app:civ_border_width="@dimen/margin_2x"
+            app:civ_circle_background_color="@color/maroon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/commentET">
+
+        </de.hdodenhof.circleimageview.CircleImageView>
+
+        <TextView
+            android:id="@+id/txtAttachment"
+            style="@style/TextView.List.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:padding="@dimen/padding_5x"
+            android:text="@string/attach"
+            android:textColor="@color/maroon"
+            app:layout_constraintRight_toLeftOf="@+id/pinImg"
+            app:layout_constraintTop_toBottomOf="@+id/commentET">
+        </TextView>
+
+        <TextView
+            android:id="@+id/photoAttachInvalidTV"
+            style="@style/TextView.Form.Invalid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="This field is required"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/txtAttachment"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/margin_2x"
+            app:layout_constraintTop_toBottomOf="@id/dividerLine" />
+
+        <View
+            android:id="@+id/dividerLine"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/maroon"
+            app:layout_constraintEnd_toEndOf="@+id/txtAttachment"
+            app:layout_constraintStart_toStartOf="@+id/txtAttachment"
+            app:layout_constraintTop_toBottomOf="@+id/txtAttachment">
+        </View>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/attachmentsRV"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_100x"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/dividerLine" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

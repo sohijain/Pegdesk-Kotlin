@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".views.formsFlow.performanceauditfragments.LogisticsBulkStorageFragmentFive">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/padding_15x"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvStep"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Step"
+            android:textColor="@color/blue_grey_700"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvNumber"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="5"
+            android:textColor="@color/primary"
+            app:layout_constraintBottom_toBottomOf="@id/tvStep"
+            app:layout_constraintStart_toEndOf="@id/tvStep"
+            app:layout_constraintTop_toTopOf="@id/tvStep" />
+
+        <TextView
+            android:id="@+id/tvNumber1"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="/11"
+            android:textColor="@color/blue_grey_700"
+            app:layout_constraintBottom_toBottomOf="@id/tvStep"
+            app:layout_constraintStart_toEndOf="@id/tvNumber"
+            app:layout_constraintTop_toTopOf="@id/tvStep" />
+
+        <TextView
+            android:id="@+id/tvQuestion"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_35x"
+            android:text="Ques :"
+            android:textColor="@color/blue_grey_700"
+            app:layout_constraintBottom_toBottomOf="@id/tvStep"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvStep" />
+
+        <TextView
+            android:id="@+id/tvQuestionTotal"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="20"
+            app:layout_constraintStart_toEndOf="@+id/tvQuestion"
+            android:textColor="@color/blue_grey_700"
+            app:layout_constraintBottom_toBottomOf="@id/tvStep"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvStep" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/TextView.List.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="AUDITOR- Verification of training list required in this audit."
+            android:textColor="@color/blue_grey_700"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvStep" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/questionList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/margin_95x"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="@id/questionList"
+            app:layout_constraintStart_toStartOf="@id/questionList"
+            app:layout_constraintTop_toBottomOf="@id/questionList" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

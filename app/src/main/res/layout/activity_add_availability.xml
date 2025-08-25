@@ -1,0 +1,1140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.payroll.AddAvailability">
+
+    <include
+        android:id="@+id/add_availability_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/size_40">
+
+            <LinearLayout
+                android:id="@+id/llDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2"
+                android:padding="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_5x"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tvFromDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/label_value"
+                        android:text="@string/start_date"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                    </TextView>
+
+                    <RelativeLayout
+                        android:id="@+id/rlFromDate"
+                        android:layout_width="0dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@+id/tvFromDate">
+
+                        <TextView
+                            android:id="@+id/tvFromDateValue"
+                            style="@style/EditText.Filter"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/height_filter_item"
+                            android:layout_marginTop="@dimen/value_label"
+                            android:background="@drawable/custom_rectangle_ash"
+                            android:drawablePadding="@dimen/size_5"
+                            android:textColor="@color/primary"
+                            android:hint="MM-DD-YYYY"
+                            android:visibility="visible"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"/>
+
+                        <TextView
+                            android:id="@+id/tv_start_date_iv"
+                            android:layout_width="@dimen/height_30x"
+                            android:layout_height="@dimen/height_filter_item"
+                            android:layout_marginTop="@dimen/value_label"
+                            android:background="@drawable/custom_rectangle_ash"
+                            android:backgroundTint="#E4E4E4"
+                            android:paddingEnd="@dimen/padding_2x"
+                            app:drawableEndCompat="@drawable/ic_calendar"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            android:layout_alignParentEnd="true" />
+
+                    </RelativeLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_5x"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tvToDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/label_value"
+                        android:text="@string/end_date"
+                        android:textColor="@color/black"
+                        android:textStyle="bold"
+                        android:visibility="visible"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                    </TextView>
+
+                    <RelativeLayout
+                        android:id="@+id/rlToDate"
+                        android:layout_width="0dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@+id/tvToDate">
+
+                        <TextView
+                            android:id="@+id/tvToDateValue"
+                            style="@style/EditText.Filter"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/height_filter_item"
+                            android:layout_marginTop="@dimen/value_label"
+                            android:background="@drawable/custom_rectangle_ash"
+                            android:drawablePadding="@dimen/size_5"
+                            android:textColor="@color/primary"
+                            android:hint="MM-DD-YYYY"
+                            android:visibility="visible"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"/>
+
+                        <TextView
+                            android:id="@+id/tvToDateIv"
+                            android:layout_width="@dimen/height_30x"
+                            android:layout_height="@dimen/height_filter_item"
+                            android:layout_marginTop="@dimen/value_label"
+                            android:background="@drawable/custom_rectangle_ash"
+                            android:backgroundTint="#E4E4E4"
+                            android:layout_alignParentEnd="true"
+                            android:paddingEnd="@dimen/padding_2x"
+                            app:drawableEndCompat="@drawable/ic_calendar"
+                            app:layout_constraintEnd_toEndOf="parent" />
+
+                    </RelativeLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+
+
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/sunday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                android:text="@string/sunday"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/llDate">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/sunday_checkbox"/>
+
+            <TextView
+                android:id="@+id/startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/sunday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/sundayStartTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/sunday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/sundayEndTimeTV" />
+
+            <TextView
+                android:id="@+id/endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/sunday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/sundayEndTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/sundayStartTimeTV"
+                app:layout_constraintTop_toBottomOf="@+id/endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            Monday-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/monday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/monday"
+                app:layout_constraintTop_toBottomOf="@+id/sundayStartTimeTV">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/monday_startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/monday_checkbox"/>
+
+            <TextView
+                android:id="@+id/monday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/monday_startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/monday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/mondayStartTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/monday_startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/monday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/monday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/mondayEndTimeTV" />
+
+            <TextView
+                android:id="@+id/monday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/monday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/monday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/mondayEndTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/mondayStartTimeTV"
+                app:layout_constraintTop_toBottomOf="@+id/monday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            Tuesday-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/tuesday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/tuesday"
+                android:layout_marginTop="@dimen/label_value"
+                app:layout_constraintTop_toBottomOf="@+id/mondayStartTimeTV">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/tuesdayStartTimeTv"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tuesday_checkbox"/>
+
+            <TextView
+                android:id="@+id/tuesday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/tuesdayStartTimeTv"
+                app:layout_constraintTop_toBottomOf="@+id/tuesday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tuesdayStartTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tuesdayStartTimeTv"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tuesday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/tuesday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/tuesdayEndTimeTV" />
+
+            <TextView
+                android:id="@+id/tuesday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/tuesday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/tuesday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tuesdayEndTimeTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/tuesdayStartTimeValue"
+                app:layout_constraintTop_toBottomOf="@+id/tuesday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            wednesday-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/wednesday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/wednesday"
+                android:layout_marginTop="@dimen/label_value"
+                app:layout_constraintTop_toBottomOf="@+id/tuesdayStartTimeValue">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/wednesday_startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_checkbox"/>
+
+            <TextView
+                android:id="@+id/wednesday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/wednesday_startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/wednesdayStartTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/wednesday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/wednesdayEndTimeValue" />
+
+            <TextView
+                android:id="@+id/wednesday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/wednesday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/wednesdayEndTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/wednesdayStartTimeValue"
+                app:layout_constraintTop_toBottomOf="@+id/wednesday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            Thusday-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/thursday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/thursday"
+                android:layout_marginTop="@dimen/label_value"
+                app:layout_constraintTop_toBottomOf="@+id/wednesdayStartTimeValue">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/thursday_startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_checkbox"/>
+
+            <TextView
+                android:id="@+id/thursday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/thursday_startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/thursdayStartTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/thursday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/thursdayEndTimeValue" />
+
+            <TextView
+                android:id="@+id/thursday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/thursday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/thursdayEndTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/thursdayStartTimeValue"
+                app:layout_constraintTop_toBottomOf="@+id/thursday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            Friday-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/friday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/friday"
+                android:layout_marginTop="@dimen/label_value"
+                app:layout_constraintTop_toBottomOf="@+id/thursdayStartTimeValue">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/friday_startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/friday_checkbox"/>
+
+            <TextView
+                android:id="@+id/friday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/friday_startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/friday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/fridayStartTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/friday_startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/friday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/friday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/fridayEndTimeValue" />
+
+            <TextView
+                android:id="@+id/friday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/friday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/friday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/fridayEndTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/fridayStartTimeValue"
+                app:layout_constraintTop_toBottomOf="@+id/friday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+            <!--            Sat-->
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/saturday_checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/CheckboxNA"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/saturday"
+                android:layout_marginTop="@dimen/label_value"
+                app:layout_constraintTop_toBottomOf="@+id/fridayStartTimeValue">
+
+            </androidx.appcompat.widget.AppCompatCheckBox>
+
+
+            <TextView
+                android:id="@+id/saturday_startTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/start_time"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_checkbox"/>
+
+            <TextView
+                android:id="@+id/saturday_startTimeLabelMandatory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/saturday_startTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/saturdayStartTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="10:10 AM"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_startTimeLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/saturday_endTimeLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_time"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_checkbox"
+                app:layout_constraintStart_toStartOf="@+id/saturdayEndTimeValue" />
+
+            <TextView
+                android:id="@+id/saturday_endTimeLabelMan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/saturday_endTimeLabel"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/saturdayEndTimeValue"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="10:10 AM"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/saturdayStartTimeValue"
+                app:layout_constraintTop_toBottomOf="@+id/saturday_endTimeLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+
+            <TextView
+                android:id="@+id/startDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/start_date"
+                android:visibility="gone"
+                android:layout_marginStart="@dimen/size_5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/saturdayEndTimeValue"/>
+
+            <TextView
+                android:id="@+id/jobLabel3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/startDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/saturdayEndTimeValue">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/addAvailabilityStartDateTv"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:focusable="false"
+                android:layout_marginStart="@dimen/size_5"
+                android:focusableInTouchMode="false"
+                android:drawableEnd="@drawable/calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="08/08/2023"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintWidth_percent="0.5">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/endDateLabel"
+                style="@style/TextView.List.Label.SingleLine"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               
+                android:text="@string/end_date"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintStart_toStartOf="@+id/addAvailabilityEndDateTV"
+                app:layout_constraintTop_toTopOf="@+id/startDateLabel"/>
+
+            <TextView
+                android:id="@+id/jobLabel4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text=" *"
+                android:textColor="#6e1133"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@+id/endDateLabel"
+                app:layout_constraintTop_toBottomOf="@+id/saturdayEndTimeValue">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/addAvailabilityEndDateTV"
+                style="@style/EditText.Filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle_ash"
+                android:fontFamily="@font/roboto_regular"
+                android:drawableEnd="@drawable/calendar"
+                android:gravity="center_vertical"
+                android:hint="08/08/2023"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/addAvailabilityStartDateTv"
+                app:layout_constraintTop_toBottomOf="@+id/startDateLabel"
+                app:layout_constraintWidth_percent="0.46">
+
+            </TextView>
+
+
+<!--            <LinearLayout-->
+<!--                android:id="@+id/llDate"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:weightSum="2"-->
+<!--                android:padding="@dimen/size_5"-->
+<!--                app:layout_constraintTop_toBottomOf="@id/addAvailabilityEndDateTV">-->
+
+<!--                <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                    android:layout_width="0dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginEnd="@dimen/margin_5x"-->
+<!--                    android:layout_weight="1">-->
+
+<!--                    <TextView-->
+<!--                        android:id="@+id/tvFromDate"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_marginTop="@dimen/label_value"-->
+<!--                        android:text="@string/start_date"-->
+<!--                        android:textColor="@color/black"-->
+<!--                        android:textStyle="bold"-->
+<!--                        android:visibility="visible"-->
+<!--                        app:layout_constraintStart_toStartOf="parent"-->
+<!--                        app:layout_constraintTop_toTopOf="parent">-->
+
+<!--                    </TextView>-->
+
+<!--                    <RelativeLayout-->
+<!--                        android:id="@+id/rlFromDate"-->
+<!--                        android:layout_width="0dp"-->
+<!--                        app:layout_constraintStart_toStartOf="parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        app:layout_constraintTop_toBottomOf="@+id/tvFromDate">-->
+
+<!--                        <TextView-->
+<!--                            android:id="@+id/tvFromDateValue"-->
+<!--                            style="@style/EditText.Filter"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="@dimen/height_filter_item"-->
+<!--                            android:layout_marginTop="@dimen/value_label"-->
+<!--                            android:background="@drawable/custom_rectangle_ash"-->
+<!--                            android:drawablePadding="@dimen/size_5"-->
+<!--                            android:textColor="@color/primary"-->
+<!--                            android:hint="26/09/2023"-->
+<!--                            android:visibility="visible" />-->
+
+<!--                        <TextView-->
+<!--                            android:id="@+id/tv_start_date_iv"-->
+<!--                            android:layout_width="@dimen/height_30x"-->
+<!--                            android:layout_height="@dimen/height_filter_item"-->
+<!--                            android:layout_marginTop="@dimen/value_label"-->
+<!--                            android:background="@drawable/custom_rectangle_ash"-->
+<!--                            android:backgroundTint="#E4E4E4"-->
+<!--                            android:paddingEnd="@dimen/padding_2x"-->
+<!--                            app:drawableEndCompat="@drawable/ic_calendar"-->
+<!--                            app:layout_constraintEnd_toEndOf="parent"-->
+<!--                            android:layout_alignParentEnd="true" />-->
+
+<!--                    </RelativeLayout>-->
+
+<!--                </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+<!--                <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                    android:layout_width="0dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginStart="@dimen/margin_5x"-->
+<!--                    android:layout_weight="1">-->
+
+<!--                    <TextView-->
+<!--                        android:id="@+id/tvToDate"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_marginTop="@dimen/label_value"-->
+<!--                        android:text="@string/end_date"-->
+<!--                        android:textColor="@color/black"-->
+<!--                        android:textStyle="bold"-->
+<!--                        android:visibility="visible"-->
+<!--                        app:layout_constraintStart_toStartOf="parent"-->
+<!--                        app:layout_constraintTop_toTopOf="parent">-->
+
+<!--                    </TextView>-->
+
+<!--                    <RelativeLayout-->
+<!--                        android:id="@+id/rlToDate"-->
+<!--                        android:layout_width="0dp"-->
+<!--                        app:layout_constraintStart_toStartOf="parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        app:layout_constraintTop_toBottomOf="@+id/tvToDate">-->
+
+<!--                        <TextView-->
+<!--                            android:id="@+id/tvToDateValue"-->
+<!--                            style="@style/EditText.Filter"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="@dimen/height_filter_item"-->
+<!--                            android:layout_marginTop="@dimen/value_label"-->
+<!--                            android:background="@drawable/custom_rectangle_ash"-->
+<!--                            android:drawablePadding="@dimen/size_5"-->
+<!--                            android:textColor="@color/primary"-->
+<!--                            android:hint="27/09/2023"-->
+<!--                            android:visibility="visible" />-->
+
+<!--                        <TextView-->
+<!--                            android:id="@+id/tvToDateIv"-->
+<!--                            android:layout_width="@dimen/height_30x"-->
+<!--                            android:layout_height="@dimen/height_filter_item"-->
+<!--                            android:layout_marginTop="@dimen/value_label"-->
+<!--                            android:background="@drawable/custom_rectangle_ash"-->
+<!--                            android:backgroundTint="#E4E4E4"-->
+<!--                            android:layout_alignParentEnd="true"-->
+<!--                            android:paddingEnd="@dimen/padding_2x"-->
+<!--                            app:drawableEndCompat="@drawable/ic_calendar"-->
+<!--                            app:layout_constraintEnd_toEndOf="parent" />-->
+
+<!--                    </RelativeLayout>-->
+<!--                </androidx.constraintlayout.widget.ConstraintLayout>-->
+<!--            </LinearLayout>-->
+
+
+            <TextView
+                style="@style/TextView.Body2"
+                android:id="@+id/extend_txt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="@+id/sunday_checkbox"
+                app:layout_constraintTop_toBottomOf="@+id/addAvailabilityEndDateTV"
+                android:text="Extend the inclusion of these settings"
+                />
+
+            <TextView
+                style="@style/TextView.List.Label"
+                android:id="@+id/month_txt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:maxLines="3"
+                android:layout_marginTop="@dimen/margin_16x"
+                app:layout_constraintStart_toEndOf="@+id/extend_txt"
+                android:layout_marginStart="@dimen/margin_5x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/addAvailabilityEndDateTV"
+                android:visibility="gone"
+                android:text="March 2024 until"
+                android:drawableEnd="@drawable/drop_down_arrow"
+                />
+
+
+
+
+            <Button
+                android:id="@+id/addAvailabilitySubmitButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/submit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/cancelButton"
+                app:layout_constraintHorizontal_bias="0.5"
+                android:layout_margin="@dimen/margin_8x"
+                android:textAllCaps="true"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/addAvailabilityEndDateTV" />
+
+            <Button
+                android:id="@+id/cancelButton"
+                style="@style/Button.Black"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel"
+                android:textAllCaps="true"
+                android:layout_marginHorizontal="@dimen/margin_8x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/addAvailabilitySubmitButton"
+                app:layout_constraintTop_toTopOf="@id/addAvailabilitySubmitButton" />
+
+
+
+
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

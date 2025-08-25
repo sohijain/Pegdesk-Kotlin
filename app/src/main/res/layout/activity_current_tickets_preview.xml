@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/padding_16x">
+
+    <include
+        android:id="@+id/ticketsToolBar"
+        layout="@layout/toolbar_shift"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <ImageView
+        android:id="@+id/profileIV"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/user_profile"
+        android:padding="@dimen/padding_5x"
+        android:src="@drawable/user"
+        app:layout_constraintDimensionRatio="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent=".35">
+
+    </ImageView>
+
+    <TextView
+        android:id="@+id/nameTV"
+        style="@style/TextView.List.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_24x"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@+id/profileIV" />
+
+    <TextView
+        android:id="@+id/numberTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@+id/nameTV" />
+
+
+    <TextView
+        android:id="@+id/ticketStatusTV"
+        style="@style/TextView.List.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:background="@drawable/dash_line_primary"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/padding_24x"
+        android:paddingVertical="@dimen/padding_8x"
+        android:text="@string/open"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/numberTV" />
+
+    <TextView
+        android:id="@+id/dueDateLabel"
+        style="@style/TextView.List.Label.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Due Date"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@+id/ticketStatusTV" />
+
+    <TextView
+        android:id="@+id/dueDateTV"
+        style="@style/TextView.List.Label.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@+id/dueDateLabel" />
+
+    <TextView
+        android:id="@+id/priorityLabel"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:gravity="center"
+        android:text="@string/priority_without_colon"
+        app:layout_constraintEnd_toStartOf="@+id/idLabel"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dueDateTV" />
+
+
+    <TextView
+        android:id="@+id/idLabel"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/iD"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/priorityLabel"
+        app:layout_constraintTop_toTopOf="@+id/priorityLabel" />
+
+    <TextView
+        android:id="@+id/priorityTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/margin_8x"
+        app:layout_constraintEnd_toEndOf="@id/priorityLabel"
+        app:layout_constraintStart_toStartOf="@id/priorityLabel"
+        app:layout_constraintTop_toBottomOf="@+id/priorityLabel" />
+
+
+    <TextView
+        android:id="@+id/idTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/margin_8x"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintStart_toStartOf="@id/idLabel"
+        app:layout_constraintTop_toBottomOf="@+id/idLabel" />
+
+    <View
+        android:id="@+id/horizontalDivider"
+        android:layout_width="@dimen/divider"
+        android:layout_height="0dp"
+        android:background="@color/secondary"
+        app:layout_constraintBottom_toBottomOf="@id/priorityTV"
+        app:layout_constraintStart_toEndOf="@id/priorityLabel"
+        app:layout_constraintTop_toTopOf="@id/priorityLabel" />
+
+    <TextView
+        android:id="@+id/jobLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/job_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/priorityTV" />
+
+    <TextView
+        android:id="@+id/assignedToLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/assigned_to_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jobLabel" />
+
+    <TextView
+        android:id="@+id/categoryLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/catergoy_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/assignedToLabel" />
+
+    <TextView
+        android:id="@+id/createdByLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/createdby_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/categoryLabel" />
+
+
+    <TextView
+        android:id="@+id/resolvedByLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/resolvedBy"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/createdByLabel" />
+
+    <TextView
+        android:id="@+id/cancelledByLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/cancelled_by"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/resolvedByLabel" />
+
+
+
+
+    <TextView
+        android:id="@+id/inspectionIdLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/inspection_id_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cancelledByLabel" />
+
+
+    <TextView
+        android:id="@+id/createdOnLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/createdon_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/inspectionIdLabel" />
+
+    <TextView
+        android:id="@+id/updatedByLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/updatedby_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/createdOnLabel" />
+
+    <TextView
+        android:id="@+id/updatedOnLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/updatedon_dot"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/updatedByLabel" />
+
+    <TextView
+        android:id="@+id/lastActivityLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:text="@string/last_activity"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/updatedOnLabel" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/subDetailsBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="end"
+        app:constraint_referenced_ids="categoryLabel,assignedToLabel,lastActivityLabel,inspectionIdLabel,createdByLabel,jobLabel,createdOnLabel,cancelledByLabel,resolvedByLabel,updatedByLabel,updatedOnLabel"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="715dp" />
+
+    <TextView
+        android:id="@+id/jobTV"
+        style="@style/TextView.List.Value2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/jobLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/assignedToTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/assignedToLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/categoryTV"
+        style="@style/TextView.List.Value2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/categoryLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/createdByTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/createdByLabel"
+        app:layout_constraintTop_toBottomOf="@+id/categoryTV"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/resolvedByTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/resolvedByLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        android:visibility="gone"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/cancelledByTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/cancelledByLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        android:visibility="gone"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+
+    <TextView
+        android:id="@+id/inspectionIdTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/inspectionIdLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <TextView
+        android:id="@+id/createdOnTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/createdOnLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/updatedByTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/updatedByLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/updatedOnTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/updatedOnLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/lastActivityTV"
+        style="@style/TextView.List.Value"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/lastActivityLabel"
+        android:layout_marginStart="@dimen/margin_24x"
+        app:layout_constraintStart_toEndOf="@id/subDetailsBarrier"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider"
+        android:id="@+id/verticalDivider"
+        android:layout_marginTop="@dimen/margin_16x"
+        app:layout_constraintTop_toBottomOf="@id/lastActivityLabel"
+        android:background="@color/secondary"/>
+
+
+    <TextView
+        android:id="@+id/subjectTV"
+        style="@style/TextView.List.Value.Multiline."
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/verticalDivider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/messageTV"
+        style="@style/TextView.List.Value.Multiline."
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/subjectTV"
+        android:layout_marginTop="@dimen/margin_8x"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/attachmentLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/attachment"
+        app:layout_constraintTop_toBottomOf="@id/messageTV"
+        android:layout_marginTop="@dimen/margin_16x"
+        android:drawableStart="@drawable/ic_attachments"
+        android:drawablePadding="@dimen/padding_2x"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_100x"
+        android:id="@+id/attachmentsRV"
+        android:layout_marginTop="@dimen/margin_8x"
+        app:layout_constraintTop_toBottomOf="@id/attachmentLabel"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="horizontal"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

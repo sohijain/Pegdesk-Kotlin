@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+>
+
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/toolbar_base"
+        android:visibility="gone">
+    </include>
+
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="@dimen/height_200x"
+        android:layout_height="@dimen/height_90x"
+        android:textAllCaps="false"
+        android:textSize="@dimen/height_20x"
+        android:layout_marginStart="@dimen/margin_80x"
+        android:layout_marginEnd="@dimen/margin_80x"
+        android:fontFamily="@font/optimabold"
+        android:layout_marginTop="@dimen/height_20x"
+        android:text="@string/clock_in"
+        android:src="@drawable/pg_new_logo"
+        android:enabled="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/imgLogo1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="TODO"
+        android:layout_marginTop="@dimen/size_20"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/new_logo"
+        app:layout_constraintTop_toBottomOf="@id/toolBar"
+        android:visibility="gone"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/fgfg"
+        android:text="@string/sms_des"
+        style="@style/TextView.Detail.Title"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/size_30"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/lay1"
+        android:background="@drawable/border_lines"
+        android:gravity="center"
+        android:padding="@dimen/size_20"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/size_30"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/fgfg">
+
+
+    <TextView
+        android:id="@+id/txtUserName"
+        style="@style/TextView.Detail.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/sample_des"
+        android:layout_marginStart="@dimen/margin_10x"
+        tools:ignore="MissingConstraints">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtTickedId"
+        style="@style/TextView.Detail.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/sample_des2"
+
+        android:layout_marginStart="@dimen/margin_10x"
+        app:layout_constraintTop_toBottomOf="@+id/txtUserName">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtTicketLink"
+        style="@style/TextView.List.Labels.Underline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/click"
+        android:layout_marginStart="@dimen/margin_10x"
+        app:layout_constraintTop_toBottomOf="@+id/txtTickedId">
+
+    </TextView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlLayout1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/lay1"
+        android:layout_marginTop="@dimen/margin_12x"
+        android:visibility="gone">
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchButton1"
+            android:layout_width="wrap_content"
+            android:layout_centerInParent="true"
+            android:checked="false"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+
+
+            />
+        <TextView
+            android:id="@+id/txtDialogContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Logbook Scanner"
+            android:fontFamily="@font/optimabold"
+            android:textColor="@color/black"
+            android:layout_toStartOf="@id/switchButton1"
+
+            >
+
+        </TextView>
+        <TextView
+            android:id="@+id/txtDialogContent1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_16x"
+            android:text="Clean Scanner"
+            android:fontFamily="@font/optimabold"
+            android:textColor="@color/black"
+            android:layout_toRightOf="@id/switchButton1"
+            >
+
+        </TextView>
+    </RelativeLayout>
+
+    <Button
+        android:id="@+id/scann"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:background="@drawable/custom_murron_button"
+        android:fontFamily="@font/optimabold"
+        android:layout_marginTop="@dimen/size_50"
+        android:text="@string/scan"
+        android:enabled="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rlLayout1"
+        android:visibility="visible"/>
+
+
+    <Button
+        android:id="@+id/scanButton"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:background="@drawable/custom_murron_button"
+        android:fontFamily="@font/optimabold"
+        android:layout_marginTop="@dimen/size_30"
+        android:visibility="gone"
+        android:text="@string/esclation_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scann" />
+
+    <Button
+        android:id="@+id/clock_in"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:visibility="gone"
+        android:background="@drawable/custom_murron_button"
+        android:fontFamily="@font/optimabold"
+        android:layout_marginTop="@dimen/size_30"
+        android:text="@string/proceed_clock_in"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scann" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

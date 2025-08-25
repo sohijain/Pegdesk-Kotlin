@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent">
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/inspectionCardView"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_15x"
+            android:layout_width="match_parent"
+            app:cardCornerRadius="@dimen/margin_8x"
+            app:cardElevation="@dimen/margin_15x"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ticketContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+               >
+                <!--android:onClick="@{() -> viewmodel.doSOmeActionHere(ticket.account_id)}"-->
+
+                <ImageView
+                    android:id="@+id/imgLock"
+                    android:layout_width="@dimen/size_30"
+                    android:layout_height="@dimen/size_30"
+                    android:src="@drawable/ic_lock"
+                    android:visibility="gone"
+                    android:padding="@dimen/size_5"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                </ImageView>
+
+                <TextView
+                    android:id="@+id/leaveId"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/jobs"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/leave_type_valueTxt"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:text="Netflix, Icon"
+                    android:layout_height="wrap_content"
+                    android:maxLines="5"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/leaveId">
+
+                </TextView>
+
+
+                <TextView
+                    android:id="@+id/txtDateCreated"
+                    style="@style/TextView.List.Label"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/myshift_job"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+
+                <TextView
+                    android:id="@+id/txtDate"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:text="10-21-2023 to 10-25-2023"
+                    android:layout_height="wrap_content"
+                    android:maxLines="5"
+                    app:layout_constraintStart_toEndOf="@id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/txtDateCreated" />
+
+
+
+                <TextView
+                    android:id="@+id/txtJob"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/myshift_job_address"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDate"/>
+
+                <TextView
+                    android:id="@+id/jobValueTxt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="10-21-2023 to 10-25-2023"
+                    style="@style/TextView.List.Value"
+                    android:maxLines="5"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/txtJob"/>
+
+                <TextView
+                    android:id="@+id/assign_user"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/myshift_date"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/jobValueTxt"/>
+
+                <TextView
+                    android:id="@+id/assigned_userTxt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="John"
+                    style="@style/TextView.List.Value"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/assign_user"/>
+
+                <TextView
+                    android:id="@+id/swapping"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dayss"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/assigned_userTxt"/>
+
+                <TextView
+                    android:id="@+id/swaping_Txt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Nova"
+                    style="@style/TextView.List.Value"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/swapping"/>
+
+                <TextView
+                    android:id="@+id/type"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Type"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/swapping"/>
+
+                <TextView
+                    android:id="@+id/type_Txt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Nova"
+                    style="@style/TextView.List.Value"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/type"/>
+
+                <TextView
+                    android:id="@+id/swap_status"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/myshift_time"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/type"/>
+
+                <TextView
+                    android:id="@+id/swap_status_Txt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Requested"
+                    style="@style/TextView.List.Value"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/swap_status"/>
+ <TextView
+                    android:id="@+id/created_by"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/createdby_dot"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/swap_status"/>
+
+                <TextView
+                    android:id="@+id/created_by_Txt"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="John"
+                    style="@style/TextView.List.Value"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/created_by"/>
+                <TextView
+                    android:id="@+id/exceptionLabel"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Exception Status: "
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/created_by"/>
+
+                <TextView
+                    android:id="@+id/exceptionTv"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="N/A"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+                    app:layout_constraintTop_toTopOf="@id/exceptionLabel" />
+
+
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/labelBarrier"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="right"
+                    android:layout_margin="@dimen/margin_4x"
+                    app:constraint_referenced_ids="assign_user,swapping,leaveId,txtDateCreated,txtPriority,txtStatus,txtId,daysOpen,txtJob,txtDueDate,txtcreatedBy,txtDesc,reminderDate,reminderNotes,txtcancelledBy,created_by,exceptionLabel"
+                    tools:layout_editor_absoluteX="372dp"
+                    tools:layout_editor_absoluteY="10dp"
+                    tools:ignore="NotSibling" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/buttonLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/padding_10x"
+            android:paddingTop="@dimen/padding_4x"
+            android:paddingEnd="@dimen/padding_10x"
+            android:paddingBottom="@dimen/padding_4x"
+            app:layout_constraintTop_toBottomOf="@+id/inspectionCardView">
+
+            <Button
+                android:id="@+id/viewButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_4x"
+                android:text="@string/view"
+                app:icon="@drawable/ic_baseline_remove_red_eye_24"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/swapButton"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </Button>
+
+            <Button
+                android:id="@+id/swapButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_4x"
+                android:background="@drawable/custom_murron_button"
+                android:text="@string/swap"
+                app:icon="@drawable/swap_sv"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/editButton"
+                app:layout_constraintStart_toEndOf="@+id/viewButton"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </Button>
+
+            <Button
+                android:id="@+id/editButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_4x"
+                android:text="@string/myshift_times"
+                android:visibility="gone"
+                app:icon="@drawable/time_sheet"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/swapButton"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

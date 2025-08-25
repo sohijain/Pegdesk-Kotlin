@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout>
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="@dimen/margin_10x">
+
+
+    <CheckBox
+        android:id="@+id/checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/checkbox_background"
+        android:button="@null"
+        android:drawableRight="?android:attr/listChoiceIndicatorMultiple"
+        android:fontFamily="@font/abel_regular"
+        android:padding="@dimen/margin_3x"
+        android:text="N/A"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </CheckBox>
+
+    <TextView
+        android:id="@+id/sectionAttributesNameTxt"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:background="@drawable/custom_murron_button"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_40x"
+        android:fontFamily="@font/optimabold"
+        android:gravity="center_horizontal|center_vertical"
+        android:padding="@dimen/size_5"
+        android:text="@string/customer_contact"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.80">
+
+    </TextView>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inspectionFormCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:background="@color/white"
+        app:cardCornerRadius="@dimen/margin_10x"
+        app:cardElevation="@dimen/margin_6x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sectionAttributesNameTxt">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10x">
+
+            <TextView
+                android:id="@+id/createQuoteButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_40x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@drawable/custom_murron_button"
+                android:fontFamily="@font/optimabold"
+                android:gravity="center_horizontal|center_vertical"
+                android:text="@string/create_quote"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintWidth_percent="0.45">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/createTicketButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_40x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@drawable/custom_murron_button"
+                android:fontFamily="@font/optimabold"
+                android:gravity="center_horizontal|center_vertical"
+                android:text="@string/create_ticket"
+                android:textColor="@color/white"
+                android:textSize="17sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintWidth_percent="0.45">
+
+            </TextView>
+
+
+            <TextView
+                android:id="@+id/lineItemAttributesTxt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:padding="@dimen/margin_3x"
+                android:text="@string/line_item_attrTxt"
+                android:textColor="@color/black"
+                android:textSize="17sp"
+                android:fontFamily="@font/abel_regular"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/createQuoteButton">
+
+            </TextView>
+
+            <CheckBox
+                android:id="@+id/checkbox1"
+                style="@style/Base.Checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:button="@null"
+                android:drawableRight="?android:attr/listChoiceIndicatorMultiple"
+                android:fontFamily="@font/abel_regular"
+                android:padding="@dimen/margin_3x"
+                android:text="N/A"
+                android:textColor="@color/black"
+                android:textSize="18sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/createQuoteButton">
+
+            </CheckBox>
+
+            <AutoCompleteTextView
+                android:id="@+id/editxtSelect"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_50x"
+                android:layout_marginTop="@dimen/size_20"
+                android:background="@drawable/custom_rectangle"
+                android:cursorVisible="false"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:focusableInTouchMode="false"
+                android:fontFamily="@font/abel_regular"
+                android:hint="@string/select"
+                android:textColor="@color/maroon"
+                android:textColorHint="@color/maroon"
+                android:inputType="none"
+                android:paddingLeft="10dp"
+                android:paddingEnd="@dimen/padding_5x"
+                app:layout_constraintTop_toBottomOf="@+id/lineItemAttributesTxt">
+
+            </AutoCompleteTextView>
+
+            <EditText
+                android:id="@+id/editxtCmnt"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_100x"
+                android:background="@drawable/edittext_inspectionform_background"
+                android:cursorVisible="true"
+                android:fontFamily="@font/abel_regular"
+                android:gravity="start"
+                android:hint="@string/type_cmnt"
+                android:inputType="text"
+                android:textColorHint="@color/black"
+                android:paddingStart="@dimen/margin_5x"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:paddingTop="@dimen/margin_10x"
+                android:textCursorDrawable="@drawable/shape_cursor_line"
+                app:layout_constraintTop_toBottomOf="@+id/editxtSelect">
+
+            </EditText>
+
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/pinImg"
+                android:layout_width="@dimen/size_30"
+                android:layout_height="@dimen/size_30"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:padding="@dimen/padding_3x"
+                android:src="@drawable/paperclip"
+                android:tint="@color/maroon"
+                app:civ_border_color="@color/maroon"
+                app:civ_border_width="@dimen/margin_2x"
+                app:civ_circle_background_color="@color/maroon"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/editxtCmnt">
+
+            </de.hdodenhof.circleimageview.CircleImageView>
+
+            <TextView
+                android:id="@+id/txtAttachment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_5x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:fontFamily="@font/abel_regular"
+                android:padding="@dimen/padding_5x"
+                android:text="@string/photo_attach"
+                android:textColor="@color/maroon"
+                android:textSize="@dimen/height_15x"
+                app:layout_constraintRight_toLeftOf="@+id/pinImg"
+                app:layout_constraintTop_toBottomOf="@+id/editxtCmnt">
+
+            </TextView>
+
+            <View
+                android:id="@+id/dividerLine"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/size_5"
+                android:background="@color/maroon"
+                app:layout_constraintStart_toStartOf="@+id/txtAttachment"
+                app:layout_constraintTop_toBottomOf="@+id/txtAttachment"
+                app:layout_constraintEnd_toEndOf="@+id/txtAttachment">
+
+            </View>
+
+
+            <ImageView
+                android:id="@+id/imgView"
+                android:layout_width="@dimen/height_100x"
+                android:layout_height="@dimen/height_100x"
+                app:layout_constraintTop_toBottomOf="@+id/dividerLine"
+                app:layout_constraintStart_toStartOf="parent"
+                android:paddingBottom="@dimen/size_5"
+                android:visibility="gone"
+                android:src="@drawable/image_upload">
+
+            </ImageView>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/imgClose"
+                android:layout_width="@dimen/size_15"
+                android:layout_height="@dimen/height_15x"
+                android:layout_gravity="top|right"
+                android:visibility="gone"
+                app:civ_circle_background_color="@color/black"
+                app:layout_constraintEnd_toEndOf="@+id/imgView"
+                app:layout_constraintTop_toBottomOf="@+id/dividerLine"
+                android:src="@drawable/closeicon" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

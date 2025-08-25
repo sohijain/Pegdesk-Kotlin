@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/latestInspec"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_20x"
+        android:backgroundTint="@color/white"
+        app:cardCornerRadius="@dimen/padding_5x"
+        app:cardElevation="@dimen/size_5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_20x"
+            android:padding="@dimen/margin_6x">
+
+
+            <LinearLayout
+                android:id="@+id/llId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtInspectionId"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/inspection_id_dot"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="MissingConstraints">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/txtInspectionTv"
+                    style="@style/TextView.List.Value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/txtInspectionId"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                </TextView>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end">
+
+                    <TextView
+                        android:id="@+id/viewButtonCustomer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginRight="@dimen/margin_16x"
+                        android:drawableStart="@drawable/ic_baseline_remove_red_eye_24"
+                        android:drawablePadding="@dimen/padding_4x"
+                        android:drawableTint="@color/red"
+                        android:fontFamily="@font/optimabold"
+                        android:gravity="center_vertical|center_horizontal"
+                        android:text="@string/view"
+                        android:textColor="@color/red">
+
+                    </TextView>
+
+                </RelativeLayout>
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/txtAccountNamelabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_4x"
+                android:text="@string/job_colon"
+                app:layout_constraintTop_toBottomOf="@+id/llId">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/accountNameTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_4x"
+                app:layout_constraintStart_toEndOf="@id/txtAccountNamelabel"
+                app:layout_constraintTop_toBottomOf="@+id/llId">
+
+            </TextView>
+
+            <LinearLayout
+                android:id="@+id/llInspection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@+id/accountNameTV">
+
+                <TextView
+                    android:id="@+id/txtInspectionFormlabel"
+                    style="@style/TextView.List.Label.Multiline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/inspection_form_colon">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/inspectionFormTV"
+                    style="@style/TextView.List.Value.Multiline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                </TextView>
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/activeStatuslabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_4x"
+                android:text="@string/active_status"
+                app:layout_constraintTop_toBottomOf="@+id/llInspection">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/activeStatusTV"
+                style="@style/TextView.List.Value.Multiline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_2x"
+                app:layout_constraintStart_toEndOf="@+id/activeStatuslabel"
+                app:layout_constraintTop_toBottomOf="@+id/llInspection">
+
+            </TextView>
+
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="@dimen/margin_3x"
+                android:background="@color/dividerColor"
+                app:layout_constraintTop_toBottomOf="@+id/activeStatusTV">
+
+            </View>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

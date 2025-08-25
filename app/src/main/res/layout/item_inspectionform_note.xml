@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lineItemCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_8x"
+    android:padding="@dimen/padding_8x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_20x">
+
+
+        <TextView
+            android:id="@+id/noteTv"
+            style="@style/TextView.Form.Invalid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/optima_medium"
+            android:padding="@dimen/margin_4x"
+            android:text="Notes:"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="MissingConstraints" />
+
+
+        <EditText
+            android:id="@+id/noteET"
+            style="@style/EditText.Multiline.Square"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_8x"
+            android:hint="Type your notes"
+            app:layout_constraintTop_toBottomOf="@id/noteTv" />
+
+        <TextView
+            android:id="@+id/commentInvalidTV"
+            style="@style/TextView.Form.Invalid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/this_field_is_required"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/noteET"
+            app:layout_constraintTop_toBottomOf="@id/noteET" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.cardview.widget.CardView>

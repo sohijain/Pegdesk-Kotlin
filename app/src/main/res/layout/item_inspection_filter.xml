@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/padding_8x">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineCenter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".5" />
+
+
+    <Button
+        android:id="@+id/sortBut"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:focusable="true"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/sort"
+        android:enabled="true"
+        app:layout_constraintBottom_toBottomOf="@id/radioGroup"
+        app:layout_constraintEnd_toStartOf="@id/sortDirectionIV"
+        app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+        app:layout_constraintTop_toTopOf="@id/radioGroup" />
+
+
+    <ImageView
+        android:id="@+id/sortDirectionIV"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="@dimen/padding_8x"
+        android:src="@drawable/sort_down"
+        app:layout_constraintBottom_toBottomOf="@id/sortBut"
+        app:layout_constraintDimensionRatio="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/sortBut" />
+
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:background="@drawable/custom_button_corner"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <RadioButton
+            android:id="@+id/internalRadioBut"
+            style="@style/RadioButton.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/internal">
+
+        </RadioButton>
+
+        <RadioButton
+            android:id="@+id/externalRadioBut"
+            style="@style/RadioButton.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/external" />
+
+
+    </RadioGroup>
+
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/jobAutoTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:layout_marginTop="8dp"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:hint="@string/job"
+        app:layout_constraintTop_toBottomOf="@+id/sortBut" />
+
+
+    <EditText
+        app:layout_constraintTop_toBottomOf="@id/jobAutoTV"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:hint="@string/from_date"
+        android:cursorVisible="false"
+        android:focusable="false"
+        android:id="@+id/fromDateTV"/>
+
+
+    <EditText
+        android:id="@+id/toDateTV"
+        android:layout_width="match_parent"
+        android:layout_margin="@dimen/margin_8x"
+        android:inputType="text"
+        android:imeOptions="actionDone"
+        android:layout_height="@dimen/height_filter_item"
+        style="@style/EditText.Filter"
+        android:hint="@string/to_date"
+        android:cursorVisible="false"
+        android:focusable="false"
+        app:layout_constraintTop_toBottomOf="@+id/fromDateTV">
+
+    </EditText>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/filterAutoTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:hint="@string/search_filters"
+        android:nextFocusLeft="@id/goBut"
+        android:nextFocusRight="@id/goBut"
+        android:nextFocusDown="@id/goBut"
+        app:layout_constraintTop_toBottomOf="@+id/toDateTV" />
+
+
+    <Button
+        android:id="@+id/resetBut"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/reset"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_weight="3"
+        app:layout_constraintStart_toEndOf="@+id/goBut"
+        app:layout_constraintTop_toBottomOf="@+id/filterAutoTV" />
+
+    <Button
+        android:id="@+id/goBut"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/go"
+        app:layout_constraintEnd_toStartOf="@+id/resetBut"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_weight="2"
+        app:layout_constraintStart_toEndOf="@+id/moreFiltersBut"
+        app:layout_constraintTop_toBottomOf="@+id/filterAutoTV" />
+
+
+    <Button
+        android:id="@+id/moreFiltersBut"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:fontFamily="@font/optimabold"
+        android:text="@string/more_filters"
+        app:layout_constraintEnd_toStartOf="@+id/goBut"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintHorizontal_weight="5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/filterAutoTV" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

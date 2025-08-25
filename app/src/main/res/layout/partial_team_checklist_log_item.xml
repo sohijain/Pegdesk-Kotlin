@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/margin_10x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edit_text_selector"
+            android:padding="@dimen/padding_10x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvManager"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/manager_assistant_manager"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ivDelete"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:src="@drawable/ic_delete"
+                android:layout_width="wrap_content"
+                android:padding="@dimen/padding_5x"
+                android:layout_height="wrap_content"
+                android:visibility="gone"/>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etManager"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:inputType="none"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/please_select"
+                app:layout_constraintTop_toBottomOf="@+id/tvManager"
+                tools:ignore="DuplicateSpeakableTextCheck" />
+
+            <TextView
+                android:id="@+id/tvTcIssued"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:drawableEnd="@drawable/ic_right_primary"
+                android:drawablePadding="@dimen/padding_5x"
+                android:text="@string/tcIssued_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etManager" />
+
+            <TextView
+                android:id="@+id/tvTcIssued1"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:drawablePadding="@dimen/padding_5x"
+                android:text="@string/tcIssued_issued"
+                app:layout_constraintStart_toEndOf="@+id/tvTcIssued"
+                app:layout_constraintTop_toBottomOf="@id/etManager"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/etTcIssued"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                android:inputType="number"
+                android:hint="@string/type_here"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintTop_toBottomOf="@+id/tvTcIssued"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvTcReturned"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:drawableEnd="@drawable/ic_right_primary"
+                android:drawablePadding="@dimen/padding_5x"
+                android:text="@string/tcReturned_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etTcIssued" />
+
+            <TextView
+                android:id="@+id/tvTcReturned1"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:drawablePadding="@dimen/padding_5x"
+                android:text="@string/tcReturned"
+                app:layout_constraintStart_toEndOf="@+id/tvTcReturned"
+                app:layout_constraintTop_toBottomOf="@id/etTcIssued"
+                android:visibility="gone"/>
+
+            <EditText
+                android:id="@+id/etTcReturned"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                android:inputType="number"
+                android:hint="@string/type_here"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintTop_toBottomOf="@+id/tvTcReturned"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvPercentageReturned"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="@string/percentageReturned"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etTcReturned" />
+
+            <TextView
+                android:id="@+id/etPercentageReturned"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                android:inputType="number"
+                android:padding="@dimen/padding_10x"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                app:layout_constraintTop_toBottomOf="@+id/tvPercentageReturned"
+                tools:layout_editor_absoluteX="0dp" />
+
+
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.MonthlyUsageReportForm">
+
+    <include
+        android:id="@+id/toolbarMonthlyUsageForm"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/form"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_10x"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbarMonthlyUsageForm">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/customer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edit_text_selector"
+            android:padding="@dimen/padding_15x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvCustomer"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Customer"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etCustomer"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/please_select"
+                app:layout_constraintTop_toBottomOf="@+id/tvCustomer"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvJob"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Job"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etCustomer" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etJob"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/please_select"
+                app:layout_constraintTop_toBottomOf="@+id/tvJob"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvMonth"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Month"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etJob" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etMonth"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/ic_calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:editable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:hint="MM"
+                app:layout_constraintTop_toBottomOf="@+id/tvMonth"
+                tools:layout_editor_absoluteX="0dp" />
+
+
+            <TextView
+                android:id="@+id/tvYear"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Year"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etMonth" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etYear"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/ic_calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:editable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:hint="YYYY"
+                app:layout_constraintTop_toBottomOf="@+id/tvYear"
+                tools:layout_editor_absoluteX="0dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <Button
+            android:id="@+id/monthlyButton"
+            android:layout_width="@dimen/width_110x"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:text="@string/submit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/customer" />
+        <Button
+            android:id="@+id/resetButMonthly"
+            style="@style/Button.Black"
+            android:layout_width="@dimen/width_110x"
+            android:layout_margin="@dimen/margin_8x"
+            android:layout_height="wrap_content"
+            android:text="@string/reset"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/monthlyButton"
+
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

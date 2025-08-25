@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_10x"
+    android:background="@drawable/background_rectangular"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+
+
+        <TextView
+            android:id="@+id/lineAttributestext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/size_20"
+            android:fontFamily="@font/optimabold"
+            android:padding="@dimen/margin_3x"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            <!--
+                            tools:text="@string/section_attributes">
+            -->
+
+        </TextView>
+
+        <ImageView
+            android:id="@+id/graphImg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:src="@drawable/pie_chart"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/lineAttributestext">
+
+        </ImageView>
+
+        <TextView
+            android:id="@+id/txtPercentage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_50x"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:fontFamily="@font/optimabold"
+            android:padding="@dimen/margin_3x"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/graphImg">
+            <!--
+                            tools:text="@string/section_attributes_score">
+            -->
+
+        </TextView>
+
+        <View
+            android:id="@+id/dividerLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="@dimen/size_20"
+            android:layout_marginEnd="@dimen/size_20"
+            android:background="@color/dividerColor"
+            app:layout_constraintTop_toBottomOf="@+id/txtPercentage">
+
+        </View>
+
+        <TextView
+            android:id="@+id/txtRatingOptionName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/size_5"
+            android:layout_marginBottom="@dimen/margin_30x"
+            android:fontFamily="@font/optimabold"
+            android:gravity="center_horizontal"
+            android:padding="@dimen/margin_3x"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/dividerLine"
+            app:layout_constraintLeft_toRightOf="@+id/graphImg"
+            app:layout_constraintTop_toBottomOf="@+id/lineAttributestext">
+            <!--
+                            tools:text="@string/rating_option_name">
+            -->
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/imageRatingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/size_20"
+            android:fontFamily="@font/optimabold"
+            android:padding="@dimen/margin_3x"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dividerLine">
+            <!--
+                            tools:text="@string/comments_Image">
+            -->
+
+        </TextView>
+
+        <ImageView
+            android:id="@+id/imgView"
+            android:layout_width="@dimen/height_100x"
+            android:layout_height="@dimen/height_100x"
+            android:layout_marginStart="@dimen/size_20"
+            android:layout_marginTop="@dimen/size_20"
+            android:src="@drawable/ic_baseline_imageview"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageRatingText">
+
+        </ImageView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+

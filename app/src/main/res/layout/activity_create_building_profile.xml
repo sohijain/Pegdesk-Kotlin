@@ -1,0 +1,1512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.CreateBuildingProfile">
+
+    <include
+        android:id="@+id/toolbarCreateBuildingProfile"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_8x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarCreateBuildingProfile">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/createProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/nameOfBuilding"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/edit_text_selector"
+                    android:padding="@dimen/padding_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/tvJob"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/job"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/etJob"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/job"
+                        app:layout_constraintTop_toBottomOf="@+id/tvJob" />
+
+                    <TextView
+                        android:id="@+id/tvNob"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Name of Building"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etJob" />
+
+                    <EditText
+                        android:id="@+id/etNob"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Name of Building"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNob"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvAddress"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Address"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNob" />
+
+                    <EditText
+                        android:id="@+id/etAddress"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Address"
+                        app:layout_constraintTop_toBottomOf="@+id/tvAddress"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvCity"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="City"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etAddress" />
+
+                    <EditText
+                        android:id="@+id/etCity"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="City"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCity"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvState"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="State"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCity" />
+
+                    <EditText
+                        android:id="@+id/etState"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="City"
+                        app:layout_constraintTop_toBottomOf="@+id/tvState"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvZip"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Zip"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etState" />
+
+                    <EditText
+                        android:id="@+id/etZip"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Zip"
+                        android:inputType="number"
+                        android:maxLength="5"
+                        app:layout_constraintTop_toBottomOf="@+id/tvZip"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/areas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:background="@drawable/edit_text_selector"
+                    android:padding="@dimen/padding_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/nameOfBuilding">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/addFloorButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:background="@drawable/custom_murron_button"
+                        android:fontFamily="@font/optimabold"
+                        android:text="Set Up Floors"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.48" />
+
+                    <TextView
+                        android:id="@+id/tvAreas"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Areas"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/addFloorButton" />
+
+
+                    <Spinner
+                        android:id="@+id/etAreas"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="# Restrooms"
+                        app:layout_constraintTop_toBottomOf="@+id/tvAreas"
+                        tools:layout_editor_absoluteX="0dp" />
+
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/addDetailButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:background="@drawable/custom_murron_button"
+                        android:fontFamily="@font/optimabold"
+                        android:text="Add Detail"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etAreas"
+                        app:layout_constraintWidth_percent="0.48" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/areaItemsRV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_8x"
+                        app:layout_constraintTop_toBottomOf="@id/addDetailButton" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:background="@drawable/edit_text_selector"
+                    android:padding="@dimen/padding_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/areas">
+
+                    <TextView
+                        android:id="@+id/tvTotalSquareFootage"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total square footage"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <EditText
+                        android:id="@+id/etTotalSquareFootage"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Total square footage"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTotalSquareFootage"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfFloors"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of floors"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etTotalSquareFootage" />
+
+                    <EditText
+                        android:id="@+id/etNumberOfFloors"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of floors"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfFloors"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvCommonAreaSquareFootage"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Common area square footage"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfFloors" />
+
+                    <EditText
+                        android:id="@+id/etCommonAreaSquareFootage"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Common area square footage"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCommonAreaSquareFootage"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfRestrooms"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of restrooms"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCommonAreaSquareFootage" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfRestrooms"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of restrooms"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfRestrooms"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvCleanableTenantSquareFootage"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Cleanable tenant square footage"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfRestrooms" />
+
+                    <TextView
+                        android:id="@+id/etCleanableTenantSquareFootage"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Cleanable tenant square footage"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCleanableTenantSquareFootage"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberFixturesInRR"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number fixtures in RR’s"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCleanableTenantSquareFootage" />
+
+                    <TextView
+                        android:id="@+id/etNumberFixturesInRR"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number fixtures in RR’s"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberFixturesInRR"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfStairwells"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of stairwells"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberFixturesInRR" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfStairwells"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of stairwells"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfStairwells"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfToilets"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of toilets"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfStairwells" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfToilets"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of toilets"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfToilets"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvStairWidth"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Stair width"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfToilets" />
+
+                    <EditText
+                        android:id="@+id/etStairWidth"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Stair width"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStairWidth"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvStairLength"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Stair length"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etStairWidth" />
+
+                    <EditText
+                        android:id="@+id/etStairLength"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Stair length"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStairLength"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfUrinals"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of urinals"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etStairLength" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfUrinals"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of urinals"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfUrinals"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvStairSquareFeet"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Stair square feet or #"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfUrinals" />
+
+                    <EditText
+                        android:id="@+id/etStairSquareFeet"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Stair square feet or #"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStairSquareFeet"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfSinks"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of sinks"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etStairSquareFeet" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfSinks"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of sinks"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfSinks"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvFTES"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="FTEs"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfSinks" />
+
+                    <EditText
+                        android:id="@+id/etFTES"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="FTEs"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvFTES"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfFountains"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of fountains"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etFTES" />
+
+                    <TextView
+                        android:id="@+id/etNumberOfFountains"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of fountains"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfFountains"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvNumberOfElevators"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Number of elevators"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfFountains" />
+
+                    <EditText
+                        android:id="@+id/etNumberOfElevators"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Number of elevators"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNumberOfElevators"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvElevatorSqFootage"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Elevator sq. footage"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNumberOfElevators" />
+
+                    <EditText
+                        android:id="@+id/etElevatorSqFootage"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Elevator sq. footage"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvElevatorSqFootage"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvTypeOfLobbyFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Type of lobby floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etElevatorSqFootage" />
+
+                    <EditText
+                        android:id="@+id/etTypeOfLobbyFloor"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Type of lobby floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTypeOfLobbyFloor"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvPrimaryCarpet"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Primary carpet type throughout the building"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etTypeOfLobbyFloor" />
+
+                    <EditText
+                        android:id="@+id/etPrimaryCarpet"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Primary carpet type throughout the building"
+                        app:layout_constraintTop_toBottomOf="@+id/tvPrimaryCarpet"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvCarpetManufacturer"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Carpet Manufacturer (if known)"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etPrimaryCarpet" />
+
+                    <EditText
+                        android:id="@+id/etCarpetManufacturer"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Carpet Manufacturer (if known)"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCarpetManufacturer"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvCutPileOver"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Cut pile over pad"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCarpetManufacturer" />
+
+                    <EditText
+                        android:id="@+id/etCutPileOver"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Cut pile over pad"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCutPileOver"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvGlueDown"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Glue down"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCutPileOver" />
+
+                    <EditText
+                        android:id="@+id/etGlueDown"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Glue down"
+                        app:layout_constraintTop_toBottomOf="@+id/tvGlueDown"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvPlush"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Plush"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etGlueDown" />
+
+                    <EditText
+                        android:id="@+id/etPlush"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Plush"
+                        app:layout_constraintTop_toBottomOf="@+id/tvPlush"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvInterfaceCarpetTile"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Interface carpet tile"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etPlush" />
+
+                    <EditText
+                        android:id="@+id/etInterfaceCarpetTile"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Interface carpet tile"
+                        app:layout_constraintTop_toBottomOf="@+id/tvInterfaceCarpetTile"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvOther"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Other"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etInterfaceCarpetTile" />
+
+                    <EditText
+                        android:id="@+id/etOther"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Other"
+                        app:layout_constraintTop_toBottomOf="@+id/tvOther"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+                    <!-- <TextView
+                         android:id="@+id/tvOther1"
+                         style="@style/TextView.List.Label"
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:text="Other"
+                         app:layout_constraintStart_toStartOf="parent"
+                         android:layout_marginTop="@dimen/margin_8x"
+                         app:layout_constraintTop_toBottomOf="@+id/etOther" />
+
+                     <EditText
+                         android:id="@+id/etOther1"
+                         style="@style/EditText.Filter"
+                         android:layout_width="match_parent"
+                         android:layout_height="@dimen/height_filter_item"
+                         android:layout_marginTop="@dimen/value_label"
+                         android:cursorVisible="true"
+                         android:drawablePadding="@dimen/size_5"
+                         android:hint="Other"
+                         app:layout_constraintTop_toBottomOf="@+id/tvOther1"
+                         tools:ignore="TextFields"
+                         tools:layout_editor_absoluteX="0dp" />-->
+                    <TextView
+                        android:id="@+id/tvNotes"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Notes"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etOther" />
+
+                    <EditText
+                        android:id="@+id/etNotes"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="Type Here"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNotes"
+                        tools:ignore="TextFields"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvApproxPercentCarpetFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate % of carpeted floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etNotes" />
+
+                    <TextView
+                        android:id="@+id/etApproxPercentCarpetFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate % of carpeted floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentCarpetFloor" />
+
+                    <TextView
+                        android:id="@+id/plus"
+                        style="@style/TextView.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="%"
+                        android:layout_marginEnd="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_15x"
+                        android:backgroundTint="@color/white"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:gravity="end|center_vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentCarpetFloor" />
+
+                    <TextView
+                        android:id="@+id/tvApproxSqftCarpetFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate sq. ft. of carpeted floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxPercentCarpetFloor" />
+
+                    <TextView
+                        android:id="@+id/etApproxSqftCarpetFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate sq. ft. of carpeted floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxSqftCarpetFloor" />
+
+                    <TextView
+                        android:id="@+id/tvApproxPercentTileFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate % of tile floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxSqftCarpetFloor" />
+
+                    <TextView
+                        android:id="@+id/etApproxPercentTileFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate % of tile floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentTileFloor" />
+
+                    <TextView
+                        android:id="@+id/plus1"
+                        style="@style/TextView.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="%"
+                        android:backgroundTint="@color/white"
+                        android:layout_marginEnd="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_15x"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:gravity="end|center_vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentTileFloor" />
+
+                    <TextView
+                        android:id="@+id/tvApproxSqftTileFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate sq. ft. of tile floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxPercentTileFloor" />
+
+                    <TextView
+                        android:id="@+id/etApproxSqftTileFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate sq. ft. of tile floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxSqftTileFloor" />
+
+                    <TextView
+                        android:id="@+id/tvApproxPercentOtherFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate % of other floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxSqftTileFloor" />
+
+                    <TextView
+                        android:id="@+id/etApproxPercentOtherFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate % of other floor"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentOtherFloor" />
+
+                    <TextView
+                        android:id="@+id/plus2"
+                        style="@style/TextView.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/white"
+                        android:text="%"
+                        android:layout_marginEnd="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_15x"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:gravity="end|center_vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxPercentOtherFloor" />
+
+
+                    <TextView
+                        android:id="@+id/tvApproxSqftOtherFloor"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Approximate sq. ft. of other floor"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxPercentOtherFloor" />
+
+                    <TextView
+                        android:id="@+id/etApproxSqftOtherFloor"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:hint="Approximate sq. ft. of other floor"
+                        app:layout_constraintTop_toBottomOf="@+id/tvApproxSqftOtherFloor" />
+
+                    <TextView
+                        android:id="@+id/tvCleaningHoursPerNightWithoutSupervision"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Cleaning hours per night w/o supervision"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etApproxSqftOtherFloor" />
+
+                    <EditText
+                        android:id="@+id/etCleaningHoursPerNightWithoutSupervision"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:hint="Enter Hours"
+                        android:inputType="number"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCleaningHoursPerNightWithoutSupervision" />
+
+                    <TextView
+                        android:id="@+id/tvSupervisionPerNight"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Supervision per night"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCleaningHoursPerNightWithoutSupervision" />
+
+                    <EditText
+                        android:id="@+id/etSupervisionPerNight"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:hint="Enter Supervision Hours"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSupervisionPerNight" />
+
+                    <TextView
+                        android:id="@+id/tvManagementHoursPerNight"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Management hours per night charged directly to this project"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etSupervisionPerNight" />
+
+                    <EditText
+                        android:id="@+id/etManagementHoursPerNight"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:hint="Enter Management Hours"
+                        app:layout_constraintTop_toBottomOf="@+id/tvManagementHoursPerNight" />
+
+                    <TextView
+                        android:id="@+id/tvAverageHourlyRate"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Average hourly rate for cleaners $"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etManagementHoursPerNight" />
+
+                    <EditText
+                        android:id="@+id/etAverageHourlyRate"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:hint="Enter Average Hourly Rate"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvAverageHourlyRate" />
+
+                    <TextView
+                        android:id="@+id/tvDailyLaborBudget"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Current daily labor budget $"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etAverageHourlyRate" />
+
+                    <EditText
+                        android:id="@+id/etDailyLaborBudget"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:hint="Enter Daily Labor Budget"
+                        android:inputType="numberDecimal"
+                        app:layout_constraintTop_toBottomOf="@+id/tvDailyLaborBudget" />
+
+                    <TextView
+                        android:id="@+id/tvScheduledCleaningTimeFrom"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Scheduled cleaning times from"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etDailyLaborBudget" />
+
+                    <TextView
+                        android:id="@+id/etScheduledCleaningTimeFrom"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawableEnd="@drawable/baseline_watch_later_24"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:hint="Start Time"
+                        app:layout_constraintTop_toBottomOf="@+id/tvScheduledCleaningTimeFrom" />
+
+                    <TextView
+                        android:id="@+id/tvScheduledCleaningTimeTo"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Scheduled cleaning times to"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etScheduledCleaningTimeFrom" />
+
+                    <TextView
+                        android:id="@+id/etScheduledCleaningTimeTo"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawableEnd="@drawable/baseline_watch_later_24"
+                        android:editable="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:hint="End Time"
+                        app:layout_constraintTop_toBottomOf="@+id/tvScheduledCleaningTimeTo" />
+
+                    <TextView
+                        android:id="@+id/tvSpecialCleaningRequirements"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Are there any special cleaning requirements before or after the normal cleaning time?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etScheduledCleaningTimeTo" />
+
+                    <EditText
+                        android:id="@+id/etSpecialCleaningRequirements"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Enter requirements"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSpecialCleaningRequirements" />
+
+                    <TextView
+                        android:id="@+id/tvSpecialSecurityRequirements"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Are there any special security requirements?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etSpecialCleaningRequirements" />
+
+                    <EditText
+                        android:id="@+id/etSpecialSecurityRequirements"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Enter security requirements"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSpecialSecurityRequirements" />
+
+                    <TextView
+                        android:id="@+id/tvSpecialProjectWorkRequired"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Special project work required"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etSpecialSecurityRequirements" />
+
+                    <EditText
+                        android:id="@+id/etSpecialProjectWorkRequired"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Enter project work details"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSpecialProjectWorkRequired" />
+
+                    <TextView
+                        android:id="@+id/tvGoodLaborSource"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Is there a good labor source available for this project?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etSpecialProjectWorkRequired" />
+
+                    <Spinner
+                        android:id="@+id/cbGoodLaborSource"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please select"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvGoodLaborSource" />
+
+                    <TextView
+                        android:id="@+id/tvTransportationProblem"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Is transportation a problem for employees?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cbGoodLaborSource" />
+
+                    <Spinner
+                        android:id="@+id/cbTransportationProblem"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please select"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTransportationProblem" />
+
+                    <TextView
+                        android:id="@+id/tvExtendedHoursAvailable"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Are employees available to work extended hours (5 or 6 hour)?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cbTransportationProblem" />
+
+                    <Spinner
+                        android:id="@+id/cbExtendedHoursAvailable"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please select"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvExtendedHoursAvailable" />
+
+                    <TextView
+                        android:id="@+id/tvBuildingOwnerObjectExtendedHours"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Would building owner or manager object to extended hours?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cbExtendedHoursAvailable" />
+
+                    <Spinner
+                        android:id="@+id/cbBuildingOwnerObjectExtendedHours"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please select"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvBuildingOwnerObjectExtendedHours" />
+
+                    <TextView
+                        android:id="@+id/tvNonEnglishSpeakingEmployees"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Are there non-English speaking employees?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cbBuildingOwnerObjectExtendedHours" />
+
+                    <Spinner
+                        android:id="@+id/cbNonEnglishSpeakingEmployees"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please select"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNonEnglishSpeakingEmployees" />
+
+                    <TextView
+                        android:id="@+id/tvLanguages"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Language(s):"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cbNonEnglishSpeakingEmployees" />
+
+                    <EditText
+                        android:id="@+id/etLanguages"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:cursorVisible="true"
+                        android:hint="Please type in languages"
+                        app:layout_constraintTop_toBottomOf="@+id/tvLanguages" />
+
+
+                    <TextView
+                        android:id="@+id/tvBuildingPriorities"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="What are the priorities for this building?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etLanguages" />
+
+                    <Spinner
+                        android:id="@+id/etBuildingPriorities"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please Select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvBuildingPriorities" />
+
+                    <TextView
+                        android:id="@+id/tvBuildingEmpty"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="When is the building substantially empty?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etBuildingPriorities" />
+
+                    <Spinner
+                        android:id="@+id/etBuildingEmpty"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please Select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvBuildingEmpty" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentStartTime"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Current start time?"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etBuildingEmpty" />
+
+                    <Spinner
+                        android:id="@+id/etCurrentStartTime"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please Select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvCurrentStartTime" />
+
+                    <!-- Service schedule -->
+                    <TextView
+                        android:id="@+id/tvServiceSchedule"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Service schedule"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etCurrentStartTime" />
+
+                    <Spinner
+                        android:id="@+id/etServiceSchedule"
+                        style="@style/TextView.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:hint="Please Select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvServiceSchedule" />
+
+                    <TextView
+                        android:id="@+id/tvNotes1"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_8x"
+                        android:text="Notes"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/etServiceSchedule" />
+
+                    <EditText
+                        android:id="@+id/etNotes1"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:cursorVisible="true"
+                        android:hint="Type Here"
+                        app:layout_constraintTop_toBottomOf="@+id/tvNotes1" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_20x"
+                        android:weightSum="2"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/etNotes1">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/cancelButtonBuildingProfile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_10x"
+                            android:layout_weight="1"
+                            android:background="@drawable/background_button_cancel"
+                            android:fontFamily="@font/optimabold"
+                            android:text="@string/cancel"
+                            android:textColor="@color/white"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/submitButtonBuildingProfile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_10x"
+                            android:layout_weight="1"
+                            android:background="@drawable/custom_murron_button"
+                            android:fontFamily="@font/optimabold"
+                            android:text="@string/submit"
+                            android:textColor="@color/white"
+                            android:textSize="15sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                            app:layout_constraintWidth_percent="0.48" />
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

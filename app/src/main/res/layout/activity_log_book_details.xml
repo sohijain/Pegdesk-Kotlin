@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_8x"
+    tools:context=".views.logbookreview.LogBookDetails">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible">
+
+    </include>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolBar"
+        android:layout_marginTop="@dimen/margin_50x"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLines"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.45">
+
+            </androidx.constraintlayout.widget.Guideline>
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/new_logo"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+            </ImageView>
+
+
+            <TextView
+                android:id="@+id/logBookLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/log_name"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.3"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/nameTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/logBookLabel"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@+id/logBookLabel">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/reviewLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:text="@string/reviewed_by"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/reviewTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/reviewTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/nameTV"
+                >
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/logBookIdLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/logbook_id"
+                app:layout_constraintEnd_toEndOf="@+id/logBookLabel"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/logBookIdTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold"
+                android:visibility="gone">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/logBookIdTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/reviewTV"
+                android:visibility="gone">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/reviewStatusLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/review_status"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/reviewStatusTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/reviewStatusTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/logBookIdTV"
+                >
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/qualityApprovedAtLabel"
+                style="@style/TextView.List.Value1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/quality_approved_at"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintTop_toBottomOf="@id/reviewStatusLabel"
+                app:layout_constraintStart_toStartOf="parent"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/qualityApprovedAtLabelTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/reviewStatusTV"
+                >
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/qualityApprovedByLabel"
+                style="@style/TextView.List.Value1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/quality_approved_by"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintTop_toBottomOf="@id/qualityApprovedAtLabelTV"
+                app:layout_constraintStart_toStartOf="parent"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/qualityApprovedByLabelTV"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/qualityApprovedAtLabelTV"
+                >
+
+            </TextView>
+
+
+
+            <TextView
+                android:id="@+id/scheduleDateLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/schedule_date_head"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/scheduleDateTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/scheduleDateTV"
+                style="@style/TextView.List.Value2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/qualityApprovedByLabelTV"
+
+                >
+
+            </TextView>
+            <TextView
+                android:id="@+id/reviewDateLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="@string/reviewed_date_head"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/reviewDateTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/reviewDateTV"
+                style="@style/TextView.List.Value2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/scheduleDateTV"
+
+                >
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/commentsLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/logbook_comments"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/commentsTV"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/commentsTV"
+                style="@style/TextView.List.Value.Multiline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintStart_toEndOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/reviewDateTV"
+
+                >
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/statusLogLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_log"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@id/commentsLabel"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/noDatastatusLogLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="__"
+                android:visibility="gone"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@id/statusLogLabel"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/statusLogRV"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:orientation="vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/statusLogLabel"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+
+
+
+            <TextView
+                android:id="@+id/initialLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/initial"
+                app:layout_constraintBottom_toBottomOf="@+id/imgInitial"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/guideLines"
+                app:layout_constraintTop_toTopOf="@id/imgInitial"
+                android:textColor="@color/primary"
+                android:textStyle="bold">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/imgInitial"
+                android:layout_width="@dimen/height_180x"
+                android:layout_height="@dimen/height_120x"
+                android:layout_marginTop="@dimen/list_values_margin"
+                app:layout_constraintLeft_toRightOf="@+id/guideLines"
+                app:layout_constraintTop_toBottomOf="@+id/statusLogRV"
+                android:scaleType="fitCenter">
+
+            </ImageView>
+
+            <TextView
+                android:id="@+id/attachmentLabel"
+                style="@style/TextView.List.Value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:text="Attachments :"
+                android:textColor="@color/primary"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/imgInitial"
+                android:drawableTint="@color/primary"
+                android:drawablePadding="@dimen/margin_4x" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/attachmentsRV"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/height_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/attachmentLabel"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintHeight_percent=".13"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

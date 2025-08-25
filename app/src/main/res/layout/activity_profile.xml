@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_10x"
+    tools:context=".views.qrflow.ProfileActivity">
+
+
+    <ImageView
+        android:id="@+id/imgProfile"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent=".4"
+        app:layout_constraintDimensionRatio="1"
+        android:layout_marginTop="@dimen/height_60x"
+        android:src="@drawable/user"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLines"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.4">
+
+    </androidx.constraintlayout.widget.Guideline>
+
+
+    <TextView
+        android:id="@+id/nameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/height_60x"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:text="@string/firstName"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintRight_toLeftOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/imgProfile">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtfirstName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/size_20"
+        android:layout_marginTop="@dimen/height_60x"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintLeft_toRightOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/imgProfile"
+        tools:text="Alexander">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/LastNameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_20"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:text="@string/lastName"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintRight_toLeftOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/nameText">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtLastName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/size_20"
+        android:layout_marginTop="@dimen/size_20"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintLeft_toRightOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/txtfirstName"
+        tools:text="V">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtMode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:text="@string/mode"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="@+id/LastNameText"
+        app:layout_constraintTop_toBottomOf="@+id/LastNameText">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/modeTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/size_20"
+        android:layout_marginTop="@dimen/size_20"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintLeft_toRightOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/txtLastName"
+        tools:text="All" />
+
+    <TextView
+        android:id="@+id/txtposition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:text="@string/position"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="@+id/LastNameText"
+        app:layout_constraintTop_toBottomOf="@+id/modeTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtPosition"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/size_20"
+        android:layout_marginTop="@dimen/size_20"
+        android:layout_marginEnd="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintLeft_toRightOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/modeTV"
+        tools:text="Auditor" />
+
+    <TextView
+        android:id="@+id/txtEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:text="@string/email"
+        android:textColor="@color/maroon"
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="@+id/LastNameText"
+        app:layout_constraintTop_toBottomOf="@+id/txtposition">
+
+    </TextView>
+
+
+    <TextView
+        android:id="@+id/emailText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_20"
+        android:layout_marginStart="@dimen/size_20"
+        android:fontFamily="@font/optimabold"
+        android:padding="@dimen/padding_3x"
+        android:textColor="@color/maroon"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:maxLines="2"
+        android:textSize="18sp"
+        app:layout_constraintStart_toEndOf="@+id/guideLines"
+        app:layout_constraintTop_toBottomOf="@+id/txtPosition"
+        tools:text="alex@demo.com" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

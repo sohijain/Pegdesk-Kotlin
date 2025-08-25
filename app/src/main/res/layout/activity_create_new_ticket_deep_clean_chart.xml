@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.CreateNewTicketDeepCleanChartActivity">
+
+    <include
+        android:id="@+id/toolbarCrateTicketDeepClean"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/margin_50x"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarCrateTicketDeepClean">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/margin_50x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etTitle"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/title_without_colon"
+                    app:layout_constraintTop_toBottomOf="@+id/tvTitle"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvJobName"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/jobName"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etTitle" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/jobNameAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvJobName"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvAssignedTo"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/assignedto"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/jobNameAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvAssignedAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvAssignedTo"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvCategory"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/category"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvAssignedAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvCategoryAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvCategory"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvSubject"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/subject"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvCategoryAutoTV" />
+
+                <EditText
+                    android:id="@+id/tvSubjectAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSubject"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvPriority"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/priority"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvSubjectAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvPriorityAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvPriority"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvBuilding"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/building_required"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvPriorityAutoTV" />
+
+                <EditText
+                    android:id="@+id/tvBuildingAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/building"
+                    app:layout_constraintTop_toBottomOf="@+id/tvBuilding"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvArea"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/area_required"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvBuildingAutoTV" />
+
+                <EditText
+                    android:id="@+id/tvAreaAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/area"
+                    app:layout_constraintTop_toBottomOf="@+id/tvArea"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvManager"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/manager"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvAreaAutoTV" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvManagerAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvManager"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvMessage"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/message"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvManagerAutoTV" />
+
+                <EditText
+                    android:id="@+id/tvMessageAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_100x"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:ellipsize="end"
+                    android:gravity="top|start"
+                    android:hint="@string/detailed_message"
+                    android:inputType="textMultiLine"
+                    android:maxLines="100"
+                    android:padding="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMessage" />
+
+                <LinearLayout
+                    android:id="@+id/llCheckboxes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:weightSum="3"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMessageAutoTV">
+
+                    <CheckBox
+                        android:id="@+id/cbPrivate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/primary"
+                        android:text="@string/privat" />
+
+                    <CheckBox
+                        android:id="@+id/cbScheduledProject"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/primary"
+                        android:checked="true"
+                        android:text="@string/scheduled_project" />
+
+                    <CheckBox
+                        android:id="@+id/cbTagWork"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/primary"
+                        android:checked="true"
+                        android:text="@string/tagWork" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAttachments"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="@string/attachment"
+                    app:drawableStartCompat="@drawable/ic_attachment_red"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/llCheckboxes" />
+
+                <TextView
+                    android:id="@+id/tvAttachmentsAutoTV"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/padding_2x"
+                    android:text="@string/uploadAttachments"
+                    android:textColor="@color/dark_gray"
+                    app:layout_constraintTop_toBottomOf="@+id/tvAttachments"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/deepCleanTicketsAttachmentRV"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintHeight_percent=".13"
+                    app:layout_constraintTop_toBottomOf="@id/tvAttachmentsAutoTV" />
+
+                <TextView
+                    android:id="@+id/tvEventRecurring"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/eventRecurring"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/deepCleanTicketsAttachmentRV" />
+
+                <RadioGroup
+                    android:id="@+id/llEventRecurring"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvEventRecurring">
+
+                    <RadioButton
+                        android:id="@+id/rbRecurring"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/primary"
+                        android:text="@string/recurring" />
+
+                    <RadioButton
+                        android:id="@+id/rbNonRecurring"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="@color/primary"
+                        android:text="@string/nonRecurring" />
+
+                </RadioGroup>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraintRecurring"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/llEventRecurring">
+
+                    <TextView
+                        android:id="@+id/tvSchedule"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/schedule_required"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <RadioGroup
+                        android:id="@+id/llSchedule"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="3"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSchedule">
+
+                        <RadioButton
+                            android:id="@+id/rbWeekly"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/primary"
+                            android:text="@string/weekly" />
+
+                        <RadioButton
+                            android:id="@+id/rbMonthly"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/primary"
+                            android:text="@string/monthly" />
+
+                        <RadioButton
+                            android:id="@+id/rbQuarterly"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="@color/primary"
+                            android:text="@string/quarterly" />
+
+                    </RadioGroup>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/constraintMonthlyItems"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/llSchedule">
+
+                        <TextView
+                            android:id="@+id/tvYearlyRecurring"
+                            style="@style/TextView.List.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/yearly_recurring"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <LinearLayout
+                            android:id="@+id/ll_monthly_checkbox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="2"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tvYearlyRecurring">
+
+                            <CheckBox
+                                android:id="@+id/cbMonthlyYes"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:buttonTint="@color/primary"
+                                android:text="@string/yes" />
+
+                            <CheckBox
+                                android:id="@+id/cbMonthlyNo"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:buttonTint="@color/primary"
+                                android:text="@string/no" />
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/tvRecurWeeksOn"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/recurWeeksOn"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/constraintMonthlyItems" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/tvRecurWeeksOnAutoTV"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/please_select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvRecurWeeksOn"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/constraintMonthlySelectWeek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvRecurWeeksOnAutoTV">
+
+                        <TextView
+                            android:id="@+id/tvSelectWeek"
+                            style="@style/TextView.List.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/select_week"
+                            android:visibility="visible"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.pegdesk.android.ui.InstantAutoComplete
+                            android:id="@+id/tvSelectWeekAutoTV"
+                            style="@style/EditText.Filter"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/height_filter_item"
+                            android:layout_marginTop="@dimen/value_label"
+                            android:cursorVisible="true"
+                            android:drawableEnd="@drawable/down_arrow"
+                            android:drawablePadding="@dimen/size_5"
+                            android:hint="@string/please_select"
+                            android:visibility="visible"
+                            app:layout_constraintTop_toBottomOf="@+id/tvSelectWeek"
+                            tools:layout_editor_absoluteX="0dp" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <TextView
+                        android:id="@+id/tvSelectDay"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/selectDay"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/constraintMonthlySelectWeek" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/tvSelectDayAutoTV"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/please_select"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSelectDay"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <!-- Month -->
+                    <TextView
+                        android:id="@+id/tvSelectMonths"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/months"
+                        android:visibility="gone"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvSelectDayAutoTV" />
+
+                    <com.pegdesk.android.ui.InstantAutoComplete
+                        android:id="@+id/tvSelectMonthsAutoTV"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:cursorVisible="true"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/please_select"
+                        android:visibility="gone"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSelectMonths"
+                        tools:layout_editor_absoluteX="0dp" />
+                    <!-- Month -->
+
+                    <TextView
+                        android:id="@+id/tvRangeOfRecurrence"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:text="@string/rangeOfRecurrence"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvSelectMonthsAutoTV" />
+
+                    <TextView
+                        android:id="@+id/tvStartDate"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/start"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvRangeOfRecurrence" />
+
+                    <TextView
+                        android:id="@+id/tvStartDateAutoTV"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/from_date"
+                        app:drawableEndCompat="@drawable/calendar"
+                        app:layout_constraintTop_toBottomOf="@+id/tvStartDate"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                    <TextView
+                        android:id="@+id/tvEndDate"
+                        style="@style/TextView.List.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/endBy"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvStartDateAutoTV" />
+
+                    <TextView
+                        android:id="@+id/tvEndDateAutoTV"
+                        style="@style/EditText.Filter"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/height_filter_item"
+                        android:layout_marginTop="@dimen/value_label"
+                        android:drawablePadding="@dimen/size_5"
+                        android:hint="@string/to_date"
+                        app:drawableEndCompat="@drawable/calendar"
+                        app:layout_constraintTop_toBottomOf="@+id/tvEndDate"
+                        tools:layout_editor_absoluteX="0dp" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <TextView
+                    android:id="@+id/tvSelectDate"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/select_date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/constraintRecurring" />
+
+                <TextView
+                    android:id="@+id/tvSelectDateAreaAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/select_date"
+                    app:drawableEndCompat="@drawable/calendar"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSelectDate"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvSetReminderTimeAndNotes"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/setReminderTimeAndNotes"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvSelectDateAreaAutoTV" />
+
+                <!--<com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvReminderTypeAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/reminderType"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSetReminderTimeAndNotes"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/tvSelectHoursTypeAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/select_hours"
+                    app:layout_constraintTop_toBottomOf="@+id/tvReminderTypeAutoTV"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <EditText
+                    android:id="@+id/tvSelectJobNameTypeAutoTV"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:hint="@string/remainder_notes"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSelectHoursTypeAutoTV"
+                    tools:layout_editor_absoluteX="0dp" />-->
+
+                <LinearLayout
+                    android:id="@+id/deep_clean_reminder_add_more"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvSetReminderTimeAndNotes">
+
+                    <include
+                        android:id="@+id/include_layout"
+                        layout="@layout/partial_reminder_deep_clean_item" />
+
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvPreviewOccurance"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/padding_2x"
+                    android:text="0"
+                    android:visibility="gone"
+                    android:textColor="@color/primary"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/deep_clean_reminder_add_more" />
+
+                <TextView
+                    android:id="@+id/tvPreviewOccurancesss"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:padding="@dimen/padding_2x"
+                    android:text="Occurrence(s)"
+                    android:textColor="@color/primary"
+                    app:layout_constraintStart_toEndOf="@+id/tvPreviewOccurance"
+                    app:layout_constraintTop_toBottomOf="@+id/deep_clean_reminder_add_more"
+                    tools:layout_editor_absoluteX="0dp" />
+
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/reminderAddMoreButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/size_50"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:layout_marginEnd="@dimen/size_50"
+                    android:background="@drawable/custom_murron_button"
+                    android:backgroundTint="@color/primary"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/add_more"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tvPreviewOccurancesss" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_20x"
+                android:weightSum="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/constraintMain">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_button_cancel"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/scheduleNowButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/scheduleNow"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                    app:layout_constraintWidth_percent="0.48" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

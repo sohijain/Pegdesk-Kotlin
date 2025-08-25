@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.qrflow.PriorityEscalationTicketAcceptActivity">
+
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/toolbar_base"
+        android:visibility="visible"></include>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="?attr/actionBarSize"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@+id/toolBar">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/margin_10x">
+
+            <ImageView
+                android:id="@+id/imgLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_20"
+                android:src="@drawable/new_logo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+
+                />
+
+            <TextView
+                android:id="@+id/fgfg"
+                style="@style/TextView.Header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_20"
+                android:gravity="center"
+                android:text="@string/prior_des"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imgLogo" />
+
+            <TextView
+                android:id="@+id/ticketStatusTV"
+                style="@style/TextView.List.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:background="@drawable/dash_line_primary"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/padding_24x"
+                android:paddingVertical="@dimen/padding_8x"
+                android:text="@string/open"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/fgfg" />
+
+
+            <TextView
+                android:id="@+id/txtJob"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/jobss"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ticketStatusTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvJobValue"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob"
+                app:layout_constraintTop_toBottomOf="@id/ticketStatusTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtJob2"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/area_colen"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvAreaValue"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="Restroom"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob2"
+                app:layout_constraintTop_toBottomOf="@id/txtJob">
+
+            </TextView>
+
+
+            <TextView
+                android:id="@+id/txtJob3"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/ticket"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob2">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvId"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob3"
+                app:layout_constraintTop_toBottomOf="@id/txtJob2">
+
+            </TextView>
+
+
+            <TextView
+                android:id="@+id/txtJob4"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/createdon_dot"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob3">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvCcreatedOn"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob4"
+                app:layout_constraintTop_toBottomOf="@id/txtJob3"
+                android:textAllCaps="true">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtJob8"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/accepted"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob4">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvAcceptedName"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob8"
+                app:layout_constraintTop_toBottomOf="@id/txtJob4">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtJob6"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/resolvedBy"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob8">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvResolvedName"
+                style="@style/TextView.List.Labels"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtJob6"
+                app:layout_constraintTop_toBottomOf="@id/txtJob8">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtJob5"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/deficiencies"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob6">
+
+            </TextView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDeficiency"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:padding="@dimen/padding_8x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob5">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+            <!--    <TextView
+                    android:id="@+id/txtJob6"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/size_20"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:text="@string/dirty_floor"
+                    android:background="@drawable/border"
+                    android:layout_marginStart="@dimen/margin_10x"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtJob5">
+
+                </TextView>
+
+                <TextView
+                    android:id="@+id/jobValueTxt6"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/size_20"
+                    android:text="@string/dirty_toilets"
+                    android:padding="@dimen/size_20"
+                    android:background="@drawable/border"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/txtJob6"
+                    app:layout_constraintTop_toBottomOf="@id/txtJob5">
+
+                </TextView>-->
+
+            <TextView
+                android:id="@+id/txtJob7"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:text="@string/descripritions"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/rvDeficiency">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvDescription"
+                style="@style/TextView.List.Labels"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/size_20"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:background="@drawable/border"
+                android:padding="@dimen/size_15"
+                android:textAlignment="center"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtJob7">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/attachmentTv"
+                style="@style/TextView.List.Value"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:drawableStart="@drawable/ic_attachments"
+                android:drawablePadding="@dimen/padding_2x"
+                android:text="@string/attachment"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDescription" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/RvAttachments"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_100x"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/attachmentTv" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/RvComments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/RvAttachments"
+                android:visibility="gone"/>
+            <Button
+                android:id="@+id/btnAccept"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/size_50"
+                android:layout_marginTop="@dimen/size_20"
+                android:layout_marginEnd="@dimen/size_50"
+                android:background="@drawable/custom_murron_button"
+                android:fontFamily="@font/optimabold"
+                android:text="@string/accept"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/RvComments" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

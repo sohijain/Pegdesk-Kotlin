@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.UpdateAssetStocks">
+
+    <include
+        android:id="@+id/toolbarMonthlyUsageForm"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/form"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_10x"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbarMonthlyUsageForm">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/customer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edit_text_selector"
+            android:padding="@dimen/padding_15x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvAssetName"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Asset Name *"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etAssetName"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/type_here"
+                app:layout_constraintTop_toBottomOf="@+id/tvAssetName"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvSerialNumber"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Serial Number *"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etAssetName" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etSerialNumber"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/please_select"
+                app:layout_constraintTop_toBottomOf="@+id/tvSerialNumber"
+                tools:layout_editor_absoluteX="0dp"
+                android:enabled="false"/>
+
+            <TextView
+                android:id="@+id/tvNextServiceDate"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Next Service Date *"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etSerialNumber" />
+
+            <EditText
+                android:id="@+id/etNextServiceDate"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/ic_calendar"
+                android:drawablePadding="@dimen/size_5"
+                android:editable="false"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:hint="MM/DD/YYYY"
+                app:layout_constraintTop_toBottomOf="@+id/tvNextServiceDate"
+                tools:layout_editor_absoluteX="0dp" />
+
+            <TextView
+                android:id="@+id/tvAssetStatus"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Asset Status"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etNextServiceDate" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/etAssetStatus"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/please_select"
+                app:layout_constraintTop_toBottomOf="@+id/tvAssetStatus"
+                tools:layout_editor_absoluteX="0dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                android:orientation="horizontal"
+                android:layout_marginTop="@dimen/margin_5x"
+                app:layout_constraintTop_toBottomOf="@id/etAssetStatus">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancel"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/height_45x"
+                    android:layout_weight="0.7"
+                    android:gravity="center"
+                    android:editable="false"
+                    android:background="@color/black"
+                    android:focusableInTouchMode="false"
+                    android:focusable="false"
+                    android:text="Cancel"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Space
+                    android:layout_width="8dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/updateAssetStock"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/height_45x"
+                    android:layout_weight="1"
+                    android:background="@color/primary"
+                    android:gravity="center"
+                    android:text="Update Asset Stock"
+                    android:textColor="@color/white"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

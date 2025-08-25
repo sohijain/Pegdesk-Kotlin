@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/light_square_borders"
+        android:layout_marginStart="@dimen/margin_5x"
+        android:layout_marginEnd="@dimen/margin_5x"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:padding="@dimen/height_10x">
+
+
+        <TextView
+            android:id="@+id/leaveIds"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/flagHardcoded"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_10x"
+            android:text="Flag:"
+            app:layout_constraintRight_toLeftOf="@+id/circleImageViews"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/leaveIds">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/flag"
+            style="@style/TextView.List.Label2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_10x"
+            app:layout_constraintRight_toLeftOf="@+id/circleImageViews"
+            app:layout_constraintStart_toEndOf="@+id/flagHardcoded"
+            app:layout_constraintTop_toBottomOf="@+id/leaveIds">
+
+        </TextView>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            app:shapeAppearanceOverlay="@style/circleImageView"
+            android:id="@+id/circleImageViews"
+            android:layout_width="@dimen/size_50"
+            android:layout_height="@dimen/size_50"
+            android:src="@drawable/user"
+            app:layout_constraintStart_toEndOf="@+id/labelBarriers"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/leaveIds" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labelBarriers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="right"
+            android:layout_margin="@dimen/margin_4x"
+            app:constraint_referenced_ids="leaveId,hour_type_title,txtDateCreated"
+            tools:layout_editor_absoluteX="372dp"
+            tools:layout_editor_absoluteY="10dp"
+            tools:ignore="NotSibling" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</layout>

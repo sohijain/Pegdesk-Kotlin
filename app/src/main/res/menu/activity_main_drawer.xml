@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/nav_inspections"
+            android:checked="true"
+            android:icon="@drawable/icn_inspection_gray"
+            android:title="@string/all_inspections" />
+
+
+        <item
+            android:id="@+id/my_inspections"
+            android:icon="@drawable/icn_inspection_gray"
+            android:title="@string/my_inspections" />
+
+        <item
+            android:id="@+id/nav_pending_inspections"
+            android:icon="@drawable/icn_inspection_gray"
+            android:title="@string/pending_inspections"
+            android:visible="false" />
+
+
+        <item
+            android:id="@+id/nav_schedule_inspections"
+            android:icon="@drawable/icn_inspection_gray"
+            android:title="@string/inspection_schedule"
+            android:visible="true" />
+
+
+        <item
+            android:id="@+id/nav_ticket"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/all_tickets" />
+
+        <item
+            android:id="@+id/my_ticket"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/my_ticket" />
+
+        <item
+            android:id="@+id/nav_vehicle_inspection"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Vehicle Inspection" />
+
+        <item
+            android:id="@+id/nav_golf_cart_inspection"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Golf Cart Inspection" />
+
+        <item
+            android:id="@+id/nav_trailer_inspection"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Trailer Inspection" />
+
+        <item
+            android:id="@+id/nav_priority_escalation_ticket"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/prior_des" />
+
+        <item
+            android:id="@+id/nav_schedule_ticket"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/schedule_ticket" />
+
+
+        <!--            android:icon="@drawable/ic_code_scanner_auto_focus_off"-->
+        <item
+            android:id="@+id/nav_logbbok_scan"
+            android:title="@string/scan_logbook"
+            android:visible="false" />
+
+
+        <item
+            android:id="@+id/nav_pending_logbbok"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/pending_logbook" />
+
+        <item
+            android:id="@+id/nav_schedule"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Inspection Schedule"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_frontline_tickets"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Frontline Scheduled Task List" />
+
+
+        <item
+            android:id="@+id/nav_requested_leaves"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/leave_request_form" />
+
+
+        <item
+            android:id="@+id/nav_leave_updates"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Leave Request" />
+
+
+        <item
+            android:id="@+id/nav_inventory_pullreq"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/inventory_form_title"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_picking_tickets"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/picking_tickets"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_pickup_tickets"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/pickup_tickets"
+            android:visible="false" />
+
+
+        <!--        <item-->
+        <!--            android:id="@+id/nav_check_out_scan"-->
+        <!--            android:icon="@drawable/icn_tickets_gray"-->
+        <!--            android:visible="false"-->
+        <!--            android:title="@string/check_out_scan" />-->
+
+        <item
+            android:id="@+id/nav_asset_check_out"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/asset_check_out"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_asset_check_in"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/asset_check_in"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_assets_scan"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/assets_sc"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_add_availablity"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Add Availablity"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_req_availablity"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Request Change Availablity"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_frontline_user"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Frontline Users" />
+
+        <item
+            android:id="@+id/nav_shift_schedule"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Shifts" />
+
+        <item
+            android:id="@+id/nav_swap_req"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Swap Request" />
+
+        <item
+            android:id="@+id/nav_avai_list"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Availablity List" />
+
+        <item
+            android:id="@+id/nav_override_req"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Override Requests" />
+
+        <item
+            android:id="@+id/nav_timecard_request"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="@string/time_card_reviews" />
+
+        <item
+            android:id="@+id/nav_team_checklist"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Team Checklist"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_team_checklist_log"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Team Checklist Log"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_team_checklist_supervisor"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Checklist Supervisor Summary"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_team_checklist_manager_summary"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Checklist Manager Summary"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_training_log"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Training Log"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_logbook_form"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Porter Log"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_request_form"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Index Card"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_deep_clean_chart"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Deep Clean Chart" />
+        <item
+            android:id="@+id/nav_deep_clean_chart_form"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Deep Clean Schedule Tickets" />
+
+        <item
+            android:id="@+id/nav_building_profile"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Building Profile" />
+        <item
+            android:id="@+id/nav_job_cards"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Job Cards" />
+
+        <item
+            android:id="@+id/nav_assets"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Asset List"
+            android:visible="false" />
+
+        <item
+            android:id="@+id/nav_daily_kitty"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Daily Kitting" />
+        <item
+            android:id="@+id/bulk_storage"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Bulk Storage Supplies" />
+
+        <item
+            android:id="@+id/nav_monthly_usage_report"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Monthly Usage Reports" />
+        <item
+            android:id="@+id/nav_monthly_cost_summary"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Monthly Cost Summary" />
+        <item
+            android:id="@+id/self_audit"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Self Audit" />
+        <item
+            android:id="@+id/performance_audit"
+            android:icon="@drawable/icn_tickets_gray"
+            android:title="Performance Audit" />
+
+
+        <item
+            android:id="@+id/nav_profile"
+            android:icon="@drawable/user_profile"
+            android:title="@string/user_profile" />
+
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@drawable/setting"
+            android:title="@string/settings" />
+
+        <item
+            android:id="@+id/nav_privacy"
+            android:icon="@drawable/privacy_policy"
+            android:title="@string/privacy_policy" />
+
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@drawable/about_us"
+            android:title="@string/about_us" />
+
+    </group>
+
+    <group android:checkableBehavior="none">
+
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@drawable/logout"
+            android:title="@string/logout" />
+
+
+    </group>
+
+
+</menu>

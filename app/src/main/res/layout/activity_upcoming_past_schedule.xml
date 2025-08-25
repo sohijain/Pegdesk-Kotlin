@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_8x"
+    tools:context=".views.qrflow.UpcomingPastSchedule">
+
+    <include
+        android:id="@+id/upcomingPastToolBar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/upcomingText"
+        style="@style/TextView.Headline6"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:paddingTop="@dimen/padding_5x"
+        android:paddingBottom="@dimen/padding_5x"
+        android:text="@string/upcoming"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/upcomingPastToolBar">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/minTxt"
+        style="@style/TextView.Body1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/height_10x"
+        android:text="@string/mins"
+        android:textStyle="bold"
+        android:paddingTop="@dimen/padding_5x"
+        android:paddingLeft="@dimen/padding_2x"
+        app:layout_constraintLeft_toRightOf="@+id/upcomingText"
+        app:layout_constraintTop_toBottomOf="@+id/upcomingPastToolBar">
+
+    </TextView>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/jobAutoTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_margin="@dimen/margin_8x"
+        android:cursorVisible="false"
+        android:inputType="textNoSuggestions"
+        android:drawableEnd="@drawable/down_arrow"
+        android:hint="@string/job"
+        app:layout_constraintTop_toBottomOf="@id/upcomingText" />
+
+    <!--<TextView
+        android:id="@+id/txtNoSchedules"
+        style="@style/TextView.Body1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/no_schedule"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAutoTV" />
+-->
+
+    <TextView
+        android:id="@+id/txtUpcoming"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/upcoming_schedule"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAutoTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtNoUpcoming"
+        style="@style/TextView.Body1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/no_upcoming_schedule"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtUpcoming">
+
+    </TextView>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/futureschedule_rv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNoUpcoming"
+        android:nestedScrollingEnabled="true">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+    <TextView
+        android:id="@+id/txtPastSchedul"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/past_schedule"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/futureschedule_rv">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtNoPastSchedule"
+        style="@style/TextView.Body1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/no_past_schedule"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtPastSchedul">
+
+    </TextView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/past_rv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/scanQR_but"
+        app:layout_constraintTop_toBottomOf="@+id/txtPastSchedul"
+        android:nestedScrollingEnabled="true">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+
+    <Button
+        android:id="@+id/scanQR_but"
+        style="@style/Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_50x"
+        android:layout_marginStart="@dimen/margin_8x"
+        android:layout_marginTop="@dimen/margin_40x"
+        android:layout_marginEnd="@dimen/margin_8x"
+        android:layout_marginBottom="@dimen/height_10x"
+        android:text="@string/scan_qr"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+    </Button>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

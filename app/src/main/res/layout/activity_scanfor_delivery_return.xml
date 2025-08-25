@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.inventoryflow.ScanforDeliveryReturn">
+
+    <include
+        android:id="@+id/scan_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/scanConst"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_30x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_30x"
+        android:background="@drawable/custom_rectangle_ash"
+        app:layout_constraintTop_toBottomOf="@+id/scan_toolbar">
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scanBut"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_50x"
+            android:text="@string/scan_for_delivery_return"
+            android:textAllCaps="false"
+            android:textColor="@color/primary"
+            app:cornerRadius="@dimen/margin_5x"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.5"
+            app:strokeColor="@color/primary">
+
+        </com.google.android.material.button.MaterialButton>
+
+        <com.journeyapps.barcodescanner.BarcodeView
+            android:id="@+id/scannerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_50x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            android:backgroundTint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.66"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scanBut" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <Button
+        android:id="@+id/deliveryRtnBut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:text="@string/delivery_rtn"
+        android:visibility="gone"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scanConst">
+
+    </Button>
+
+    <TextView
+        android:id="@+id/wareHouseDelivery"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_80x"
+        android:layout_marginStart="@dimen/margin_30x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_30x"
+        android:backgroundTint="#e8f8eb"
+        android:textColor="#19BF3A"
+        android:textSize="@dimen/size_12"
+        android:fontFamily="@font/opensans_regular"
+        android:text="@string/ware_house_done"
+        android:gravity="center_vertical|center_horizontal"
+        android:background="@drawable/custom_rectangle_green"
+        app:layout_constraintTop_toBottomOf="@+id/scanConst">
+
+    </TextView>
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.main.inspections.CreateQuoteActivity">
+
+    <include
+        android:id="@+id/createQuoteToolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <!--Job-->
+
+    <TextView
+        android:id="@+id/jobLabel"
+        android:layout_marginTop="@dimen/label_value"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/job"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/createQuoteToolbar" />
+
+    <TextView
+        android:id="@+id/jobTV"
+        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/value_label"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Value.Secondary"
+        android:layout_width="match_parent"
+        android:minHeight="@dimen/min_button_size"
+        android:layout_height="wrap_content"
+        android:background="@drawable/edit_text_square"
+        app:layout_constraintTop_toBottomOf="@id/jobLabel" />
+
+    <!--Amount-->
+
+    <TextView
+        android:id="@+id/amountLabel"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Label"
+        android:layout_marginTop="@dimen/label_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/amount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/jobTV" />
+
+    <EditText
+        android:id="@+id/amountET"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/min_button_size"
+        android:layout_marginTop="@dimen/value_label"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/EditText.Singleline.Box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number"
+        android:background="@drawable/custom_rectangle"
+
+        android:text="$"
+        app:layout_constraintTop_toBottomOf="@id/amountLabel" />
+
+    <!--Customer-->
+
+    <TextView
+        android:id="@+id/customerLabel"
+        android:layout_marginTop="@dimen/label_value"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/customer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/amountET" />
+
+    <TextView
+        android:id="@+id/customerTV"
+        android:layout_marginTop="@dimen/value_label"
+        android:minHeight="@dimen/min_button_size"
+        android:gravity="center_vertical"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Value"
+        android:layout_width="match_parent"
+        android:padding="@dimen/padding_8x"
+        android:layout_height="wrap_content"
+        android:background="@drawable/custom_rectangle"
+        android:drawablePadding="@dimen/padding_2x"
+        app:drawableEndCompat="@drawable/down_arrow"
+        app:layout_constraintTop_toBottomOf="@id/customerLabel" />
+
+
+    <!--Description-->
+
+    <TextView
+        android:id="@+id/descriptionLabel"
+        android:layout_marginTop="@dimen/label_value"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/descrip"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/customerTV" />
+
+    <EditText
+        android:id="@+id/descriptionET"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        style="@style/EditText.Multiline.Square"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_label"
+        app:layout_constraintTop_toBottomOf="@id/descriptionLabel" />
+
+    <!--Send approval mail-->
+    <CheckBox
+        android:id="@+id/approvalMailCB"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/label_value"
+        android:text="@string/send_approve_mail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/descriptionET" />
+
+    <!--Attachments-->
+    <TextView
+        android:id="@+id/attachmentLabel"
+        android:layout_marginTop="@dimen/label_value"
+        style="@style/TextView.List.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/attachment"
+        app:drawableTint="@color/primary"
+        app:layout_constraintLeft_toRightOf="@+id/pinImg"
+        app:layout_constraintBottom_toBottomOf="@+id/pinImg"
+        app:layout_constraintTop_toBottomOf="@id/approvalMailCB" />
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/pinImg"
+        android:layout_width="@dimen/size_25"
+        android:layout_height="@dimen/size_25"
+        android:layout_marginTop="@dimen/label_value"
+        android:padding="@dimen/padding_4x"
+        android:src="@drawable/paperclip"
+        android:tint="@color/maroon"
+        app:civ_border_color="@color/maroon"
+        app:civ_border_width="@dimen/margin_2x"
+        app:civ_circle_background_color="@color/maroon"
+        app:layout_constraintStart_toStartOf="@+id/approvalMailCB"
+        app:layout_constraintTop_toBottomOf="@+id/approvalMailCB">
+
+    </de.hdodenhof.circleimageview.CircleImageView>
+
+    <TextView
+        android:id="@+id/attachmentTV"
+        style="@style/TextView.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_label"
+        android:textColor="@color/black"
+        android:text="@string/upto_10_attachments"
+        app:layout_constraintStart_toStartOf="@+id/attachmentLabel"
+        app:layout_constraintTop_toBottomOf="@id/attachmentLabel" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/attachmentRV"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/label_value"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintHeight_percent=".13"
+        app:layout_constraintTop_toBottomOf="@id/attachmentTV" />
+
+    <!-- button -->
+    <Button
+        android:id="@+id/submitLaterButton"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/label_value"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        android:layout_height="wrap_content"
+        android:text="@string/submit_later"
+        app:layout_constraintEnd_toStartOf="@+id/submitButton"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintWidth_percent="0.35"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/attachmentRV" />
+
+    <Button
+        android:id="@+id/submitButton"
+        style="@style/Button.Primary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/submit"
+        app:layout_constraintEnd_toStartOf="@+id/cancelButton"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/submitLaterButton"
+        app:layout_constraintTop_toTopOf="@id/submitLaterButton" />
+
+    <Button
+        android:id="@+id/cancelButton"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/cancel"
+        android:layout_marginHorizontal="@dimen/margin_16x"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/submitButton"
+        app:layout_constraintTop_toTopOf="@id/submitLaterButton" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

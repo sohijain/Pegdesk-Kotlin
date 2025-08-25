@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.MonthlyUsageReportAndSummary">
+
+    <include
+        android:id="@+id/toolbarMonthlyUsageSummary"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_8x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbarMonthlyUsageSummary">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/formReport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_8x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/textViewMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/height_40x"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edit_text_selector"
+                        android:drawableEnd="@drawable/calendar"
+                        android:gravity="center"
+                        android:text="@string/month"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0" />
+
+                    <TextView
+                        android:id="@+id/textViewYear"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/height_40x"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edit_text_selector"
+                        android:drawableEnd="@drawable/calendar"
+                        android:gravity="center"
+                        android:text="@string/year"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/partial_monthly_usage_report"
+                    app:layout_constraintTop_toBottomOf="@+id/linear"
+                    tools:itemCount="1"/>
+
+                <TextView
+                    android:id="@+id/summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    android:background="@color/alice_blue"
+                    android:gravity="center"
+                    android:text="SUMMARY"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recycler" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/summary">
+
+                    <LinearLayout
+                        android:id="@+id/totalMonthlyCost"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/textViewTotalMonthlyCost"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:text="Total Monthly Cost"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etTotalMonthlyCost"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:gravity="center_vertical"
+                                android:text="$"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textViewPlusTotalMonthlyCost"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="÷"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/workingDays"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/totalMonthlyCost">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewWorkingDays"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:gravity="center"
+                                android:text="Working days this month"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+                            <EditText
+                                android:id="@+id/etWorkingDays"
+                                style="@style/EditText.Filter"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:gravity="start|center"
+                                android:textColor="@color/black"
+                                android:cursorVisible="true"
+                                android:inputType="number"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textEqualWorkingDays"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="="
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/averageCostPerDay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/workingDays">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewAverageCostPerDay"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:text="Is the average cost per day"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etAverageCostPerDay"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:text="$"
+                                android:gravity="center_vertical"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraint2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:background="@color/alice_blue"
+                    app:layout_constraintTop_toBottomOf="@+id/constraint">
+
+                    <LinearLayout
+                        android:id="@+id/totalMonthlyCost2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/textViewTotalMonthlyCost2"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="Total Monthly Cost"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etTotalMonthlyCost2"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:gravity="center_vertical"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/padding_4x"
+                                android:background="@drawable/edit_text_bg_white"
+                                android:text="$"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textViewPlusTotalMonthlyCost2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="÷"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/workingDays2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/totalMonthlyCost2">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewWorkingDays2"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:text="FTE this month"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <EditText
+                                android:id="@+id/etWorkingDays2"
+                                android:layout_width="0dp"
+                                style="@style/EditText.Filter"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/padding_4x"
+                                android:background="@drawable/edit_text_bg_white"
+                                android:gravity="start|center"
+                                android:textColor="@color/black"
+                                android:cursorVisible="true"
+                                android:inputType="number"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textEqualWorkingDays2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="="
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/averageCostPerDay2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/workingDays2">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewAverageCostPerDay2"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:text="is the monthly cost per FTE"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etAverageCostPerDay2"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp"
+                                android:paddingStart="@dimen/padding_4x"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_bg_white"
+                                android:text="$"
+                                android:gravity="center_vertical"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constraint3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/constraint2">
+
+                    <LinearLayout
+                        android:id="@+id/totalMonthlyCost3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/textViewTotalMonthlyCost3"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="Total Monthly Cost"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etTotalMonthlyCost3"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:gravity="center_vertical"
+                                android:text="$"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textViewPlusTotalMonthlyCost3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="÷"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/workingDays3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/totalMonthlyCost3">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewWorkingDays3"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="Square Footage"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:textAlignment="center"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <EditText
+                                android:id="@+id/etWorkingDays3"
+                                android:layout_width="0dp"
+                                style="@style/EditText.Filter"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:gravity="start|center"
+                                android:textColor="@color/black"
+                                android:cursorVisible="true"
+                                android:inputType="number"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textEqualWorkingDays3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:text="="
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/averageCostPerDay3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        app:layout_constraintTop_toBottomOf="@+id/workingDays3">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView
+                                android:id="@+id/textViewAverageCostPerDay3"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_gravity="start"
+                                android:layout_marginStart="8dp"
+                                android:layout_marginEnd="8dp"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="is the monthly cost per square foot"
+                                android:textAlignment="center"
+                                android:editable="false"
+                                android:focusableInTouchMode="false"
+                                android:focusable="false"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+
+                            <Space
+                                android:layout_width="8dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0" />
+
+                            <TextView
+                                android:id="@+id/etAverageCostPerDay3"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/height_40x"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/edit_text_selector"
+                                android:gravity="center_vertical"
+                                android:text="$"
+                                android:textColor="@color/black"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_20x"
+                    android:weightSum="2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/constraint3">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/cancelButtonMonthly"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/margin_10x"
+                        android:layout_weight="1"
+                        android:background="@drawable/background_button_cancel"
+                        android:fontFamily="@font/optimabold"
+                        android:text="@string/cancel"
+                        android:textColor="@color/white"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/submitButtonMonthly"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/margin_10x"
+                        android:layout_weight="1"
+                        android:background="@drawable/custom_murron_button"
+                        android:fontFamily="@font/optimabold"
+                        android:text="@string/submit"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                        app:layout_constraintWidth_percent="0.48" />
+
+                </LinearLayout>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

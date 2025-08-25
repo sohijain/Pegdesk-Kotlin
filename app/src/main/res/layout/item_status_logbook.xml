@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ticketContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_10x"
+        android:background="@color/dim_color">
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="5dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:background="@color/red"
+            android:layout_height="0dp"/>
+
+        <TextView
+            android:id="@+id/leaveId"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/quality_approved_at"
+            android:layout_marginStart="@dimen/margin_5x"
+            app:layout_constraintStart_toEndOf="@id/view"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/leave_type_valueTxt"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:maxLines="5"
+            android:text="Netflix, Icon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/leaveId">
+
+        </TextView>
+
+
+        <TextView
+            android:id="@+id/txtDateCreated"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="@string/quality_approved_by"
+            android:layout_marginStart="@dimen/margin_5x"
+            app:layout_constraintRight_toLeftOf="@+id/txtDate"
+            app:layout_constraintStart_toEndOf="@id/view"
+            app:layout_constraintTop_toBottomOf="@+id/leave_type_valueTxt" />
+
+
+        <TextView
+            android:id="@+id/txtDate"
+            style="@style/TextView.List.Value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:maxLines="5"
+            android:text="10-21-2023 to 10-25-2023"
+            app:layout_constraintBottom_toBottomOf="@+id/txtDateCreated"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/labelBarrier"
+            app:layout_constraintTop_toTopOf="@id/txtDateCreated" />
+
+        <TextView
+            android:id="@+id/txtJob"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/reason"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_8x"
+            app:layout_constraintStart_toEndOf="@id/view"
+            app:layout_constraintTop_toBottomOf="@+id/txtDate"/>
+
+        <TextView
+            android:id="@+id/jobValueTxt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="10-21-2023 to 10-25-2023"
+            style="@style/TextView.List.Value"
+            android:maxLines="5"
+            app:layout_constraintStart_toEndOf="@+id/labelBarrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/txtJob"/>
+
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/labelBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_4x"
+            app:barrierDirection="right"
+            app:constraint_referenced_ids="assign_user,swapping,leaveId,txtDateCreated,txtPriority,txtStatus,txtId,daysOpen,txtJob,txtDueDate,txtcreatedBy,txtDesc,reminderDate,reminderNotes,txtcancelledBy"
+            tools:ignore="NotSibling"
+            tools:layout_editor_absoluteX="372dp"
+            tools:layout_editor_absoluteY="10dp" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+</layout>

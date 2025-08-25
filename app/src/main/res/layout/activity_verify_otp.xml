@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/margin_horizontal"
+            android:paddingEnd="@dimen/margin_horizontal"
+            android:paddingTop="@dimen/margin_vertical"
+            android:paddingBottom="@dimen/margin_vertical"
+            android:minHeight="?android:attr/listPreferredItemHeight">
+
+            <!-- Header Text -->
+            <TextView
+                android:id="@+id/verify_identity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Verify your identity"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_large"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- Icon -->
+            <ImageView
+                android:id="@+id/envelope_icon"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:src="@drawable/otp_verify"
+                android:layout_marginTop="@dimen/margin_large"
+                android:scaleType="centerInside"
+                android:adjustViewBounds="true"
+                app:layout_constraintTop_toBottomOf="@id/verify_identity"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_percent="0.6"
+                app:layout_constraintDimensionRatio="1:1"/>
+
+            <!-- Instructions Text -->
+            <TextView
+                android:id="@+id/instructions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="To access, enter the verification code that we emailed to:"
+                android:textSize="@dimen/text_size_medium"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_large"
+                app:layout_constraintTop_toBottomOf="@id/envelope_icon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- Email Address -->
+            <TextView
+                android:id="@+id/email_address"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="logeshwari.j@smithcommerce.com"
+                android:textSize="@dimen/text_size_medium"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_small"
+                android:breakStrategy="balanced"
+                app:layout_constraintTop_toBottomOf="@id/instructions"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- HorizontalScrollView Wrapper -->
+            <HorizontalScrollView
+                android:id="@+id/otp_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:scrollbars="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/email_address"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintWidth_max="@dimen/otp_container_max_width">
+
+                <!-- OTP Input Container -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="@dimen/margin_large"
+>
+
+                    <EditText
+                        android:id="@+id/digit1"
+                        style="@style/OTPDigitStyle"
+                        android:nextFocusForward="@id/digit2"/>
+
+                    <EditText
+                        android:id="@+id/digit2"
+                        style="@style/OTPDigitStyle"
+                        android:nextFocusForward="@id/digit3"/>
+
+                    <EditText
+                        android:id="@+id/digit3"
+                        style="@style/OTPDigitStyle"
+                        android:nextFocusForward="@id/digit4"/>
+
+                    <EditText
+                        android:id="@+id/digit4"
+                        style="@style/OTPDigitStyle"
+                        android:nextFocusForward="@id/digit5"/>
+
+                    <EditText
+                        android:id="@+id/digit5"
+                        style="@style/OTPDigitStyle"
+                        android:nextFocusForward="@id/digit6"/>
+
+                    <EditText
+                        android:id="@+id/digit6"
+                        style="@style/OTPDigitStyle"/>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+
+            <!-- Verify Button -->
+            <Button
+                android:id="@+id/verify_button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:text="Verify"
+                android:textSize="@dimen/text_size_medium"
+                android:background="@drawable/button_primary"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="@dimen/margin_large"
+                android:minHeight="@dimen/button_min_height"
+                app:layout_constraintTop_toBottomOf="@id/otp_container"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <!-- Resend Code Text -->
+            <TextView
+                android:id="@+id/resend_code"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Didn't get the code? Resend it"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/primary"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:layout_marginBottom="@dimen/margin_large"
+                android:padding="@dimen/padding_medium"
+                android:background="?android:attr/selectableItemBackground"
+                android:focusable="true"
+                android:clickable="true"
+                app:layout_constraintTop_toBottomOf="@id/verify_button"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

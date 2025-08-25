@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.main.tickets.CreateTicketActivity">
+
+
+    <include
+        android:id="@+id/ticket_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/ticket_toolbar"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <TextView
+                android:id="@+id/jobLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ticket_job"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/jobAutoTV"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:cursorVisible="true"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/job"
+                android:imeOptions="actionNext"
+                android:nextFocusForward="@+id/categoryAutoTV"
+                android:nextFocusDown="@+id/categoryAutoTV"
+                app:layout_constraintTop_toBottomOf="@+id/jobLabel"
+                tools:layout_editor_absoluteX="0dp">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <TextView
+                android:id="@+id/categoryLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/category"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/jobAutoTV" />
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/categoryAutoTV"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/select"
+                android:imeOptions="actionNext"
+                android:nextFocusForward="@+id/subjectET"
+                android:nextFocusDown="@+id/subjectET"
+                app:layout_constraintTop_toBottomOf="@+id/categoryLabel"
+                tools:ignore="DuplicateSpeakableTextCheck">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <CheckBox
+                android:id="@+id/privateCB"
+                style="@style/Base.Checkbox.Multiline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/privat"
+                android:focusable="true"
+                android:nextFocusForward="@+id/subjectET"
+                android:nextFocusDown="@+id/subjectET"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/categoryAutoTV">
+
+            </CheckBox>
+
+            <TextView
+                android:id="@+id/subjectLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/subject"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/privateCB">
+            </TextView>
+
+            <EditText
+                android:id="@+id/subjectET"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle"
+                android:fontFamily="@font/optima_medium"
+                android:gravity="start"
+                android:hint="@string/hint_subj"
+                android:padding="@dimen/padding_8x"
+                android:singleLine="true"
+                android:imeOptions="actionNext"
+                android:nextFocusForward="@+id/messageET"
+                android:nextFocusDown="@+id/messageET"
+                app:layout_constraintTop_toBottomOf="@+id/subjectLabel" />
+
+
+            <TextView
+                android:id="@+id/messageLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/message"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/subjectET">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/messageET"
+                style="@style/EditText.Multiline.Square"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_label"
+                android:hint="@string/hint_msg"
+                android:imeOptions="actionNext"
+                android:nextFocusForward="@+id/assignedToAutoTV"
+                android:nextFocusDown="@+id/assignedToAutoTV"
+                app:layout_constraintTop_toBottomOf="@+id/messageLabel">
+
+            </EditText>
+
+
+            <TextView
+                android:id="@+id/assignedToLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/assignedto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/messageET">
+
+            </TextView>
+
+            <com.pegdesk.android.ui.InstantAutoComplete
+                android:id="@+id/assignedToAutoTV"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:drawableEnd="@drawable/down_arrow"
+                android:drawablePadding="@dimen/size_5"
+                android:hint="@string/select"
+                android:imeOptions="actionNext"
+                app:layout_constraintTop_toBottomOf="@+id/assignedToLabel"
+                tools:layout_editor_absoluteX="0dp">
+
+            </com.pegdesk.android.ui.InstantAutoComplete>
+
+            <TextView
+                android:id="@+id/dueDateLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+
+                android:text="@string/due"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/assignedToAutoTV">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/dueDateTV"
+                style="@style/TextView.Singleline.Box"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_filter_item"
+                android:layout_marginTop="@dimen/value_label"
+                android:background="@drawable/custom_rectangle"
+                android:drawablePadding="@dimen/size_5"
+                android:gravity="center_vertical"
+                android:hint="@string/select"
+                app:drawableEndCompat="@drawable/calendar"
+                app:layout_constraintTop_toBottomOf="@+id/dueDateLabel"
+                tools:layout_editor_absoluteX="1dp">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/priorityLabel"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:text="@string/priori"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dueDateTV">
+
+            </TextView>
+
+            <Spinner
+                android:id="@+id/prioritySpinner"
+                style="@style/EditText.Filter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/height_10x"
+                android:layout_marginTop="@dimen/value_label"
+                android:hint="@string/select"
+                android:focusable="true"
+                android:nextFocusForward="@+id/submitButton"
+                android:nextFocusDown="@+id/submitButton"
+                app:layout_constraintTop_toBottomOf="@+id/priorityLabel">
+
+            </Spinner>
+
+            <TextView
+                android:id="@+id/attachmentLabel"
+                style="@style/TextView.List.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/label_value"
+                android:drawablePadding="@dimen/padding_4x"
+                android:text="@string/attachment"
+                app:drawableStartCompat="@drawable/paperclip"
+                app:drawableTint="@color/primary"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/prioritySpinner" />
+
+            <TextView
+                android:id="@+id/attachmentTV"
+                style="@style/TextView.List.Value.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/value_label"
+                android:text="@string/upto_10_attachments"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/attachmentLabel" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/attachmentRV"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintHeight_percent=".13"
+                app:layout_constraintTop_toBottomOf="@id/attachmentTV" />
+
+            <Button
+                android:id="@+id/submitButton"
+                style="@style/Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/button_value"
+                android:layout_marginEnd="@dimen/margin_8x"
+                android:text="@string/submit"
+                app:layout_constraintEnd_toStartOf="@+id/cancelButton"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/attachmentRV" />
+
+            <Button
+                android:id="@+id/cancelButton"
+                style="@style/Button.Black"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_8x"
+                android:text="@string/cancel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toEndOf="@+id/submitButton"
+                app:layout_constraintTop_toTopOf="@id/submitButton" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

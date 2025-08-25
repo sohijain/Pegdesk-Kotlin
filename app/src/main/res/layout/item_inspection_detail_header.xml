@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="@dimen/padding_8x">
+
+    <!-- id -->
+    <TextView
+        android:id="@+id/idLabel"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/inspection_hash"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.35"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/idTV"
+        style="@style/TextView.List.Value"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toTopOf="@+id/idLabel"
+        app:layout_constraintBottom_toBottomOf="@id/idLabel">
+
+    </TextView>
+
+
+    <!-- job -->
+    <TextView
+        android:id="@+id/jobLabel"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/job_label"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintTop_toTopOf="@id/jobTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/jobTV"
+        style="@style/TextView.List.Value.Multiline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/list_values_margin"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toBottomOf="@+id/idTV">
+
+    </TextView>
+
+
+    <!-- location -->
+    <TextView
+        android:id="@+id/locationLabel"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/inspection_location_label"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintTop_toTopOf="@id/locationTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/locationTV"
+        style="@style/TextView.List.Value.Multiline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/list_values_margin"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toBottomOf="@+id/jobTV">
+
+    </TextView>
+
+
+
+    <!-- inspection date -->
+    <TextView
+        android:id="@+id/dateLabel"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/inspection_date"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintTop_toTopOf="@id/dateTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/dateTV"
+        style="@style/TextView.List.Value.Multiline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/list_values_margin"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toBottomOf="@+id/locationTV">
+
+    </TextView>
+
+    <!-- representative -->
+    <TextView
+        android:id="@+id/repLabel"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_2x"
+        android:text="@string/representative"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintTop_toTopOf="@id/repTV">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/repTV"
+        style="@style/TextView.List.Value.Multiline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_marginTop="@dimen/list_values_margin"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toBottomOf="@+id/dateTV">
+
+    </TextView>
+
+
+    <!-- customer participation -->
+    <TextView
+        android:id="@+id/cusPartLabel"
+        style="@style/TextView.List.Label.Multiline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/customer_participated_in_inspection"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/repTV"
+        android:gravity="end">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/cusPartTV"
+        style="@style/TextView.List.Value.Multiline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAlignment="textEnd"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintBottom_toBottomOf="@+id/cusPartLabel">
+
+    </TextView>
+
+
+    <!-- customer participation -->
+    <TextView
+        android:id="@+id/cusRepLabel"
+        style="@style/TextView.List.Label.Multiline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Customer Representative:"
+        app:layout_constraintEnd_toEndOf="@id/idLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        android:gravity="end"
+        app:layout_constraintTop_toBottomOf="@id/cusPartLabel">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/cusRepTV"
+        style="@style/TextView.List.Value.Multiline"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintTop_toBottomOf="@+id/cusPartTV">
+
+    </TextView>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/labelBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="right"
+        android:layout_margin="@dimen/margin_4x"
+        app:constraint_referenced_ids="idLabel,jobLabel,locationLabel,dateLabel,repLabel,cusPartLabel,cusRepLabel"
+        tools:layout_editor_absoluteX="372dp"
+        tools:layout_editor_absoluteY="10dp"/>
+
+    <fragment
+        android:id="@+id/fragmentMap"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_200x"
+        app:layout_constraintTop_toBottomOf="@+id/cusRepTV"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:descendantFocusability="blocksDescendants">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/TextView.DropDown"
+        android:layout_toStartOf="@id/checkBox"
+        android:layout_centerVertical="true"
+        android:padding="@dimen/padding_10x"
+        android:id="@+id/itemTV"
+        />
+
+
+    <CheckBox
+        android:id="@+id/checkBox"
+        android:layout_centerVertical="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        style="@style/CheckboxNA">
+
+    </CheckBox>
+
+
+
+
+
+</RelativeLayout>

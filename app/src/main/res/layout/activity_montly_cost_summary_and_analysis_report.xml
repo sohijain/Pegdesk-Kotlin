@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.MonthlyCostSummaryAndAnalysisReport">
+
+    <include
+        android:id="@+id/toolbarMonthlyUsageSummary"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"></include>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainLay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/toolbarMonthlyUsageSummary">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/formReport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_15x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/linear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <TextView
+                        android:id="@+id/textViewOrganization"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/height_40x"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edit_text_selector"
+                        android:drawableEnd="@drawable/down_arrow"
+                        android:gravity="center"
+                        android:text="@string/organization"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0" />
+
+                    <TextView
+                        android:id="@+id/textViewYear"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/height_40x"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/edit_text_selector"
+                        android:drawableEnd="@drawable/calendar"
+                        android:gravity="center"
+                        android:text="@string/year"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvNoData"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/height_40x"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/edit_text_selector"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:text="Cost summary is not available for this Year"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:textColor="@color/black"
+                    android:textSize="20sp"
+                    android:visibility="gone"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/partial_cost_summary_analysis_report"
+                    app:layout_constraintTop_toBottomOf="@+id/linear"
+                    android:paddingBottom="@dimen/margin_100x"
+                    />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

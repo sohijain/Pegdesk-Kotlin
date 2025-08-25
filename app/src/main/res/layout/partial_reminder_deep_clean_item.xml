@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/padding_10x">
+
+    <ImageView
+        android:id="@+id/ic_delete_reminder_deep_clean"
+        android:layout_width="@dimen/size_40"
+        android:layout_height="@dimen/size_40"
+        android:src="@drawable/ic_delete"
+        android:padding="@dimen/padding_10x"
+        android:visibility="gone"
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/delete" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@+id/ic_delete_reminder_deep_clean"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/tvReminderTypeAutoTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="false"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/reminderType"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/tvSelectHoursTypeAutoTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="false"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/select_hours"
+            app:layout_constraintTop_toBottomOf="@+id/tvReminderTypeAutoTV"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <EditText
+            android:id="@+id/tvSelectJobNameTypeAutoTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:layout_marginBottom="@dimen/margin_10x"
+            android:autofillHints=""
+            android:cursorVisible="true"
+            android:hint="@string/remainder_notes_without_colon"
+            app:layout_constraintTop_toBottomOf="@+id/tvSelectHoursTypeAutoTV"
+            tools:layout_editor_absoluteX="0dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

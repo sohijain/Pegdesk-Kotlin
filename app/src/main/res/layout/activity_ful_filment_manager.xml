@@ -1,0 +1,691 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:ads="http://schemas.android.com/apk/lib/com.google.ads"
+    android:orientation="vertical"
+    android:id="@+id/category_main_layout"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:fillViewport="true"
+    android:layout_above="@+id/scanforWareHouseBtn"
+    android:layout_height="match_parent">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".repository.com.pegdesk.android.views.inventoryflow.FulFilmentManagerActivity">
+
+
+    <include
+        android:id="@+id/fullfilmentManager_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintTop_toBottomOf="@+id/fullfilmentManager_toolbar">
+
+
+        <TextView
+            android:id="@+id/jobLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/job_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/jobAutoCompleteTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/job"
+            app:layout_constraintTop_toBottomOf="@+id/jobLabel"
+            tools:ignore="TextContrastCheck,TextContrastCheck"
+            tools:layout_editor_absoluteX="16dp">
+
+        </com.pegdesk.android.ui.InstantAutoComplete>
+
+        <TextView
+            android:id="@+id/pickupIdLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pick_up_id"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/jobAutoCompleteTV">
+
+        </TextView>
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/pickupIdTv"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:visibility="gone"
+            android:hint="@string/pick_up_id"
+            app:layout_constraintTop_toBottomOf="@+id/pickupIdLabel"
+            tools:ignore="TextContrastCheck,TextContrastCheck"
+            tools:layout_editor_absoluteX="16dp">
+
+        </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/itemCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_background_color"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintTop_toBottomOf="@+id/pickupIdTv">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/itemCons"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/size_50"
+            app:layout_constraintTop_toBottomOf="@+id/itemCard"
+            android:background="@color/primary">
+
+            <TextView
+                style="@style/TextView.List.Single.White"
+                android:id="@+id/itemTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:text="@string/req_item"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.5">
+
+            </TextView>
+
+            <TextView
+                style="@style/TextView.List.Single.White"
+                android:id="@+id/qtyTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="@string/quantity"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.5">
+
+            </TextView>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/totalItemRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/itemCons"
+                tools:listitem="@layout/item_totalqty"
+                tools:itemCount="4"
+                android:layout_marginBottom="@dimen/margin_10x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginTop="@dimen/margin_60x">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/requestedItemCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            android:visibility="gone"
+            app:strokeColor="@color/card_background_color"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintTop_toBottomOf="@+id/itemCard">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/requestedItemCons"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_50"
+                app:layout_constraintTop_toBottomOf="@+id/itemCard"
+                android:background="@color/primary">
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/requestedItemTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_30x"
+                    android:text="@string/req_item"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/requestedItemQtyTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_30x"
+                    android:text="@string/quantity"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/requestedItemRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/itemCons"
+                tools:listitem="@layout/item_return_product"
+                android:layout_marginBottom="@dimen/margin_10x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginTop="@dimen/margin_60x">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/returnNewProductCard"
+            app:layout_constraintTop_toBottomOf="@+id/requestedItemCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_background_color"
+            app:cardPreventCornerOverlap="false"
+            android:visibility="gone">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/returnNewProductCons"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_50"
+                app:layout_constraintTop_toBottomOf="@+id/itemCard"
+                android:background="@color/primary">
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnNewProductTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_30x"
+                    android:text="@string/return_new_product"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnNewProductQtyTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_30x"
+                    android:text="@string/quantity"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/returnNewItemRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/itemCons"
+                tools:listitem="@layout/item_return_product"
+                android:layout_marginBottom="@dimen/margin_10x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginTop="@dimen/margin_60x">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/returnProductCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/card_background_color"
+            app:cardPreventCornerOverlap="false"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/returnNewProductCard">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/returnProductCons"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_50"
+                app:layout_constraintTop_toBottomOf="@+id/itemCard"
+                android:background="@color/primary">
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnProductTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_30x"
+                    android:text="@string/return_product"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnProductQtyTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_30x"
+                    android:text="@string/quantity"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/returnItemRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/itemCons"
+                tools:listitem="@layout/item_return_product"
+                tools:itemCount="4"
+                android:layout_marginBottom="@dimen/margin_10x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginTop="@dimen/margin_60x">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/returnNewProductsCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            android:visibility="gone"
+            app:strokeColor="@color/card_background_color"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintTop_toBottomOf="@+id/returnNewProductCard">
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/returnNewProductsCons"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_50"
+                app:layout_constraintTop_toBottomOf="@+id/itemCard"
+                android:background="@color/primary">
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnNewProductsTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_30x"
+                    android:text="@string/return_product"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Single.White"
+                    android:id="@+id/returnNewProductsQtyTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_30x"
+                    android:text="@string/quantity"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.5">
+
+                </TextView>
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/returnNewItemsRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/itemCons"
+                tools:listitem="@layout/item_newitems_return"
+                android:layout_marginBottom="@dimen/margin_10x"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginTop="@dimen/margin_60x">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+
+        <TextView
+            android:id="@+id/selectBoxLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/select_box"
+            android:visibility="gone"
+            android:layout_marginTop="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="@+id/jobLabel"
+            app:layout_constraintTop_toBottomOf="@+id/itemCard">
+
+        </TextView>
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/selectBoxTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:cursorVisible="true"
+            android:visibility="gone"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            app:layout_constraintTop_toBottomOf="@+id/selectBoxLabel"
+            tools:ignore="SpeakableTextPresentCheck"
+            tools:layout_editor_absoluteX="16dp">
+
+        </com.pegdesk.android.ui.InstantAutoComplete>
+
+        <Button
+            android:id="@+id/pickupButton"
+            style="@style/Button.Primary"
+            android:layout_width="@dimen/height_300x"
+            android:layout_height="wrap_content"
+            android:text="Scan For Delivery"
+            android:fontFamily="@font/roboto_medium"
+            android:layout_marginTop="@dimen/size_20"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/selectBoxTV"/>
+
+<!--        android:text="@string/ready_for_pickup"-->
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/itemDetailsCardView"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_250x"
+            app:cardCornerRadius="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/black"
+            android:visibility="gone"
+            app:cardPreventCornerOverlap="false"
+            app:layout_constraintTop_toBottomOf="@+id/itemCard">
+
+
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/detailsCons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.5">
+
+
+                </androidx.constraintlayout.widget.Guideline>
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/itemTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/item"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_20x"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/itemValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/item"
+                    app:layout_constraintTop_toTopOf="@+id/itemTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/manufacturerTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/manufactured"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@+id/itemTxt"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/manufacturerValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/manufactured"
+                    app:layout_constraintTop_toTopOf="@+id/manufacturerTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/skuDetailsTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sku_details"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@+id/manufacturerTxt"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/skuDetailsValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sku_details"
+                    app:layout_constraintTop_toTopOf="@+id/skuDetailsTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+                </TextView>
+
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/expirationTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/expiration_date"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@+id/skuDetailsTxt"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/expirationValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/expiration_date"
+                    app:layout_constraintTop_toTopOf="@+id/expirationTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/supplierTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/supplier"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@+id/expirationTxt"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/supplierValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/supplier"
+                    app:layout_constraintTop_toTopOf="@+id/supplierTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Label"
+                    android:id="@+id/quantityTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quantity"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@+id/supplierTxt"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <TextView
+                    style="@style/TextView.List.Value"
+                    android:id="@+id/quantityValueTxt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quantity"
+                    app:layout_constraintTop_toTopOf="@+id/quantityTxt"
+                    app:layout_constraintLeft_toRightOf="@+id/guideline"                    >
+
+                </TextView>
+
+
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+        </com.google.android.material.card.MaterialCardView>
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>
+
+    <Button
+        android:id="@+id/scanforWareHouseBtn"
+        style="@style/Button.Primary"
+        android:layout_width="@dimen/height_300x"
+        android:visibility="gone"
+        android:layout_centerInParent="true"
+        android:layout_height="wrap_content"
+        android:text="@string/scan_for_ware_house_return"
+        android:fontFamily="@font/roboto_medium"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_alignParentBottom="true"/>
+
+</RelativeLayout>

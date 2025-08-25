@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    >
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inspectionCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_15x"
+        app:cardCornerRadius="@dimen/margin_8x"
+        app:cardElevation="@dimen/padding_4x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/ticketContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_dash_line_red">
+
+            <TextView
+                android:id="@+id/txtLocation"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/location_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvLocation"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtLocation"
+                app:layout_constraintStart_toEndOf="@id/txtLocation"
+                app:layout_constraintTop_toTopOf="@id/txtLocation"
+                tools:text="101" />
+
+
+            <TextView
+                android:id="@+id/txtBuilding"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/building_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtLocation" />
+
+            <TextView
+                android:id="@+id/tvBuilding"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtBuilding"
+                app:layout_constraintStart_toEndOf="@id/txtBuilding"
+                app:layout_constraintTop_toTopOf="@id/txtBuilding"
+                tools:text="-" />
+
+
+            <TextView
+                android:id="@+id/txtArea"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/area_colen"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtBuilding" />
+
+            <TextView
+                android:id="@+id/tvArea"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtArea"
+                app:layout_constraintStart_toEndOf="@id/txtArea"
+                app:layout_constraintTop_toTopOf="@id/txtArea"
+                tools:text="-" />
+
+
+            <TextView
+                android:id="@+id/txtManager"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/manager_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtArea" />
+
+            <TextView
+                android:id="@+id/tvManager"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtManager"
+                app:layout_constraintStart_toEndOf="@id/txtManager"
+                app:layout_constraintTop_toTopOf="@id/txtManager"
+                tools:text="-" />
+
+
+            <TextView
+                android:id="@+id/txtProject"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/project_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtManager" />
+
+            <TextView
+                android:id="@+id/tvProject"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtProject"
+                app:layout_constraintStart_toEndOf="@id/txtProject"
+                app:layout_constraintTop_toTopOf="@id/txtProject"
+                tools:text="240" />
+
+            <TextView
+                android:id="@+id/txtTimesPerYear"
+                style="@style/TextView.List.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/timesPerYear_colon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtProject" />
+
+            <TextView
+                android:id="@+id/tvTimesPerYear"
+                style="@style/TextView.List.Value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="@id/txtTimesPerYear"
+                app:layout_constraintStart_toEndOf="@id/txtTimesPerYear"
+                app:layout_constraintTop_toTopOf="@id/txtTimesPerYear"
+                tools:text="78" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/tvTimesPerYear">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/view1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toStartOf="@id/view2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_default="spread">
+
+                    <TextView
+                        android:id="@+id/tvJan"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:text="January:" />
+
+                    <TextView
+                        android:id="@+id/tvJanValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvJan"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvMarch"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvJan"
+                        android:text="March:" />
+
+                    <TextView
+                        android:id="@+id/tvMarchValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvMarch"
+                        app:layout_constraintTop_toBottomOf="@id/tvJanValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvMay"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvMarch"
+                        android:text="May:" />
+
+                    <TextView
+                        android:id="@+id/tvMayValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvMay"
+                        app:layout_constraintTop_toBottomOf="@id/tvMarchValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvJuly"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvMay"
+                        android:text="July:" />
+
+                    <TextView
+                        android:id="@+id/tvJulyValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvJuly"
+                        app:layout_constraintTop_toBottomOf="@id/tvMayValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvSep"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvJuly"
+                        android:text="September:" />
+
+                    <TextView
+                        android:id="@+id/tvSepValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvSep"
+                        app:layout_constraintTop_toBottomOf="@id/tvJulyValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvNov"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvSep"
+                        android:text="November:" />
+
+                    <TextView
+                        android:id="@+id/tvNovValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvNov"
+                        app:layout_constraintTop_toBottomOf="@id/tvSepValue"
+                        android:text="-" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/view2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/view1"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_default="spread"
+                    >
+                    <TextView
+                        android:id="@+id/tvFeb"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:text="February:" />
+
+                    <TextView
+                        android:id="@+id/tvFebValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvFeb"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvApril"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvFeb"
+                        android:text="April:" />
+
+                    <TextView
+                        android:id="@+id/tvAprilValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvApril"
+                        app:layout_constraintTop_toBottomOf="@id/tvFebValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvJune"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvApril"
+                        android:text="June:" />
+
+                    <TextView
+                        android:id="@+id/tvJuneValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvJune"
+                        app:layout_constraintTop_toBottomOf="@id/tvAprilValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvAug"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvJune"
+                        android:text="August:" />
+
+                    <TextView
+                        android:id="@+id/tvAugValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvAug"
+                        app:layout_constraintTop_toBottomOf="@id/tvJuneValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvOct"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvAug"
+                        android:text="October:" />
+
+                    <TextView
+                        android:id="@+id/tvOctValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvOct"
+                        app:layout_constraintTop_toBottomOf="@id/tvAugValue"
+                        android:text="-" />
+
+                    <TextView
+                        android:id="@+id/tvDec"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/tvOct"
+                        android:text="December:" />
+
+                    <TextView
+                        android:id="@+id/tvDecValue"
+                        style="@style/TextView.List.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/padding_2x"
+                        app:layout_constraintStart_toEndOf="@id/tvDec"
+                        app:layout_constraintTop_toBottomOf="@id/tvOctValue"
+                        android:text="-" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!--
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/deepCleanMainChartItems"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                            app:layout_constraintTop_toBottomOf="@+id/tvTimesPerYear"
+                            app:spanCount="2" />
+            -->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

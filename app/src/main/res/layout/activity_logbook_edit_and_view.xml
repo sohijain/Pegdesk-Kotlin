@@ -1,0 +1,1397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.formsFlow.LogbookEditAndViewActivity">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar_base"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"></include>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+                <TextView
+                    android:id="@+id/tvRestroom"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/restroom"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etRestroom"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRestroom"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvDayDate"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Day &amp; Date"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etRestroom" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvDayDate"
+                    app:layout_constraintTop_toBottomOf="@id/etRestroom" />
+
+                <EditText
+                    android:id="@+id/etDayDate"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/calendar"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDayDate"
+                    tools:ignore="DuplicateSpeakableTextCheck"
+                    tools:layout_editor_absoluteX="16dp" />
+
+                <TextView
+                    android:id="@+id/tvShiftHours"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Shift Hours"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etDayDate" />
+
+                <EditText
+                    android:id="@+id/etShiftHours"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    android:padding="@dimen/padding_10x"
+                    app:layout_constraintTop_toBottomOf="@+id/tvShiftHours"
+                    tools:layout_editor_absoluteX="0dp" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/listConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/constraintHeader">
+
+                <TextView
+                    android:id="@+id/tvInTime"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="In Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone1"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvInTime"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etInTime"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvInTime"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvOutTime"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Out Time"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etInTime" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvOutTime"
+                    app:layout_constraintTop_toBottomOf="@id/etInTime" />
+
+                <EditText
+                    android:id="@+id/etOutTime"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOutTime"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvRestRoomConditionCrowdSafety"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Restroom condition Crowd / Safety"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etOutTime" />
+
+                <EditText
+                    android:id="@+id/etRestRoomConditionCrowdSafety"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRestRoomConditionCrowdSafety"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <ImageView
+                    android:id="@+id/delete"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_baseline_delete_24"
+                    android:visibility="gone"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/red" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCheckBoxes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etRestRoomConditionCrowdSafety">
+
+                </androidx.recyclerview.widget.RecyclerView>
+
+
+                <!--  <CheckBox
+                      android:id="@+id/checkbox"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@+id/etRestRoomConditionCrowdSafety" />
+
+                  <TextView
+                      android:id="@+id/tvRemovedDebris"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Removed debris"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox1"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox" />
+
+                  <TextView
+                      android:id="@+id/tvMoppedResidualLiquids"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Mopped residual liquids"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox1"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox1"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox1" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox2"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox1" />
+
+                  <TextView
+                      android:id="@+id/tvMoppedFloor"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Mopped floor (show)"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox2"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox2"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox2" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox3"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox2" />
+
+                  <TextView
+                      android:id="@+id/tvCleanedSinksCounters"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Cleaned sinks / counters"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox3"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox3"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox3" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox4"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox3" />
+
+                  <TextView
+                      android:id="@+id/tvWipedUrinals"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Wiped urinals"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox4"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox4"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox4" />
+
+
+                  <CheckBox
+                      android:id="@+id/checkbox5"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox4" />
+
+                  <TextView
+                      android:id="@+id/tvWipedToilets"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Wiped toilets"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox5"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox5"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox5" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox6"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox5" />
+
+                  <TextView
+                      android:id="@+id/tvStockedSeatCovers"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Stocked-seat covers"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox6"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox6"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox6" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox7"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox6" />
+
+                  <TextView
+                      android:id="@+id/tvStockedSoap"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Stocked-soap"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox7"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox7"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox7" />
+
+
+                  <CheckBox
+                      android:id="@+id/checkbox8"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox7" />
+
+                  <TextView
+                      android:id="@+id/tvStockedToiletsTissue"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Stocked-toilets tissue"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox8"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox8"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox8" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox9"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox8" />
+
+                  <TextView
+                      android:id="@+id/tvStockedTowels"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Stocked-towels"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox9"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox9"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox9" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox10"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox9" />
+
+                  <TextView
+                      android:id="@+id/tvWipedStainlessSteel"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      android:text="Wiped Stainless Steel"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox10"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox10"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox10" />
+
+
+                  <CheckBox
+                      android:id="@+id/checkbox11"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox10" />
+
+                  <TextView
+                      android:id="@+id/tvCleanedBabyChangingTable"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Cleaned baby chan. table"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox11"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox11"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox11" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox12"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox11" />
+
+                  <TextView
+                      android:id="@+id/tvCleanedMirrors"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Cleaned mirror(s)"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox12"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox12"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox12" />
+
+
+                  <CheckBox
+                      android:id="@+id/checkbox13"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox12" />
+
+                  <TextView
+                      android:id="@+id/tvDeodorized"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Deodorized"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox13"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox13"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox13" />
+
+                  <CheckBox
+                      android:id="@+id/checkbox14"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox13" />
+
+                  <TextView
+                      android:id="@+id/tvPushedDownTrash"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Pushed down trash"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox14"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox14"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox14" />
+
+                  &lt;!&ndash; Dumped trash &ndash;&gt;
+                  <CheckBox
+                      android:id="@+id/checkbox15"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      app:layout_constraintStart_toStartOf="parent"
+                      app:layout_constraintTop_toBottomOf="@id/checkbox14" />
+
+                  <TextView
+                      android:id="@+id/tvDumpedTrash"
+                      style="@style/TextView.List.Label"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="Dumped trash"
+                      android:layout_marginStart="@dimen/margin_5x"
+                      app:layout_constraintBottom_toBottomOf="@+id/checkbox15"
+                      app:layout_constraintStart_toEndOf="@+id/checkbox15"
+                      app:layout_constraintTop_toTopOf="@+id/checkbox15" />
+
+          -->
+
+                <TextView
+                    android:id="@+id/tvNextRoom"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    android:text="Next restroom"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rvCheckBoxes" />
+
+                <EditText
+                    android:id="@+id/etNextRoom"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvNextRoom"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvInitial"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Initial"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etNextRoom" />
+
+                <EditText
+                    android:id="@+id/etInitial"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvInitial"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraintListSafety"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/listConstraint">
+
+                <TextView
+                    android:id="@+id/tvComments"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Comments/safety"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/etComments"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    android:padding="@dimen/padding_20x"
+                    app:layout_constraintTop_toBottomOf="@+id/tvComments"
+                    tools:layout_editor_absoluteX="10dp" />
+
+                <TextView
+                    android:id="@+id/tvMeasureTaken"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Measures Taken"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/etComments" />
+
+                <EditText
+                    android:id="@+id/etMeasureTaken"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:cursorVisible="true"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    android:padding="@dimen/padding_10x"
+                    app:layout_constraintTop_toBottomOf="@+id/tvMeasureTaken"
+                    tools:layout_editor_absoluteX="0dp" />
+
+                <TextView
+                    android:id="@+id/tvRestroomText"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/restroom"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etMeasureTaken" />
+
+                <EditText
+                    android:id="@+id/etRestroomEdit"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvRestroomText"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvDiscrepancies"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Discrepancies"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etRestroomEdit" />
+
+                <EditText
+                    android:id="@+id/etDiscrepancies"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/type_here"
+                    app:layout_constraintTop_toBottomOf="@+id/tvDiscrepancies"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/firstShift"
+                style="@style/TextView.Headline6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:padding="@dimen/padding_10x"
+                android:text="First Shift"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/constraintListSafety" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/firstShiftConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/firstShift">
+
+
+                <TextView
+                    android:id="@+id/tvEmployeeSignature"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Employee Signature"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/etEmployeeSignature"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    android:padding="@dimen/padding_20x"
+                    app:layout_constraintTop_toBottomOf="@+id/tvEmployeeSignature"
+                    tools:layout_editor_absoluteX="10dp" />
+
+                <TextView
+                    android:id="@+id/tvOn"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="On"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etEmployeeSignature" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone3"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvOn"
+                    app:layout_constraintTop_toBottomOf="@+id/etEmployeeSignature" />
+
+                <EditText
+                    android:id="@+id/etOn"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOn"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvBreak1"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etOn" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone4"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvBreak1"
+                    app:layout_constraintTop_toBottomOf="@+id/etOn" />
+
+                <EditText
+                    android:id="@+id/etBreak1"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvBreak1"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvLunch"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lunch"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etBreak1" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone5"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvLunch"
+                    app:layout_constraintTop_toBottomOf="@+id/etBreak1" />
+
+                <EditText
+                    android:id="@+id/etLunch"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvLunch"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvBreak2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etLunch" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone6"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvBreak2"
+                    app:layout_constraintTop_toBottomOf="@+id/etLunch" />
+
+                <EditText
+                    android:id="@+id/etBreak2"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvBreak2"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/tvOff"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Off"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etBreak2" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone7"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/tvOff"
+                    app:layout_constraintTop_toBottomOf="@+id/etBreak2" />
+
+                <EditText
+                    android:id="@+id/etOff"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvOff"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+
+                <TextView
+                    android:id="@+id/tvLeadSupervisor"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lead / Supervisor"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etOff" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/etLeadSupervisor"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/tvLeadSupervisor" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/SecondShift"
+                style="@style/TextView.Headline6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:padding="@dimen/padding_10x"
+                android:text="Second Shift"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/firstShiftConstraint" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/secondShiftConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/SecondShift">
+
+
+                <TextView
+                    android:id="@+id/SecondTvEmployeeSignature"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Employee Signature"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/SecondEtEmployeeSignature"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    android:padding="@dimen/padding_20x"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondTvEmployeeSignature"
+                    tools:layout_editor_absoluteX="10dp" />
+
+                <TextView
+                    android:id="@+id/SecondTvOn"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="On"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondEtEmployeeSignature" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone8"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/SecondTvOn"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondEtEmployeeSignature" />
+
+                <EditText
+                    android:id="@+id/SecondEtOn"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondTvOn"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/secondTvBreak"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondEtOn" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone9"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/secondTvBreak"
+                    app:layout_constraintTop_toBottomOf="@+id/SecondEtOn" />
+
+                <EditText
+                    android:id="@+id/secondEtBreak"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/secondTvBreak"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/secondTvLunch"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lunch"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtBreak" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone10"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/secondTvLunch"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtBreak" />
+
+                <EditText
+                    android:id="@+id/secondEtLunch"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/secondTvLunch"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/secondTvBreak2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtLunch" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone11"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/secondTvBreak2"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtLunch" />
+
+                <EditText
+                    android:id="@+id/secondEtBreak2"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/secondTvBreak2"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/secondTvOff"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Off"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtBreak2" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone12"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/secondTvOff"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtBreak2" />
+
+                <EditText
+                    android:id="@+id/secondEtOff"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/secondTvOff"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+
+                <TextView
+                    android:id="@+id/secondTvLeadSupervisor"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lead / Supervisor"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/secondEtOff" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/secondEtLeadSupervisor"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/secondTvLeadSupervisor"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/thirdShift"
+                style="@style/TextView.Headline6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:padding="@dimen/padding_10x"
+                android:text="Third Shift"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/secondShiftConstraint" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/thirdShiftConstraint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_10x"
+                android:background="@drawable/edit_text_selector"
+                android:padding="@dimen/padding_10x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/thirdShift">
+
+
+                <TextView
+                    android:id="@+id/thirdTvEmployeeSignature"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_8x"
+                    android:drawablePadding="@dimen/padding_5x"
+                    android:text="Employee Signature"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/thirdEtEmployeeSignature"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    android:padding="@dimen/padding_20x"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvEmployeeSignature"
+                    tools:layout_editor_absoluteX="10dp" />
+
+                <TextView
+                    android:id="@+id/thirdTvOn"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="On"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtEmployeeSignature" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone13"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/thirdTvOn"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtEmployeeSignature" />
+
+                <EditText
+                    android:id="@+id/thirdEtOn"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvOn"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/thirdTvBreak"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtOn" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone14"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/thirdTvBreak"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtOn" />
+
+                <EditText
+                    android:id="@+id/thirdEtBreak"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvBreak"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/thirdTvLunch"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lunch"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtBreak" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone15"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/thirdTvLunch"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtBreak" />
+
+                <EditText
+                    android:id="@+id/thirdEtLunch"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvLunch"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/thirdTvBreak2"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Break 2"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtLunch" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone16"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/thirdTvBreak2"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtLunch" />
+
+                <EditText
+                    android:id="@+id/thirdEtBreak2"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvBreak2"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+                <TextView
+                    android:id="@+id/thirdTvOff"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Off"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtBreak2" />
+
+                <TextView
+                    android:id="@+id/tvTimeZone17"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@+id/thirdTvOff"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtBreak2" />
+
+                <EditText
+                    android:id="@+id/thirdEtOff"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawableEnd="@drawable/baseline_watch_later_24"
+                    android:drawablePadding="@dimen/size_5"
+                    android:editable="false"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvOff"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+
+                <TextView
+                    android:id="@+id/thirdTvLeadSupervisor"
+                    style="@style/TextView.List.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Lead / Supervisor"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdEtOff" />
+
+                <com.pegdesk.android.ui.InstantAutoComplete
+                    android:id="@+id/thirdEtLeadSupervisor"
+                    style="@style/EditText.Filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_filter_item"
+                    android:layout_marginTop="@dimen/value_label"
+                    android:drawablePadding="@dimen/size_5"
+                    android:hint="@string/please_select"
+                    app:layout_constraintTop_toBottomOf="@+id/thirdTvLeadSupervisor"
+                    tools:ignore="DuplicateSpeakableTextCheck" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_20x"
+                android:weightSum="2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/thirdShiftConstraint">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/cancelButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/background_button_cancel"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/updateButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10x"
+                    android:layout_weight="1"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:text="@string/submit"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+                    app:layout_constraintWidth_percent="0.48" />
+
+            </LinearLayout>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

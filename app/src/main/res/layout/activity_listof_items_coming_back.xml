@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.inventoryflow.ListofItemsComingBackActivity">
+
+    <include
+        android:id="@+id/item_comingback_toolbar"
+        layout="@layout/toolbar_base"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/item_comingback_toolbar"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_16x">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+    <TextView
+        android:id="@+id/itemLabel"
+        style="@style/TextView.List.Label.SingleLine"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/item_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </TextView>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/itemTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:cursorVisible="true"
+        android:paddingStart="@dimen/margin_20x"
+        android:gravity="center_vertical"
+        android:drawableEnd="@drawable/down_arrow"
+        android:drawablePadding="@dimen/size_5"
+        app:layout_constraintTop_toBottomOf="@+id/itemLabel">
+
+    </com.pegdesk.android.ui.InstantAutoComplete>
+
+        <TextView
+            android:id="@+id/qtyLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/quantity"
+            app:layout_constraintTop_toBottomOf="@+id/itemTV">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/qtyTV"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:paddingStart="@dimen/margin_20x"
+            android:gravity="center_vertical"
+            android:background="@drawable/custom_rectangle_ash"
+            android:fontFamily="@font/roboto_regular"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/qtyLabel"
+            tools:text="2">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dashline1"
+            android:layout_width="1dp"
+            android:layout_height="@dimen/height_35x"
+            android:layout_marginEnd="@dimen/margin_5x"
+            android:background="@color/divider_color"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="@+id/qtyTV"
+            app:layout_constraintRight_toLeftOf="@+id/dashline2"
+            app:layout_constraintTop_toTopOf="@+id/qtyTV">
+
+        </View>
+
+        <View
+            android:id="@+id/dashline2"
+            android:layout_width="25dp"
+            android:layout_height="1dp"
+            android:layout_marginEnd="@dimen/margin_5x"
+            android:background="@color/divider_color"
+            android:orientation="vertical"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="@+id/qtyTV"
+            app:layout_constraintEnd_toEndOf="@+id/qtyTV"
+            app:layout_constraintLeft_toLeftOf="@+id/qtyTV"
+            app:layout_constraintRight_toRightOf="@+id/qtyTV"
+            app:layout_constraintTop_toTopOf="@+id/qtyTV">
+
+        </View>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/addImage"
+            android:layout_width="@dimen/size_15"
+            android:layout_height="@dimen/size_15"
+            android:layout_marginEnd="@dimen/margin_15x"
+            android:src="@drawable/add"
+            android:layout_marginBottom="@dimen/margin_2x"
+            app:layout_constraintBottom_toTopOf="@+id/dashline2"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        </androidx.appcompat.widget.AppCompatImageView>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/subImage"
+            android:layout_width="@dimen/size_15"
+            android:layout_height="@dimen/height_15x"
+            android:layout_marginTop="@dimen/margin_3x"
+            android:layout_marginEnd="@dimen/margin_15x"
+            android:src="@drawable/icon_sub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dashline2">
+
+        </androidx.appcompat.widget.AppCompatImageView>
+
+        <TextView
+            android:id="@+id/addmoreItemTxt"
+            style="@style/TextView.List.Primary.Roboto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/add_more"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/moreItemRV">
+
+        </TextView>
+
+
+        <TextView
+            android:id="@+id/removeTxt"
+            style="@style/TextView.List.Primary.Roboto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/remove_items"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/moreItemRV">
+
+        </TextView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/moreItemRV"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/qtyTV">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+        <TextView
+            android:id="@+id/addItemLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/add_item"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/margin_5x"
+            app:layout_constraintTop_toBottomOf="@+id/addmoreItemTxt">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/additionalItemLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:text="@string/item"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/addItemLabel">
+
+        </TextView>
+
+        <EditText
+            android:id="@+id/additionalItemTV"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:paddingStart="@dimen/margin_20x"
+            android:gravity="center_vertical"
+            android:drawablePadding="@dimen/size_5"
+            app:layout_constraintTop_toBottomOf="@+id/additionalItemLabel">
+
+        </EditText>
+
+        <TextView
+            android:id="@+id/additionalQtyLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/quantity"
+            app:layout_constraintTop_toBottomOf="@+id/additionalItemTV">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/additionalQtyV"
+            style="@style/EditText.Filter"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:background="@drawable/custom_rectangle_ash"
+            android:cursorVisible="false"
+            android:fontFamily="@font/roboto_regular"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/margin_20x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/additionalQtyLabel"
+            tools:text="2">
+
+        </TextView>
+
+        <View
+            android:id="@+id/dashline3"
+            android:layout_width="1dp"
+            android:layout_height="@dimen/height_35x"
+            android:layout_marginEnd="@dimen/margin_5x"
+            android:background="@color/divider_color"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="@+id/additionalQtyV"
+            app:layout_constraintRight_toLeftOf="@+id/dashline4"
+            app:layout_constraintTop_toTopOf="@+id/additionalQtyV">
+
+        </View>
+
+        <View
+            android:id="@+id/dashline4"
+            android:layout_width="25dp"
+            android:layout_height="1dp"
+            android:layout_marginEnd="@dimen/margin_5x"
+            android:background="@color/divider_color"
+            android:orientation="vertical"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="@+id/additionalQtyV"
+            app:layout_constraintEnd_toEndOf="@+id/additionalQtyV"
+            app:layout_constraintLeft_toLeftOf="@+id/additionalQtyV"
+            app:layout_constraintRight_toRightOf="@+id/additionalQtyV"
+            app:layout_constraintTop_toTopOf="@+id/additionalQtyV">
+
+        </View>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/addImg1"
+            android:layout_width="@dimen/size_15"
+            android:layout_height="@dimen/size_15"
+            android:layout_marginEnd="@dimen/margin_15x"
+            android:src="@drawable/add"
+            android:layout_marginBottom="@dimen/margin_2x"
+            app:layout_constraintBottom_toTopOf="@+id/dashline4"
+            app:layout_constraintEnd_toEndOf="parent">
+
+        </androidx.appcompat.widget.AppCompatImageView>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/subImg1"
+            android:layout_width="@dimen/size_15"
+            android:layout_height="@dimen/height_15x"
+            android:layout_marginTop="@dimen/margin_3x"
+            android:layout_marginEnd="@dimen/margin_15x"
+            android:src="@drawable/icon_sub"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/dashline4">
+
+        </androidx.appcompat.widget.AppCompatImageView>
+
+        <TextView
+            android:id="@+id/authorisedLabel"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/authorised"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/additionalQtyV">
+
+        </TextView>
+
+        <RadioGroup
+            android:id="@+id/authorisedRadioGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/authorisedLabel">
+
+
+            <RadioButton
+                android:theme="@style/RadioButtonStyle"
+                android:id="@+id/yesAuthorisedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/margin_4x"
+                android:text="@string/yes">
+
+            </RadioButton>
+
+            <RadioButton
+                android:theme="@style/RadioButtonStyle"
+                android:id="@+id/noAuthorisedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/margin_4x"
+                android:text="@string/no">
+
+            </RadioButton>
+        </RadioGroup>
+
+
+        <TextView
+            android:id="@+id/addMoreItemsTxt"
+            style="@style/TextView.List.Primary.Roboto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/add_more"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/moreItemAuthorisedRV">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/removeItemsTxt"
+            style="@style/TextView.List.Primary.Roboto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/label_value"
+            android:text="@string/remove_items"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/moreItemAuthorisedRV">
+
+        </TextView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/moreItemAuthorisedRV"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/authorisedRadioGroup">
+
+        </androidx.recyclerview.widget.RecyclerView>
+        
+        <Button
+            android:id="@+id/submitBut"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/addMoreItemsTxt"
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintWidth_percent="0.5"
+            app:layout_constraintRight_toRightOf="parent"
+            android:text="@string/submit"
+            android:textAllCaps="false">
+
+        </Button>
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+
+
+
+
+</RelativeLayout>

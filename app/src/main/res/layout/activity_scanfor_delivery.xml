@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.inventoryflow.ScanforDelivery">
+
+    <include
+        android:id="@+id/scan_delivery_toolbar"
+        layout="@layout/toolbar_base">
+    </include>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineBegin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/margin_20x"
+        app:layout_constraintTop_toBottomOf="@+id/scan_delivery_toolbar">
+
+    </androidx.constraintlayout.widget.Guideline>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineEnd"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/margin_20x"
+        app:layout_constraintTop_toBottomOf="@+id/scan_delivery_toolbar">
+
+    </androidx.constraintlayout.widget.Guideline>
+
+    <TextView
+        android:id="@+id/attachmentLabel"
+        style="@style/TextView.List.Value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:text="@string/upload_image"
+        app:layout_constraintTop_toBottomOf="@+id/scan_delivery_toolbar"
+        app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+        android:drawableEnd="@drawable/ic_attachments"
+        android:drawableTint="@color/primary"
+        android:drawablePadding="@dimen/margin_4x" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/imageConst"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_100x"
+        app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+        app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:background="@drawable/dash_line"
+        app:layout_constraintTop_toBottomOf="@+id/attachmentLabel">
+
+        <TextView
+            android:id="@+id/takephotoTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            android:fontFamily="@font/roboto_regular"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:text="@string/take_photo"
+            android:textColor="@color/ash"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+        </TextView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/attachmentsRV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+        app:layout_constraintTop_toBottomOf="@+id/attachmentLabel"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintHeight_percent=".13"/>
+    
+    <TextView
+        style="@style/TextView.List.Single"
+        android:id="@+id/additionalPackageTv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+        app:layout_constraintEnd_toEndOf="@+id/guidelineEnd"
+        android:text="@string/any_additional_package"
+        app:layout_constraintTop_toBottomOf="@+id/imageConst">
+
+    </TextView>
+
+    <Button
+        style="@style/Button.Primary"
+        android:id="@+id/yesButton"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/size_30"
+        app:layout_constraintTop_toBottomOf="@+id/additionalPackageTv"
+        app:layout_constraintStart_toStartOf="@+id/guidelineBegin"
+        android:text="@string/yes"
+        android:layout_marginTop="@dimen/margin_4x"
+        android:textAllCaps="false">
+
+    </Button>
+
+    <Button
+        style="@style/Button.Black"
+        android:id="@+id/noButton"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/size_30"
+        app:layout_constraintTop_toBottomOf="@+id/additionalPackageTv"
+        app:layout_constraintLeft_toRightOf="@+id/yesButton"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:text="@string/no"
+        android:layout_marginTop="@dimen/margin_4x"
+        android:textAllCaps="false">
+
+    </Button>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

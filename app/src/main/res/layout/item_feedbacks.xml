@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
+
+    android:padding="@dimen/padding_8x">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:id="@+id/headerTV"
+        android:layout_height="wrap_content"
+        android:background="@drawable/primary_box_min_curve"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/naLayout"
+        app:layout_constraintTop_toTopOf="@id/naLayout"
+        android:padding="@dimen/padding_8x"
+        android:layout_marginHorizontal="@dimen/margin_8x"
+        android:text="Customer Feedback"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="@id/naLayout"
+        style="@style/TextView.Section.Header"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_8x"
+        android:background="@drawable/background_rectangular"
+        android:padding="@dimen/padding_12x">
+
+        <TextView
+            android:id="@+id/questionTv"
+            style="@style/QuestionBlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scale"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtZero"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="0"
+            app:layout_constraintEnd_toStartOf="@+id/txtOne"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/questionTv"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtOne"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="1"
+            app:layout_constraintEnd_toStartOf="@+id/txtTwo"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtZero"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtTwo"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="2"
+            app:layout_constraintEnd_toStartOf="@+id/txtThree"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtOne"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+
+        <TextView
+            android:id="@+id/txtThree"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="3"
+            app:layout_constraintEnd_toStartOf="@+id/txtFour"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtTwo"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+
+        <TextView
+            android:id="@+id/txtFour"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="4"
+            app:layout_constraintEnd_toStartOf="@+id/txtFive"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtThree"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+
+        <TextView
+            android:id="@+id/txtFive"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="5"
+            app:layout_constraintEnd_toStartOf="@+id/txtSix"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtFour"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtSix"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="6"
+            app:layout_constraintEnd_toStartOf="@+id/txtSeven"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtFive"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtSeven"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="7"
+            app:layout_constraintEnd_toStartOf="@+id/txtEight"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtSix"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtEight"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="8"
+            app:layout_constraintEnd_toStartOf="@+id/txtNine"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtSeven"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtNine"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="9"
+            app:layout_constraintEnd_toStartOf="@+id/txtTen"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtEight"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/txtTen"
+            style="@style/Text.Number"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_25"
+            android:background="@drawable/number_background"
+            android:gravity="center_vertical|center_horizontal"
+            android:text="10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/txtNine"
+            app:layout_constraintTop_toTopOf="@+id/txtZero"
+            app:layout_constraintWidth_percent="0.06">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/scorequestionTv"
+            style="@style/QuestionBlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/reason_score"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtOne" />
+
+        <TextView
+            android:id="@+id/scoreAnswerTv"
+            style="@style/BlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_5x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scorequestionTv"
+            android:textSize="@dimen/size_14"
+            tools:text="Valves"
+            />
+
+
+        <TextView
+            android:id="@+id/improvequestionTv"
+            style="@style/QuestionBlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/improve"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/scoreAnswerTv" />
+
+        <TextView
+            android:id="@+id/improveAnswerTv"
+            style="@style/BlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/size_14"
+            app:layout_constraintTop_toBottomOf="@+id/improvequestionTv"
+            tools:text="Valves"/>
+
+        <TextView
+            android:id="@+id/additionalquestionTv"
+            style="@style/QuestionBlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="@string/additional_feedback"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/improveAnswerTv" />
+
+        <TextView
+            android:id="@+id/additionalAnswerTv"
+            style="@style/BlackText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_5x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/additionalquestionTv"
+            tools:text="Valves"
+            android:textSize="@dimen/size_14"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+</LinearLayout>

@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <TextView
+        android:id="@+id/txtScale"
+        style="@style/QuestionBlackText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="5sp"
+        android:text="Please update the Ticket Status and add your feedback"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/txtDateCreated"
+        style="@style/TextView.List.Label"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Assigned Tickets :"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtScale"/>
+
+    <TextView
+        android:id="@+id/textView1"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Assigned Tickets :"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/ticket_id"
+        app:layout_constraintTop_toBottomOf="@+id/txtDateCreated"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"/>
+
+    <TextView
+        android:id="@+id/ticket_id"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="001"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        android:visibility="gone"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintEnd_toStartOf="@id/status_one"
+        app:layout_constraintBottom_toBottomOf="@+id/textView1"
+        app:layout_constraintTop_toTopOf="@id/textView1" />
+
+    <TextView
+        android:id="@+id/no_ticketss"
+        style="@style/QuestionBlackText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No Tickets"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        android:visibility="gone"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintEnd_toStartOf="@id/status_one"
+        app:layout_constraintBottom_toBottomOf="@+id/textView1"
+        app:layout_constraintTop_toTopOf="@id/textView1" />
+
+    <TextView
+        android:id="@+id/no_tickets"
+        android:layout_width="0dp"
+        android:fontFamily="@font/optimabold"
+        android:textColor="@color/blue"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/size_20"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:text="No Tickets"
+        android:gravity="center"
+        android:textSize="@dimen/size_20"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/status_ten"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_one"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintStart_toEndOf="@id/ticket_id"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/textView1"
+        app:layout_constraintTop_toTopOf="@id/textView1"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/txtDate"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:hint="Please Select"
+        android:padding="@dimen/padding_10x"
+        android:visibility="gone"
+        android:drawableEnd="@drawable/ic_down_aero"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/txtDateCreated"
+        app:layout_constraintTop_toTopOf="@id/txtDateCreated" />
+
+    <TextView
+        android:id="@+id/ticket_id_one"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="002"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id"
+        app:layout_constraintTop_toBottomOf="@+id/status_one"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_two"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_one"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_one"/>
+
+    <TextView
+        android:id="@+id/ticket_id_two"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="003"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_two"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_three"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_two"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_two"/>
+
+    <TextView
+        android:id="@+id/ticket_id_three"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="004"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_three"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_four"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_three"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_three"/>
+
+    <TextView
+        android:id="@+id/ticket_id_four"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="005"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_four"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_five"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_four"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_four"/>
+
+    <TextView
+        android:id="@+id/ticket_id_five"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="006"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_five"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_six"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_five"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_five"/>
+
+    <TextView
+        android:id="@+id/ticket_id_six"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="007"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_six"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_seven"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_six"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_six"/>
+
+    <TextView
+        android:id="@+id/ticket_id_seven"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="008"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_seven"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_eight"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_seven"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_seven"/>
+
+    <TextView
+        android:id="@+id/ticket_id_eight"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="009"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_eight"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_nine"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_eight"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_eight"/>
+
+    <TextView
+        android:id="@+id/ticket_id_nine"
+        style="@style/QuestionBlackTextNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="010"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_marginEnd="8dp"
+        android:padding="@dimen/size_5"
+        app:layout_constraintStart_toEndOf="@id/textView1"
+        app:layout_constraintStart_toStartOf="@id/ticket_id_one"
+        app:layout_constraintTop_toBottomOf="@+id/status_nine"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/status_ten"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/size_5"
+        android:layout_height="wrap_content"
+        android:hint="Open"
+        android:visibility="gone"
+        android:layout_marginEnd="8dp"
+        android:drawableEnd="@drawable/ic_down_aero"
+        app:layout_constraintBottom_toBottomOf="@+id/ticket_id_nine"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/status_one"
+        app:layout_constraintTop_toTopOf="@id/ticket_id_nine"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/txtDate1"
+        style="@style/EditText.Filter"
+        android:padding="@dimen/padding_10x"
+        android:drawableEnd="@drawable/ic_down_aero"
+        android:layout_width="0dp"
+        android:visibility="gone"
+        android:hint="Please Select"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/status_one" />
+
+    <AutoCompleteTextView
+        android:id="@+id/txtDate2"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/padding_10x"
+        android:drawableEnd="@drawable/ic_down_aero"
+        android:hint="Please Select"
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtDate1" />
+
+
+    <TextView
+        android:id="@+id/txtJob"
+        style="@style/TextView.List.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add Feedback :"
+        android:layout_marginTop="@dimen/margin_20x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/no_tickets"/>
+
+    <AutoCompleteTextView
+        android:id="@+id/feedback"
+        style="@style/EditText.Filter"
+        android:layout_width="0dp"
+        android:padding="@dimen/padding_10x"
+        android:hint="Enter feedback"
+        android:layout_marginEnd="8dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toEndOf="@id/labelBarrier"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/txtJob"
+        app:layout_constraintTop_toTopOf="@id/txtJob" />
+
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/labelBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="right"
+        android:layout_margin="@dimen/margin_4x"
+        app:constraint_referenced_ids="leaveId, textView1, txtDateCreated,txtPriority,txtStatus,txtId,daysOpen,txtJob,txtDueDate,txtcreatedBy,txtDesc,reminderDate,reminderNotes,txtcancelledBy"
+        tools:layout_editor_absoluteX="372dp"
+        tools:layout_editor_absoluteY="10dp"
+        tools:ignore="NotSibling" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

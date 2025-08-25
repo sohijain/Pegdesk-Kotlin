@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/thanksCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:background="@color/white"
+        android:layout_margin="@dimen/height_10x"
+        android:padding="@dimen/padding_3x"
+        app:cardCornerRadius="@dimen/margin_10x"
+        app:cardElevation="@dimen/margin_6x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/size_20">
+
+            <TextView
+                android:id="@+id/txtThanks"
+                style="@style/QuestionBlackText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_15x"
+                android:text="Ticket Preview"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtimporant"
+                style="@style/BlackText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_20"
+                android:gravity="center_vertical|center_horizontal"
+                android:padding="@dimen/padding_3x"
+                android:layout_marginEnd="@dimen/margin_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="@string/important"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtThanks">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txtSummary"
+                style="@style/BlackText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_5"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:gravity="center_vertical|center_horizontal"
+                android:padding="@dimen/padding_3x"
+                android:text="@string/summary_inspection"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtimporant">
+
+            </TextView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

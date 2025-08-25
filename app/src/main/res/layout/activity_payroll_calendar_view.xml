@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <include
+        android:id="@+id/calendar_toolbar"
+        layout="@layout/calendar_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </include>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/shiftGuideLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5">
+
+    </androidx.constraintlayout.widget.Guideline>
+
+    <com.pegdesk.android.ui.InstantAutoComplete
+        android:id="@+id/addAvailabilityTV"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:cursorVisible="true"
+        android:drawableEnd="@drawable/down_arrow"
+        android:drawablePadding="@dimen/size_5"
+        android:hint="@string/availability"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/calendar_toolbar"
+        tools:layout_editor_absoluteX="0dp">
+
+    </com.pegdesk.android.ui.InstantAutoComplete>
+
+
+    <TextView
+        android:id="@+id/toDateTV"
+        style="@style/TextView.Singleline.Box"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle"
+        android:drawablePadding="@dimen/size_5"
+        android:gravity="center_vertical"
+        android:hint="@string/to_date_hint"
+        android:visibility="gone"
+        app:drawableEndCompat="@drawable/calendar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/shiftGuideLine"
+        app:layout_constraintTop_toBottomOf="@+id/addAvailabilityTV"
+        app:layout_constraintWidth_percent="0.45">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/fromDateTV"
+        style="@style/TextView.Singleline.Box"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/height_filter_item"
+        android:layout_marginTop="@dimen/value_label"
+        android:background="@drawable/custom_rectangle"
+        android:drawablePadding="@dimen/size_5"
+        android:gravity="center_vertical"
+        android:hint="@string/to_date_hint"
+        android:visibility="gone"
+        app:drawableEndCompat="@drawable/calendar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/addAvailabilityTV"
+        app:layout_constraintWidth_percent="0.45">
+
+    </TextView>
+
+    <TextView
+        android:id="@+id/tv_date_month"
+        style="@style/TextAppearance.MaterialComponents.Subtitle2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="March"
+        android:textColor="@color/black"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/fromDateTV" />
+
+    <TextView
+        android:id="@+id/selectedDateTv"
+        style="@style/TextView.Body1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/roboto_medium"
+        android:gravity="center_horizontal"
+        android:text="@string/selected_dummy_date"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/fromDateTV" />
+
+    <com.kizitonwose.calendar.view.WeekCalendarView
+        android:id="@+id/calendarView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:cv_dayViewResource="@layout/calendar_day_layout"
+        app:layout_constraintTop_toBottomOf="@id/selectedDateTv">
+
+    </com.kizitonwose.calendar.view.WeekCalendarView>
+
+
+        <com.alamkanak.weekview.WeekView
+        android:id="@+id/weekView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:contentDescription="WeekView"
+        app:columnGap="10dp"
+        app:dayBackgroundColor="@color/white"
+        app:defaultEventColor="@color/white"
+        app:eventTextColor="@color/white"
+        app:fontFamily="@font/scanscherif"
+        app:headerPadding="14dp"
+        app:hourHeight="80dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/calendarView"
+        app:numberOfVisibleDays="1"
+        app:textStyle="bold"
+        app:timeColumnBackgroundColor="@color/white"
+        app:timeColumnPadding="8dp"
+        app:timeColumnTextColor="@color/blue"
+        app:timeColumnTextSize="12sp"
+        app:todayBackgroundColor="@color/blue" />
+</androidx.constraintlayout.widget.ConstraintLayout>

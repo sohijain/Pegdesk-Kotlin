@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="@dimen/margin_5x">
+
+    <TextView
+        android:id="@+id/txtPerformInspection"
+        style="@style/TextView.Header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_5x"
+        android:text="@string/perform_inspection"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    </TextView>
+
+    <ImageView
+        android:id="@+id/imgClose"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/close_black"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:padding="@dimen/margin_5x"
+        app:tint="@color/black">
+
+    </ImageView>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/performInspecRv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/txtPerformInspection"
+        tools:listitem="@layout/item_latest_perform_inspection">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+    <Button
+        android:id="@+id/performInspectionButton"
+        style="@style/Button.Primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/perform_inspection"
+        android:layout_margin="@dimen/margin_4x"
+        android:fontFamily="@font/optimabold"
+        app:layout_constraintTop_toBottomOf="@+id/performInspecRv"
+        app:layout_constraintEnd_toStartOf="@+id/cancelButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent">
+
+    </Button>
+
+    <Button
+        android:id="@+id/cancelButton"
+        style="@style/Button.Black"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_4x"
+        android:text="@string/cancel"
+        android:fontFamily="@font/optimabold"
+        app:layout_constraintTop_toBottomOf="@+id/performInspecRv"
+        app:layout_constraintEnd_toStartOf="@+id/goBackButton"
+        app:layout_constraintStart_toEndOf="@+id/performInspectionButton">
+
+    </Button>
+
+    <Button
+        android:id="@+id/goBackButton"
+        style="@style/Button.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/margin_2x"
+        android:text="@string/bac"
+        android:fontFamily="@font/optimabold"
+        app:layout_constraintTop_toBottomOf="@+id/performInspecRv"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/cancelButton" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

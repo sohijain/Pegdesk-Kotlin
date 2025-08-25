@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="@dimen/padding_10x">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    <include
+        android:id="@+id/clockin_toolbar"
+        layout="@layout/toolbar_clockin_base"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/height_10x"
+        android:layout_height="wrap_content">
+
+    </include>
+
+        <TextView
+            android:id="@+id/clockin_title"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_20x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/clock_in_out"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clockin_toolbar"
+            android:visibility="visible"/>
+
+        <TextView
+            android:id="@+id/user_name"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optimabold"
+            android:text="Hi Harry!"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clockin_title" />
+
+        <TextView
+            android:id="@+id/clocked_in_time"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:visibility="gone"
+            android:fontFamily="@font/optima"
+            android:text="@string/clock_in_des"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/user_name" />
+
+        <TextView
+            android:id="@+id/clocked_in_date_time"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:text="8 AM PST on OCT 22, 2024"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clocked_in_time"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/clocked_in_job_time"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:text="You are currently clocked in to"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clocked_in_date_time"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/clock_in"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/height_20x"
+            android:layout_height="@dimen/margin_65x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="@string/clock_in"
+            android:enabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clocked_in_job_time"
+            android:visibility="visible"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/tvJobValue"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/size_20"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_rectangle_ash"
+            android:drawableEnd="@drawable/ic_down_aero"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/select_jobs"
+            android:visibility="visible"
+            android:focusableInTouchMode="false"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in" />
+
+        <Button
+            android:id="@+id/submit"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/margin_16x"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="@string/submit"
+            android:enabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvJobValue"
+            android:visibility="visible"/>
+
+        <TextView
+            android:id="@+id/clock_in_timer"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/height_30x"
+            android:layout_height="@dimen/margin_65x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="00:00:00"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:enabled="true"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/clock_in_timer_new"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/height_30x"
+            android:layout_height="@dimen/margin_65x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="00:00:00"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:enabled="true"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in_timer"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/clock_in_timer_news"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/height_30x"
+            android:layout_height="@dimen/margin_65x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:enabled="true"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in"
+            android:visibility="gone"/>
+
+        <Chronometer
+            android:id="@+id/chronometer"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/height_30x"
+            android:layout_height="@dimen/margin_65x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="00:00:00"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:enabled="true"
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/today_shift"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/margin_14x"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/height_90x"
+            android:layout_marginEnd="@dimen/height_90x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="@string/today_shift"
+            android:maxLines="1"
+            android:enabled="true"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_in_timer_new" />
+
+        <Button
+            android:id="@+id/today_ticket"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/margin_14x"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/height_90x"
+            android:layout_marginEnd="@dimen/height_90x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="@string/today_ticket"
+            android:enabled="true"
+            android:maxLines="1"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/today_shift" />
+
+        <include
+            android:id="@+id/job_status"
+            android:layout_width="match_parent"
+            android:textAllCaps="false"
+            android:layout_height="wrap_content"
+            layout="@layout/job_clock_in_status"
+            android:layout_marginTop="@dimen/height_20x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/today_ticket"
+            android:visibility="gone"/>
+
+<!--        <ImageButton-->
+<!--            android:id="@+id/meal_break"-->
+<!--            android:layout_width="65dp"-->
+<!--            android:layout_height="65dp"-->
+<!--            android:background="@drawable/roundedbutton"-->
+<!--            android:foreground="?attr/selectableItemBackground"-->
+<!--            android:padding="16dp"-->
+<!--            android:scaleType="fitCenter"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:src="@drawable/spoon1"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/job_status"-->
+<!--            android:visibility="gone"/>-->
+
+        <Button
+            android:id="@+id/meal_break"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="Meal Break 1"
+            android:textSize="@dimen/margin_16x"
+            android:textAllCaps="false"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/spoon1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/job_status"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/meal_breaks"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="End Meal Break 1"
+            android:textSize="@dimen/margin_16x"
+            android:textAllCaps="false"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/spoon2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/job_status"
+            android:visibility="gone"/>
+
+<!--        <ImageButton-->
+<!--            android:id="@+id/meal_breaks"-->
+<!--            android:layout_width="65dp"-->
+<!--            android:layout_height="65dp"-->
+<!--            android:background="@drawable/meal_roundedbutton"-->
+<!--            android:foreground="?attr/selectableItemBackground"-->
+<!--            android:padding="16dp"-->
+<!--            android:scaleType="fitCenter"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:src="@drawable/spoon2"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/job_status"-->
+<!--            android:visibility="gone"/>-->
+
+        <TextView
+            android:id="@+id/meal_break_title"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:text="1 meal break"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break" />
+
+        <TextView
+            android:id="@+id/meal_break_time"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:text="12:00 AM - 12:30 PM (PST)"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break_title" />
+
+<!--        <ImageButton-->
+<!--            android:id="@+id/meal_break2"-->
+<!--            android:layout_width="65dp"-->
+<!--            android:layout_height="65dp"-->
+<!--            android:background="@drawable/roundedbutton"-->
+<!--            android:foreground="?attr/selectableItemBackground"-->
+<!--            android:padding="16dp"-->
+<!--            android:scaleType="fitCenter"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:src="@drawable/spoon1"-->
+<!--            android:visibility="gone"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/meal_break_time" />-->
+
+        <Button
+            android:id="@+id/meal_break2"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="Meal Break 2"
+            android:textSize="@dimen/margin_16x"
+            android:textAllCaps="false"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/spoon1"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break_time" />
+
+        <Button
+            android:id="@+id/meal_breaks2"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="End Meal Break 2"
+            android:textSize="@dimen/margin_16x"
+            android:textAllCaps="false"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/spoon2"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break_time" />
+
+
+        <!--        <ImageButton-->
+<!--            android:id="@+id/meal_breaks2"-->
+<!--            android:layout_width="65dp"-->
+<!--            android:layout_height="65dp"-->
+<!--            android:background="@drawable/meal_roundedbutton"-->
+<!--            android:foreground="?attr/selectableItemBackground"-->
+<!--            android:padding="16dp"-->
+<!--            android:scaleType="fitCenter"-->
+<!--            android:layout_gravity="center"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:src="@drawable/spoon2"-->
+<!--            android:visibility="gone"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/meal_break_time" />-->
+
+        <TextView
+            android:id="@+id/meal_break_title2"
+            style="@style/TextView.List.Label.SingleLine"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:text="2 meal break"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break2" />
+
+        <TextView
+            android:id="@+id/meal_break_time2"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:visibility="gone"
+            android:fontFamily="@font/optima"
+            android:text="05:00 AM - 05:30 PM (PST)"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break_title2" />
+
+
+        <Button
+            android:id="@+id/next_job_title"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/margin_16x"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="Move to Next Job"
+            android:enabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/meal_break_time2"
+            android:visibility="gone"/>
+
+        <AutoCompleteTextView
+            android:id="@+id/tvJobValue1"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/size_20"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_rectangle_ash"
+            android:drawableEnd="@drawable/ic_down_aero"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/select_jobs"
+            android:focusableInTouchMode="false"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/next_job_title" />
+
+
+        <Button
+            android:id="@+id/submit_2"
+            android:layout_width="0dp"
+            android:textAllCaps="false"
+            android:textSize="@dimen/margin_16x"
+            android:layout_height="@dimen/size_50"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:layout_marginTop="@dimen/height_20x"
+            android:text="@string/submit"
+            android:enabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvJobValue1"
+            android:visibility="gone"/>
+
+
+        <ImageButton
+            android:id="@+id/clock_out"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
+            android:background="@drawable/clock_out_button"
+            android:foreground="?attr/selectableItemBackground"
+            android:padding="16dp"
+            android:visibility="gone"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/baseline_stop_24"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/submit_2" />
+
+        <Button
+            android:id="@+id/log_outs"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_60x"
+            android:layout_marginStart="@dimen/margin_80x"
+            android:layout_marginEnd="@dimen/margin_80x"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="Sign Out"
+            android:textSize="@dimen/margin_16x"
+            android:textAllCaps="false"
+            android:scaleType="fitCenter"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:src="@drawable/spoon2"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_out_title" />
+
+
+        <TextView
+            android:id="@+id/clock_out_title"
+            android:layout_width="0dp"
+            android:layout_marginTop="@dimen/height_10x"
+            android:textAlignment="center"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:fontFamily="@font/optima"
+            android:visibility="gone"
+            android:text="Proceed to Clock-Out"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clock_out" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

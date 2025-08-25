@@ -1,0 +1,1230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".repository.com.pegdesk.android.views.formsFlow.TeamChecklistActivity">
+
+  <androidx.core.widget.NestedScrollView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+      <include
+          android:id="@+id/toolbar"
+          layout="@layout/toolbar_base"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+
+      </include>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/constraintHeader"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+        <TextView
+            android:id="@+id/tvJob"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/job"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/etJobEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_filter_item"
+            android:layout_marginTop="@dimen/value_label"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/job"
+            app:layout_constraintTop_toBottomOf="@+id/tvJob"
+            tools:ignore="DuplicateSpeakableTextCheck"
+            android:editable="false" />
+
+        <TextView
+            android:id="@+id/tvLocation"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:drawablePadding="@dimen/padding_5x"
+            android:text="@string/location"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etJobEdit" />
+
+        <EditText
+            android:id="@+id/etLocationEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/location"
+            android:padding="@dimen/padding_10x"
+            app:layout_constraintTop_toBottomOf="@+id/tvLocation"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <TextView
+            android:id="@+id/tvDate"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:drawablePadding="@dimen/padding_5x"
+            android:text="@string/date"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etLocationEdit" />
+
+        <TextView
+            android:id="@+id/tvTimeZones"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:drawablePadding="@dimen/padding_5x"
+            app:layout_constraintStart_toEndOf="@+id/tvDate"
+            app:layout_constraintTop_toBottomOf="@id/etLocationEdit" />
+
+        <EditText
+            android:id="@+id/etDateEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:inputType="date"
+            android:drawableEnd="@drawable/ic_calendar_forms"
+            android:drawablePadding="@dimen/size_5"
+            android:editable="false"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:padding="@dimen/padding_10x"
+            app:layout_constraintTop_toBottomOf="@+id/tvDate"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <TextView
+            android:id="@+id/tvSpecialist"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="@string/specialist"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etDateEdit" />
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/etSpecialistEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawableEnd="@drawable/down_arrow"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/please_select"
+            android:padding="@dimen/padding_10x"
+            app:layout_constraintTop_toBottomOf="@+id/tvSpecialist"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <TextView
+            android:id="@+id/tvEmployee"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="@string/employee"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etSpecialistEdit" />
+
+<!--        <com.pegdesk.android.ui.InstantAutoComplete-->
+<!--            android:id="@+id/etEmployeeEdit"-->
+<!--            style="@style/EditText.Filter"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="@dimen/value_label"-->
+<!--            android:cursorVisible="true"-->
+<!--            android:drawableEnd="@drawable/down_arrow"-->
+<!--            android:drawablePadding="@dimen/size_5"-->
+<!--            android:hint="@string/please_select"-->
+<!--            android:padding="@dimen/padding_10x"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/tvEmployee"-->
+<!--            tools:layout_editor_absoluteX="0dp"-->
+<!--            android:editable="false"-->
+<!--            />-->
+
+        <com.pegdesk.android.ui.InstantAutoComplete
+            android:id="@+id/etEmployeeEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/please_select"
+            android:padding="@dimen/padding_10x"
+            app:layout_constraintTop_toBottomOf="@+id/tvEmployee"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <TextView
+            android:id="@+id/tvConductedBy"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="@string/conductedBy"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etEmployeeEdit" />
+
+        <TextView
+            android:id="@+id/etConductedByEdit"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:hint="@string/please_select"
+            android:padding="@dimen/padding_10x"
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:editable="false"
+            app:layout_constraintTop_toBottomOf="@+id/tvConductedBy"
+            tools:layout_editor_absoluteX="0dp" />
+
+        <TextView
+            android:id="@+id/tvComments"
+            style="@style/TextView.List.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_8x"
+            android:text="@string/comments_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/etConductedByEdit" />
+
+        <EditText
+            android:id="@+id/etComments"
+            style="@style/EditText.Filter"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_100x"
+            android:layout_marginTop="@dimen/value_label"
+            android:cursorVisible="true"
+            android:drawablePadding="@dimen/size_5"
+            android:gravity="top|start"
+            android:hint="@string/type_here"
+            android:inputType="textMultiLine"
+            android:lines="20"
+            android:minLines="5"
+            android:overScrollMode="always"
+            android:padding="@dimen/padding_10x"
+            android:scrollbarStyle="insideInset"
+            android:scrollbars="vertical"
+            app:layout_constraintTop_toBottomOf="@+id/tvComments"
+            tools:layout_editor_absoluteX="0dp" />
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/editRecyclerviewLists"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+          android:padding="@dimen/padding_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/constraintHeader" />
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clCollection"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/editRecyclerviewLists">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constraintMain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvCollection"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/collection"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvCollectionSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvCollectionTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvCollectionTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 10"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCollectionCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/constraintMain" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clVacuum"
+          android:layout_width="match_parent"
+          android:layout_margin="@dimen/margin_10x"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clCollection">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clCollectionInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvVacuum"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/vacuum"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvVacuumSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvVacuumTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvVacuumTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 10"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvVacuumCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clCollectionInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clRestroom"
+          android:layout_margin="@dimen/margin_10x"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clVacuum">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clRestroomInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvRestroom"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/restroom"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvRestroomSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvRestroomTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvRestroomTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text=""
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRestroomCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clRestroomInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clUtility"
+          android:layout_margin="@dimen/margin_10x"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clRestroom">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clUtilityInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvUtility"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/utility"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvUtilitySelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvUtilityTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvUtilityTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 10"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvUtilityCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clUtilityInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clDailyKitting"
+          android:layout_margin="@dimen/margin_10x"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clUtility">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clDailyKittingInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvDailyKitting"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/daily_kitting"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvDailyKittingSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvDailyKittingTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvDailyKittingTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 10"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDailyKittingCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clDailyKittingInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clAccessories"
+          android:layout_width="match_parent"
+          android:layout_margin="@dimen/margin_10x"
+          android:visibility="gone"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clDailyKitting">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clAccessoriesInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvAccessories"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/accessories"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvAccessoriesSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvAccessoriesTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvAccessoriesTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 4"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAccessoriesCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clAccessoriesInner"
+            app:spanCount="2" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clBeyondCompliance"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:visibility="gone"
+          android:layout_marginTop="@dimen/margin_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clAccessories">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clBeyondComplianceInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvBeyondCompliance"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/beyond_compliance"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvBeyondComplianceSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvBeyondComplianceTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvBeyondComplianceTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 5"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBeyondComplianceCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clBeyondComplianceInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clControlItems"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:visibility="gone"
+          android:layout_marginTop="@dimen/margin_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clBeyondCompliance">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clControlItemsInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvControlItems"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/control_items"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvControlItemsSelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvControlItemsTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvControlItemsTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 4"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvControlItemsCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clControlItemsInner"
+            app:spanCount="2" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/clPantry"
+          android:layout_margin="@dimen/margin_10x"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:visibility="gone"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/clControlItems">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clPantryInner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/custom_murron_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+          <TextView
+              android:id="@+id/tvPantry"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:padding="@dimen/padding_10x"
+              android:text="@string/pantry"
+              android:textColor="@color/white"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvPantrySelectedItem1"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:background="@drawable/background_square_white"
+              android:padding="@dimen/padding_5x"
+              android:text="0"
+              android:textColor="@color/primary"
+              app:layout_constraintEnd_toStartOf="@+id/tvPantryTotalItem"
+              app:layout_constraintTop_toTopOf="parent" />
+
+          <TextView
+              android:id="@+id/tvPantryTotalItem"
+              style="@style/TextView.List.Label"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="@dimen/margin_5x"
+              android:padding="@dimen/padding_5x"
+              android:text="of 4"
+              android:textColor="@color/white"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPantryCheckboxList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_4x"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@+id/clPantryInner" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/tvGoals"
+        style="@style/TextView.List.Label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/margin_8x"
+        android:layout_marginEnd="@dimen/margin_10x"
+        android:background="@drawable/custom_murron_button"
+        android:padding="@dimen/padding_10x"
+        android:text="@string/goals"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clPantry" />
+
+    <EditText
+        android:id="@+id/etGoals"
+        style="@style/EditText.Filter"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height_100x"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/value_label"
+        android:layout_marginEnd="@dimen/margin_10x"
+        android:cursorVisible="true"
+        android:drawablePadding="@dimen/size_5"
+        android:gravity="top|start"
+        android:hint="@string/type_here"
+        android:inputType="textMultiLine"
+        android:lines="20"
+        android:minLines="5"
+        android:overScrollMode="always"
+        android:padding="@dimen/padding_10x"
+        android:scrollbarStyle="insideInset"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@+id/tvGoals"
+        tools:layout_editor_absoluteX="0dp" />
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/score"
+          android:visibility="gone"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/etGoals">
+
+        <TextView
+            android:id="@+id/tvScore"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_120x"
+            android:gravity="center"
+            android:text="@string/scoreOf"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/mainScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.39"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.39" />
+
+        <TextView
+            android:id="@+id/totalScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.72"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <TextView
+            android:id="@+id/overallPercentage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.54"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.57" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/score2"
+          android:visibility="gone"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/score">
+
+        <TextView
+            android:id="@+id/tvScore1"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_120x"
+            android:gravity="center"
+            android:text="@string/scoreOf"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/mainScore1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.39"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.39" />
+
+        <TextView
+            android:id="@+id/totalScore1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.72"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <TextView
+            android:id="@+id/overallPercentage1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.54"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.57" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/score3"
+          android:visibility="gone"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/score2">
+
+        <TextView
+            android:id="@+id/tvScore2"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_120x"
+            android:gravity="center"
+            android:text="@string/scoreOf"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/mainScore2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.39"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.39" />
+
+        <TextView
+            android:id="@+id/totalScore2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.72"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <TextView
+            android:id="@+id/overallPercentage2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.54"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.57" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/score4"
+          android:visibility="gone"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/score3">
+
+        <TextView
+            android:id="@+id/tvScore3"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_120x"
+            android:gravity="center"
+            android:text="@string/scoreOf"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/mainScore3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.39"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.39" />
+
+        <TextView
+            android:id="@+id/totalScore3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.72"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <TextView
+            android:id="@+id/overallPercentage3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.54"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.57" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/score5"
+          android:visibility="gone"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/edit_text_selector"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/score4">
+
+        <TextView
+            android:id="@+id/tvScore4"
+            style="@style/TextView.List.Label"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_120x"
+            android:gravity="center"
+            android:text="@string/scoreOf"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/mainScore4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore4"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.39"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.39" />
+
+        <TextView
+            android:id="@+id/totalScore4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="10"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore4"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.72"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <TextView
+            android:id="@+id/overallPercentage4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@+id/tvScore4"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.54"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.57" />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:padding="@dimen/padding_20x"
+          android:weightSum="2"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/score4">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/cancelButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10x"
+            android:layout_weight="1"
+            android:background="@drawable/background_button_cancel"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/cancel"
+            android:textColor="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/updateButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10x"
+            android:layout_weight="1"
+            android:background="@drawable/custom_murron_button"
+            android:fontFamily="@font/optimabold"
+            android:text="@string/update"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+            app:layout_constraintWidth_percent="0.48"
+            android:visibility="gone"/>
+
+      </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+  </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

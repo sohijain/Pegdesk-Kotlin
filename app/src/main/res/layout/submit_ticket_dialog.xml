@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/submitTicketDialogCard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="@dimen/height_20x"
+        android:layout_marginTop="@dimen/height_10x"
+        android:background="@color/white"
+        app:cardCornerRadius="@dimen/margin_6x"
+        app:cardElevation="@dimen/margin_10x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nestedView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@+id/submitTicketDialogCard">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_10x"
+            android:layout_marginBottom="@dimen/margin_10x">
+
+
+            <TextView
+                android:id="@+id/txtsubmitTicket"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/height_100x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                android:textColor="@color/black"
+                android:textSize="17sp"
+                android:fontFamily="@font/optimabold"
+                android:padding="@dimen/padding_3x"
+                android:text="@string/submit_ticket">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/closeImg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/txtsubmitTicket"
+                android:src="@drawable/closeicon">
+
+            </ImageView>
+
+            <View
+                android:id="@+id/divierLine"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                app:layout_constraintTop_toBottomOf="@+id/closeImg"
+                android:layout_marginTop="@dimen/size_5"
+                android:background="@color/dividerColor">
+
+            </View>
+
+              <TextView
+                    android:id="@+id/txtJob"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/ticket_job"
+                  android:layout_marginTop="@dimen/margin_5x"
+                    android:textColor="@color/black"
+                  app:layout_constraintTop_toBottomOf="@+id/divierLine"
+                  app:layout_constraintStart_toStartOf="parent">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtJob"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/job"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtJob">
+
+                </EditText>
+
+                <TextView
+                    android:id="@+id/txtCategory"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/category"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtJob">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtCategory"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/select"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtCategory">
+
+                </EditText>
+
+                <CheckBox
+                    android:id="@+id/checkbox"
+                    android:theme="@style/Base.Checkbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/abel_regular"
+                    android:padding="@dimen/margin_5x"
+                    android:text="@string/private_dialog"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtCategory">
+
+                </CheckBox>
+
+                <TextView
+                    android:id="@+id/txtSubject"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/subject"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/checkbox">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtSubject"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/hint_subj"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtSubject">
+
+                </EditText>
+
+
+                <TextView
+                    android:id="@+id/txtMessage"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/message"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtSubject">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtMessage"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_100x"
+                    android:background="@drawable/edit_text_square"
+                    android:cursorVisible="true"
+                    android:fontFamily="@font/abel_regular"
+                    android:gravity="start"
+                    android:hint="@string/hint_msg"
+                    android:inputType="text"
+                    android:paddingStart="@dimen/margin_5x"
+                    android:paddingEnd="@dimen/padding_5x"
+                    android:textCursorDrawable="@drawable/shape_cursor_line"
+                    app:layout_constraintTop_toBottomOf="@+id/txtMessage">
+
+                </EditText>
+
+                <TextView
+                    android:id="@+id/txtAssigned"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/assignedto"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtMessage">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtAssigned"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/select"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAssigned">
+
+                </EditText>
+
+                <TextView
+                    android:id="@+id/txtDue"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/due"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtAssigned">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtDue"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/calendar"
+                    android:drawablePadding="@dimen/size_5"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/select"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtDue">
+
+                </EditText>
+
+                <TextView
+                    android:id="@+id/txtPriorit"
+                    style="@style/TextTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/priori"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtDue">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/editxtPriority"
+                    style="@style/EditTextStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_50x"
+                    android:background="@drawable/custom_rectangle"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/down_arrow"
+                    android:drawablePadding="@dimen/size_5"
+                    android:focusableInTouchMode="false"
+                    android:fontFamily="@font/abel_regular"
+                    android:hint="@string/select"
+                    android:inputType="none"
+                    android:paddingLeft="10dp"
+                    android:paddingEnd="@dimen/padding_5x"
+                    app:layout_constraintTop_toBottomOf="@+id/txtPriorit"
+                    tools:layout_editor_absoluteX="1dp">
+
+                </EditText>
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/pinImg"
+                    android:layout_width="@dimen/size_30"
+                    android:layout_height="@dimen/size_30"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:padding="@dimen/padding_3x"
+                    android:src="@drawable/paperclip"
+                    android:tint="@color/maroon"
+                    app:civ_border_color="@color/maroon"
+                    app:civ_border_width="@dimen/margin_2x"
+                    app:civ_circle_background_color="@color/maroon"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtPriority">
+
+                </de.hdodenhof.circleimageview.CircleImageView>
+
+                <TextView
+                    android:id="@+id/txtAttachment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_5x"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:fontFamily="@font/abel_regular"
+                    android:padding="@dimen/padding_5x"
+                    android:text="@string/attachment"
+                    android:textColor="@color/maroon"
+                    android:textSize="@dimen/height_15x"
+                    app:layout_constraintLeft_toRightOf="@+id/pinImg"
+                    app:layout_constraintTop_toBottomOf="@+id/editxtPriority">
+
+                </TextView>
+
+
+                <TextView
+                    android:id="@+id/txtuptoTen"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_5x"
+                    android:layout_marginTop="@dimen/margin_2x"
+                    android:fontFamily="@font/abel_regular"
+                    android:text="@string/upto_10"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/height_12x"
+                    app:layout_constraintStart_toStartOf="@+id/txtAttachment"
+                    app:layout_constraintTop_toBottomOf="@+id/txtAttachment">
+
+                </TextView>
+
+                <ImageView
+                    android:id="@+id/imgAttach"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:src="@drawable/image_upload"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/txtuptoTen">
+
+                </ImageView>
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/imgClose"
+                    android:layout_width="@dimen/size_15"
+                    android:layout_height="@dimen/height_15x"
+                    android:layout_gravity="top|right"
+                    android:visibility="gone"
+                    app:civ_circle_background_color="@color/black"
+                    app:layout_constraintEnd_toEndOf="@+id/imgAttach"
+                    app:layout_constraintTop_toBottomOf="@+id/txtuptoTen"
+                    android:src="@drawable/closeicon" />
+
+                <TextView
+                    android:id="@+id/cancelBut"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/size_40"
+                    android:layout_marginTop="@dimen/height_10x"
+                    android:background="@drawable/custom_black_button"
+                    android:fontFamily="@font/optimabold"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/cancel"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgAttach"
+                    app:layout_constraintWidth_percent="0.45"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <TextView
+                    android:id="@+id/submitBut"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/size_40"
+                    android:layout_marginStart="@dimen/height_10x"
+                    android:layout_marginTop="@dimen/height_10x"
+                    android:layout_marginEnd="@dimen/margin_20x"
+                    android:background="@drawable/custom_murron_button"
+                    android:fontFamily="@font/optimabold"
+                    android:gravity="center_vertical|center_horizontal"
+                    android:padding="@dimen/padding_3x"
+                    android:text="@string/submit"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgAttach"
+                    app:layout_constraintWidth_percent="0.45"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

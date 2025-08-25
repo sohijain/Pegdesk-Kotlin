@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+  <include
+      android:id="@+id/toolbar"
+      layout="@layout/toolbar_base"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+  </include>
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:padding="@dimen/padding_10x"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@+id/toolbar">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/edit_text_selector"
+        android:padding="@dimen/padding_10x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+      <TextView
+          android:id="@+id/tvManager"
+          style="@style/TextView.List.Label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="@string/manager_assistant_manager"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toTopOf="parent" />
+
+      <com.pegdesk.android.ui.InstantAutoComplete
+          android:id="@+id/etManager"
+          style="@style/EditText.Filter"
+          android:layout_width="match_parent"
+          android:layout_height="@dimen/height_filter_item"
+          android:layout_marginTop="@dimen/value_label"
+          android:inputType="none"
+          android:drawableEnd="@drawable/down_arrow"
+          android:drawablePadding="@dimen/size_5"
+          android:hint="@string/please_select"
+          app:layout_constraintTop_toBottomOf="@+id/tvManager"
+          tools:ignore="DuplicateSpeakableTextCheck" />
+
+      <TextView
+          android:id="@+id/tvTcIssued"
+          style="@style/TextView.List.Label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_8x"
+          android:drawableEnd="@drawable/ic_right_primary"
+          android:drawablePadding="@dimen/padding_5x"
+          android:text="@string/tcIssued_colon"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/etManager" />
+
+      <EditText
+          android:id="@+id/etTcIssued"
+          style="@style/EditText.Filter"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/value_label"
+          android:cursorVisible="true"
+          android:drawablePadding="@dimen/size_5"
+          android:hint="@string/type_here"
+          android:inputType="number"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintTop_toBottomOf="@+id/tvTcIssued"
+          tools:layout_editor_absoluteX="10dp" />
+
+      <TextView
+          android:id="@+id/tvTcReturned"
+          style="@style/TextView.List.Label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_8x"
+          android:drawableEnd="@drawable/ic_right_primary"
+          android:drawablePadding="@dimen/padding_5x"
+          android:text="@string/tcReturned"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/etTcIssued" />
+
+      <EditText
+          android:id="@+id/etTcReturned"
+          style="@style/EditText.Filter"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/value_label"
+          android:cursorVisible="true"
+          android:inputType="number"
+          android:drawablePadding="@dimen/size_5"
+          android:hint="@string/type_here"
+          android:padding="@dimen/padding_10x"
+          app:layout_constraintTop_toBottomOf="@+id/tvTcReturned"
+          tools:layout_editor_absoluteX="0dp" />
+
+      <TextView
+          android:id="@+id/tvPercentageReturned"
+          style="@style/TextView.List.Label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/margin_8x"
+          android:text="@string/percentageReturned"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/etTcReturned" />
+
+      <TextView
+          android:id="@+id/etPercentageReturned"
+          style="@style/EditText.Filter"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="@dimen/value_label"
+          android:cursorVisible="true"
+          android:drawablePadding="@dimen/size_5"
+          android:hint="@string/type_here"
+          android:focusable="false"
+          android:focusableInTouchMode="false"
+          android:padding="@dimen/padding_10x"
+          android:inputType="number"
+          app:layout_constraintTop_toBottomOf="@+id/tvPercentageReturned"
+          tools:layout_editor_absoluteX="0dp" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_20x"
+        android:weightSum="2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/constraintMain">
+
+      <androidx.appcompat.widget.AppCompatButton
+          android:id="@+id/cancelButtonViewEdit"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:layout_margin="@dimen/margin_10x"
+          android:background="@drawable/background_button_cancel"
+          android:fontFamily="@font/optimabold"
+          android:text="@string/cancel"
+          android:textColor="@color/white"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/rv_team_checklist_log" />
+
+      <androidx.appcompat.widget.AppCompatButton
+          android:id="@+id/updateButton"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:background="@drawable/custom_murron_button"
+          android:fontFamily="@font/optimabold"
+          android:text="@string/update"
+          android:textColor="@color/white"
+          android:layout_margin="@dimen/margin_10x"
+          android:textSize="15sp"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/txtDialogContent"
+          app:layout_constraintWidth_percent="0.48" />
+
+    </LinearLayout>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
